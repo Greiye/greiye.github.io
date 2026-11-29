@@ -6,6 +6,9 @@
   <title>Michael Go</title>
   <meta name="description" content="Projects by Michael Go">
   <link rel="icon" href="MGoLogo.png">
+  <script>
+    try { var t = localStorage.getItem('theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;700&family=Playfair+Display:wght@800&display=swap" rel="stylesheet">
@@ -148,6 +151,28 @@
     }
     .enter:hover { transform: translate(-1px,-1px); }
 
+    .theme-toggle {
+      position: fixed; top: 14px; right: 14px; z-index: 10;
+      width: 44px; height: 44px;
+      display: grid; place-items: center;
+      border: 2px solid var(--ink); border-radius: 50%;
+      background: var(--bg); color: var(--ink);
+      cursor: pointer;
+      box-shadow: 3px 3px 0 var(--accent);
+      transition: transform .2s ease;
+    }
+    .theme-toggle:hover { transform: rotate(-15deg); }
+    .theme-toggle:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+    .theme-toggle svg { width: 20px; height: 20px; }
+    .theme-toggle .sun { display: none; }
+    :root[data-theme="dark"] .theme-toggle .sun { display: block; }
+    :root[data-theme="dark"] .theme-toggle .moon { display: none; }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) .theme-toggle .sun { display: block; }
+      :root:not([data-theme="light"]) .theme-toggle .moon { display: none; }
+    }
+    body, .drawer, .enter, .theme-toggle { transition: background-color .3s ease, color .3s ease; }
+
     footer { text-align: center; font-size: .8rem; color: var(--muted); }
     footer a { color: inherit; }
 
@@ -157,6 +182,10 @@
   </style>
 </head>
 <body>
+<button class="theme-toggle" type="button" aria-label="Toggle night mode" title="Toggle night mode">
+  <svg class="moon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+  <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><path d="M12 1.5v2.5M12 20v2.5M1.5 12H4M20 12h2.5M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M4.6 19.4l1.8-1.8M17.6 6.4l1.8-1.8"/></svg>
+</button>
 <main>
   <h1>Welcome!</h1>
 
@@ -205,6 +234,21 @@
 </main>
 
 <script>
+  // Night mode toggle (defaults to system setting, remembers choice).
+  const root = document.documentElement;
+  const toggle = document.querySelector('.theme-toggle');
+  const isDark = () => root.dataset.theme
+    ? root.dataset.theme === 'dark'
+    : matchMedia('(prefers-color-scheme: dark)').matches;
+  const syncLabel = () => toggle.setAttribute('aria-pressed', String(isDark()));
+  syncLabel();
+  toggle.addEventListener('click', () => {
+    const next = isDark() ? 'light' : 'dark';
+    root.dataset.theme = next;
+    try { localStorage.setItem('theme', next); } catch (e) {}
+    syncLabel();
+  });
+
   // Accordion: one project open at a time.
   document.querySelectorAll('.toggle').forEach(btn => {
     btn.addEventListener('click', () => {
