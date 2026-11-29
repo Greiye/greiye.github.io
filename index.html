@@ -32,6 +32,20 @@
       font-family: "Open Sans", system-ui, sans-serif;
       -webkit-font-smoothing: antialiased;
     }
+    /* translucent photo background (fixed layer; works on iOS unlike background-attachment:fixed) */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      background: url('background.jpg') center 30% / cover no-repeat;
+      opacity: var(--bg-opacity, 0.22);
+      pointer-events: none;
+    }
+    :root { --bg-opacity: 0.22; }
+    @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg-opacity: 0.3; } }
+    :root[data-theme="dark"] { --bg-opacity: 0.3; }
+    body { position: relative; isolation: isolate; min-height: 100vh; }
     main {
       width: 100%;
       max-width: 560px;
