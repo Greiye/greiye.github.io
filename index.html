@@ -17,8 +17,8 @@
       --bg: #ffffff;
       --ink: #1d1d1f;
       --muted: #555;
-      --btn: #5a7fcf;        /* fallback button colour */
-      --accent: #f5ef1f;     /* side border colour */
+      --btn: #4a7e4a;        /* fallback button colour */
+      --accent: #242424;     /* side border colour */
       --panel: #f4f6fb;
       --shadow: 8px;
     }
@@ -46,8 +46,8 @@
       pointer-events: none;
     }
     :root { --bg-opacity: 0.22; }
-    @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg-opacity: 0.3; } }
-    :root[data-theme="dark"] { --bg-opacity: 0.3; }
+    @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg-opacity: 0.1; } }
+    :root[data-theme="dark"] { --bg-opacity: 0.1; }
     body { position: relative; isolation: isolate; min-height: 100vh; }
     main {
       width: 100%;
@@ -187,11 +187,10 @@
   <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><path d="M12 1.5v2.5M12 20v2.5M1.5 12H4M20 12h2.5M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M4.6 19.4l1.8-1.8M17.6 6.4l1.8-1.8"/></svg>
 </button>
 <main>
-  <h1>Welcome!</h1>
-
+  <h1>Michael Go<br>Software Projects</h1>
   <section class="group" aria-labelledby="g-artheria">
-    <h2 id="g-artheria">Artheria</h2>
-    <p class="desc">An original fantasy world I'm building — its stories and lore, and a 3D game set inside it.</p>
+    <h2 id="g-artheria">Artheria Projects</h2>
+    <p class="desc">An original fantasy world I'm building with friends. <br> its stories and lore, and a 3D game set inside it.</p>
     <ul class="links">
       <li class="card" style="--img:url('BonnEdited.jpg'); --pos:center 20%;">
         <button class="toggle" aria-expanded="false">Lore Compendium<span class="chev"></span></button>
