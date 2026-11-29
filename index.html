@@ -1,217 +1,211 @@
 <!DOCTYPE html>
-<html lang="en" >
+<html lang="en">
 <head>
   <meta charset="UTF-8">
-  <title>Michael Go Student Webpage</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Michael Go</title>
-  <meta name="description" content="Student Personal Page">
-  <link href='https://fonts.googleapis.com/css?family=Raleway:100,200,400,600' rel='stylesheet' type='text/css'>
-  <link href="https://cdnjs.cloudflare.com/ajax/libs/fullPage.js/2.7.4/jquery.fullPage.min.css" rel="stylesheet" type="text/css">
-  <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/font-awesome/4.4.0/css/font-awesome.min.css">
-<link rel='stylesheet' href='https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/3.3.7/css/bootstrap.min.css'>
-<link rel='stylesheet' href='https://cdnjs.cloudflare.com/ajax/libs/animate.css/3.5.2/animate.min.css'><link rel="stylesheet" href="./style.css">
+  <meta name="description" content="Projects by Michael Go">
+  <link rel="icon" href="MGoLogo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;700&family=Playfair+Display:wght@800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #ffffff;
+      --ink: #1d1d1f;
+      --muted: #555;
+      --btn: #5a7fcf;        /* fallback button colour */
+      --accent: #f5ef1f;     /* side border colour */
+      --panel: #f4f6fb;
+      --shadow: 8px;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) { --bg:#121214; --ink:#f2f2f2; --muted:#b5b5b5; --panel:#1d1f26; }
+    }
+    :root[data-theme="dark"] { --bg:#121214; --ink:#f2f2f2; --muted:#b5b5b5; --panel:#1d1f26; }
 
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Open Sans", system-ui, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    main {
+      width: 100%;
+      max-width: 560px;
+      margin: 0 auto;
+      padding: clamp(32px, 8vw, 64px) 16px 64px;
+    }
+    h1 {
+      font-family: "Playfair Display", Georgia, serif;
+      font-weight: 800;
+      font-size: clamp(2.2rem, 8vw, 3rem);
+      text-align: center;
+      margin: 0 0 clamp(24px, 6vw, 40px);
+      letter-spacing: -0.01em;
+    }
+
+    /* ---------- groups ---------- */
+    .group { margin-bottom: 40px; }
+    .group h2 {
+      font-size: 0.8rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      margin: 0 0 6px;
+    }
+    .group p.desc {
+      margin: 0 0 18px;
+      color: var(--muted);
+      font-size: 0.95rem;
+      line-height: 1.5;
+    }
+    .links { list-style: none; margin: 0; padding: 0 var(--shadow) 0 0; display: grid; gap: 18px; }
+
+    /* ---------- project card ---------- */
+    .card {
+      box-shadow: var(--shadow) var(--shadow) 0 var(--accent);   /* yellow side border */
+      transition: transform .2s ease, box-shadow .2s ease;
+    }
+    .card:hover { transform: translate(-2px,-2px); box-shadow: calc(var(--shadow) + 2px) calc(var(--shadow) + 2px) 0 var(--accent); }
+
+    .toggle {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      min-height: clamp(64px, 16vw, 84px);
+      padding: 14px 20px;
+      border: 0;
+      cursor: pointer;
+      color: #fff;
+      font: 700 clamp(0.85rem, 3.6vw, 1rem)/1.35 "Open Sans", sans-serif;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      text-align: center;
+      background-color: var(--btn);
+      background-image:
+        linear-gradient(rgba(20,28,60,.55), rgba(20,28,60,.55)),
+        var(--img, none);
+      background-size: cover;
+      background-position: var(--pos, center);
+      text-shadow: 0 1px 3px rgba(0,0,0,.45);
+    }
+    .toggle:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+    .toggle .chev {
+      position: absolute; right: 18px; top: 50%;
+      width: 10px; height: 10px;
+      border-right: 2px solid #fff; border-bottom: 2px solid #fff;
+      transform: translateY(-70%) rotate(45deg);
+      transition: transform .3s ease;
+    }
+    .toggle[aria-expanded="true"] .chev { transform: translateY(-30%) rotate(-135deg); }
+
+    /* expanding drawer (animates height via grid rows) */
+    .drawer {
+      display: grid;
+      grid-template-rows: 0fr;
+      background: var(--panel);
+      transition: grid-template-rows .4s ease;
+    }
+    .drawer > div { overflow: hidden; }
+    .card.open .drawer { grid-template-rows: 1fr; }
+    .drawer-inner {
+      display: flex; flex-direction: column; align-items: center; gap: 14px;
+      padding: 22px 16px 24px;
+      opacity: 0; transform: translateY(-8px);
+      transition: opacity .3s ease, transform .3s ease;
+    }
+    .card.open .drawer-inner { opacity: 1; transform: none; transition-delay: .12s; }
+    .drawer img {
+      width: clamp(140px, 45vw, 190px); height: auto; aspect-ratio: 1;
+      background: #fff; padding: 6px;
+    }
+    .enter {
+      display: inline-block;
+      padding: 10px 22px;
+      background: var(--ink); color: var(--bg);
+      text-decoration: none;
+      font-weight: 700; font-size: .85rem;
+      letter-spacing: .14em; text-transform: uppercase;
+      box-shadow: 4px 4px 0 var(--accent);
+    }
+    .enter:hover { transform: translate(-1px,-1px); }
+
+    footer { text-align: center; font-size: .8rem; color: var(--muted); }
+    footer a { color: inherit; }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition: none !important; }
+    }
+  </style>
 </head>
 <body>
-<!-- partial:index.partial.html -->
-<body>
-  <!-- navbar header -->
-  <div class="nav-header">
-    <div class="nav-brand">
-      <img src="MGoLogo.png"
-    </div>
-    <i class="fa fa-bars fa-3x"></i>
-    <div class="header-links">
-      <ul>
-        <li data-menuanchor="fourthPage"><a href="#contact">CONTACT</a></li>
-        <li data-menuanchor="thirdPage"><a href="#portfolio">PORTFOLIO</a></li>
-        <li data-menuanchor="secondPage"><a href="#about">ABOUT</a></li>
-      </ul>
-    </div>
-  </div>
-  <!-- end navbar header -->
+<main>
+  <h1>Welcome!</h1>
 
-  <!-- sidebar slider -->
-  <div class="nav-screen">
-    <i class="fa fa-times fa-3x"></i>
-    <div class="nav-container">
-      <div class="nav-links">
-        <ul id='myMenu'>
-          <li data-menuanchor="secondPage"><a href="#about">ABOUT</a></li>
-          <li data-menuanchor="thirdPage"><a href="#portfolio">PORTFOLIO</a></li>
-          <li data-menuanchor="fourthPage"><a href="#contact">CONTACT</a></li>
-        </ul>
-      </div>
-    </div>
-  </div>
-  <!-- end navbar slider -->
+  <section class="group" aria-labelledby="g-artheria">
+    <h2 id="g-artheria">Artheria</h2>
+    <p class="desc">An original fantasy world I'm building — its stories and lore, and a 3D game set inside it.</p>
+    <ul class="links">
+      <li class="card" style="--img:url('BonnEdited.jpg'); --pos:center 20%;">
+        <button class="toggle" aria-expanded="false">Lore Compendium<span class="chev"></span></button>
+        <div class="drawer"><div><div class="drawer-inner">
+          <img src="qr/lore-compendium.svg" alt="QR code for Lore Compendium" loading="lazy">
+          <a class="enter" href="https://greiye.github.io/ArtheriaCompendium/#/stories">Enter project</a>
+        </div></div></div>
+      </li>
+      <li class="card" style="--img:url('BonnEdited.jpg'); --pos:center 60%;">
+        <button class="toggle" aria-expanded="false">3D Game Prototype<span class="chev"></span></button>
+        <div class="drawer"><div><div class="drawer-inner">
+          <img src="qr/3d-game-prototype.svg" alt="QR code for 3D Game Prototype" loading="lazy">
+          <a class="enter" href="https://greiye.github.io/Artheria.ES.3D.Lore.Game/">Enter project</a>
+        </div></div></div>
+      </li>
+    </ul>
+  </section>
 
-  <!-- begin fullpage -->
+  <section class="group" aria-labelledby="g-other">
+    <h2 id="g-other">Other Projects</h2>
+    <ul class="links">
+      <li class="card">
+        <button class="toggle" aria-expanded="false">Car Maintenance App<span class="chev"></span></button>
+        <div class="drawer"><div><div class="drawer-inner">
+          <img src="qr/garage-health.svg" alt="QR code for Car Maintenance App" loading="lazy">
+          <a class="enter" href="https://github.com/Greiye/garage-health">Enter project</a>
+        </div></div></div>
+      </li>
+      <li class="card">
+        <button class="toggle" aria-expanded="false">Haptic Pulse Meditation<span class="chev"></span></button>
+        <div class="drawer"><div><div class="drawer-inner">
+          <img src="qr/meditation-pulse.svg" alt="QR code for Haptic Pulse Meditation" loading="lazy">
+          <a class="enter" href="https://greiye.github.io/meditation-pulse/">Enter project</a>
+        </div></div></div>
+      </li>
+    </ul>
+  </section>
 
-  <div id="fullpage">
+  <footer><a href="skills-cv/">Skills CV</a> · <a href="portfolio.html">Old portfolio</a></footer>
+</main>
 
-    <!-- begin section -->
-
-    <div class="section aboutme" data-anchor="aboutme">
-      <div class="opaque-bg animated fadeInDown">
-        <h1 style="color:white">MICHAEL<span style="color:#DEB98F">/</span>GO</h1>
-        <p><span id="holder"></span><span class="blinking-cursor">|</span></p>
-      </div>
-      <i id="moveDown" class="fa fa-chevron-down fa-3x bounce"></i>
-    </div>
-    <!-- end section -->
-
-    <!-- begin section -->
-
-    <div class="section" data-anchor="skills">
-      <div class="content">
-        <h1 class="wow fadeInDown" data-wow-delay="0.2s">ABOUT ME</h1>
-        <p class="wow fadeInDown" data-wow-delay="0.2s">Michael Go, a Software Engineering student based in Las Vegas, NV.<br> W.G.U., Salt Lake City, UT.</p>
-
-        <div class=" wow fadeInUp container-skillbar" data-wow-delay="0.2s">
-          <div class="skillbar clearfix " data-percent="40%">
-            <div class="skillbar-title" style="background: #DEB98F;"><span>HTML</span></div>
-            <div class="skillbar-bar" style="background: #DEB98F;"></div>
-            <div class="skill-bar-percent">40%</div>
-          </div> <!-- End Skill Bar -->
-
-          <div class="skillbar clearfix " data-percent="50%">
-            <div class="skillbar-title" style="background: #989ea3;"><span>CSS</span></div>
-            <div class="skillbar-bar" style="background: #989ea3;"></div>
-            <div class="skill-bar-percent">50%</div>
-          </div> <!-- End Skill Bar -->
-
-          <div class="skillbar clearfix " data-percent="25%">
-            <div class="skillbar-title" style="background: #7E6A59;"><span>JS</span></div>
-            <div class="skillbar-bar" style="background: #7E6A59;"></div>
-            <div class="skill-bar-percent">25%</div>
-          </div> <!-- End Skill Bar -->
-
-          <div class="skillbar clearfix " data-percent="45%">
-            <div class="skillbar-title" style="background: #515055;"><span>DaVinci</span></div>
-            <div class="skillbar-bar" style="background: #515055;"></div>
-            <div class="skill-bar-percent">45%</div>
-          </div> <!-- End Skill Bar -->
-
-          <div class="skillbar clearfix " data-percent="30%">
-            <div class="skillbar-title" style="background: #939391;"><span>ComfyUI</span></div>
-            <div class="skillbar-bar" style="background: #939391;"></div>
-            <div class="skill-bar-percent">30%</div>
-          </div> <!-- End Skill Bar -->
-
-          <div class="skillbar clearfix " data-percent="70%">
-            <div class="skillbar-title" style="background: #EBB035;"><span>Krita</span></div>
-            <div class="skillbar-bar" style="background: #EBB035;"></div>
-            <div class="skill-bar-percent">70%</div>
-          </div> <!-- End Skill Bar -->
-        </div>
-      </div>
-    </div>
-    <!-- end section -->
-
-    <!-- begin section -->
-
-    <div class="section" data-anchor="projects">
-      <div class="content-slide">
-        <div class="slide">
-          <h1 class="wow fadeInDown" data-wow-delay="0.2s">DEFUNCT</h1>
-          <p class="wow fadeInDown" data-wow-delay="0.2s">Lorem Ipsum. To be changed. Video Projects? </p>
-          <img class="wow fadeInUp" data-wow-delay="0.2s" data-src="https://s3-us-west-2.amazonaws.com/bradengelhardt/assets/xfaire.jpg">
-        </div>
-        <div class="slide">
-          <h1>DEFUNCT/2</h1>
-          <p>Lorem Ipsum. To be changed. Pixel Arts?</p>
-          <img data-src="MGoLogo.png">
-        </div>
-        <div class="slide">
-          <h1>DEFUNCT/3</h1>
-          <p>Lorem Ipsum. To be changed. Games? </p>
-          <img data-src="https://s3-us-west-2.amazonaws.com/bradengelhardt/assets/cascioportfolio.jpg">
-        </div>
-        <div class="slide">
-          <h1>DEFUNCT/4</h1>
-          <p>Lorem Ipsum. To be changed.</p>
-          <img data-src="https://s3-us-west-2.amazonaws.com/bradengelhardt/assets/blog.jpg">
-        </div>
-        <div class="slide">
-          <h1>WEBSITE DESIGN SOURCE</h1>
-          <p>Site Design is by Brad Engelhardt, from CodePen. Will change once better versed in Front-End.</p>
-          <img data-src="https://s3-us-west-2.amazonaws.com/bradengelhardt/assets/pixbored.jpg">
-        </div>
-        <div class="slide">
-          <h1>PERSONAL WEBSITE</h1>
-          <p>Michael Go's Personal Sites</p>
-          <img data-src="https://s3-us-west-2.amazonaws.com/bradengelhardt/assets/personalsite.jpg">
-        </div>
-      </div>
-    </div>
-    <!-- end section -->
-
-    <!-- begin section -->
-
-    <div class="section" data-anchor="contact">
-      <div class="content wow fadeInDown" data-wow-delay="0.2s">
-        <h1>CONTACT ME</h1>
-        <p>This site was edited on 25th September. Please drop a message for me, tell me how you feel about me or my work.<br> The PHP/AJAX Email feature is currently defunct. </p>
-        <br>
-        <div class="contact-form">
-
-          <div id="form-messages"></div>
-          <form id="ajax-contact" method="post" role="form" action="contact.php" data-toggle="validator">
-            <div class="form-group has-feedback wow fadeInLeft" data-wow-delay="0.6s">
-              <input type="text" class="form-control" id="name" name="name" placeholder="NAME" data-error="Field can't be blank!" required>
-              <span class="glyphicon form-control-feedback" aria-hidden="true"></span>
-              <div class="help-block with-errors"></div>
-            </div>
-
-            <div class="form-group has-feedback wow fadeInRight" data-wow-delay="0.8s">
-              <input type="email" class="form-control" id="email" name="email" placeholder="EMAIL" data-error="Field can't be blank!" required>
-              <span class="glyphicon form-control-feedback" aria-hidden="true"></span>
-              <div class="help-block with-errors"></div>
-            </div>
-
-            <div class="form-group has-feedback wow fadeInLeft" data-wow-delay="1s">
-              <textarea data-minlength="10" class="form-control" id="message" name="message" placeholder="MESSAGE" data-error="Minimum of 10 characters" required></textarea>
-              <span class="glyphicon form-control-feedback" aria-hidden="true"></span>
-              <div class="help-block with-errors"></div>
-            </div>
-
-            <div class="hidden">
-              <input type="text" class="form-control" id="human" name="human" placeholder="">
-            </div>
-            <div class="wow fadeInUp" data-wow-delay="1s">
-              <button type="submit" id="submit" name="submit" class="btn btn-lg">SEND MESSAGE</button>
-            </div>
-          </form>
-          <br>
-        </div>
-      </div>
-    </div>
-    <!-- end section -->
-
-    <!-- begin section -->
-
-    <div class="section fp-auto-height">
-      <div class="footer">
-        <p>CONNECTIONS</p>
-        <div class="social-links">
-          <span><a href="https://www.linkedin.com/in/michael-go-82a95a113/" target="_blank"><i class="fa fa-linkedin fa-2x"></i></a></span>
-          <span><a target="_blank" href="https://www.google.com" target="_blank"><i class="fa fa-twitter fa-2x"></i></a></span>
-          <span><a href="https://github.com/Greiye" target="_blank"><i class="fa fa-github fa-2x"></i></a></span>
-          <span><a href="https://codepen.io/Greiye"><i class="fa fa-codepen fa-2x"></i></a></span>
-        </div>
-      </div>
-    </div>
-    <!-- end section -->
-
-  </div>
-  <!-- end fullpage -->
-</body>
-<!-- partial -->
-  <script src='https://code.jquery.com/jquery-2.1.1.min.js'></script>
-<script src='https://cdnjs.cloudflare.com/ajax/libs/wow/1.1.2/wow.min.js'></script>
-<script src='https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/4.5.2/js/bootstrap.min.js'></script>
-<script src='https://cdnjs.cloudflare.com/ajax/libs/fullPage.js/2.7.4/jquery.fullPage.min.js'></script><script  src="./script.js"></script>
-
+<script>
+  // Accordion: one project open at a time.
+  document.querySelectorAll('.toggle').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const card = btn.closest('.card');
+      const opening = !card.classList.contains('open');
+      document.querySelectorAll('.card.open').forEach(c => {
+        c.classList.remove('open');
+        c.querySelector('.toggle').setAttribute('aria-expanded', 'false');
+      });
+      if (opening) {
+        card.classList.add('open');
+        btn.setAttribute('aria-expanded', 'true');
+      }
+    });
+  });
+</script>
 </body>
 </html>
