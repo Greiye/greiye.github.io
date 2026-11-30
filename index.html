@@ -137,8 +137,14 @@
     }
     .card.open .drawer-inner { opacity: 1; transform: none; transition-delay: .12s; }
     .drawer img {
-      width: clamp(140px, 45vw, 190px); height: auto; aspect-ratio: 1;
+      display: block;
+      width: 100%; height: auto; aspect-ratio: 1;
+      object-fit: fill;
       background: #fff; padding: 6px;
+      image-rendering: pixelated;
+    }
+    @media (min-width: 1024px) {
+      .drawer img { width: min(100%, 420px); }
     }
     .enter {
       display: inline-block;
@@ -224,6 +230,13 @@
         <div class="drawer"><div><div class="drawer-inner">
           <img src="qr/meditation-pulse.svg" alt="QR code for Haptic Pulse Meditation" loading="lazy">
           <a class="enter" href="https://greiye.github.io/meditation-pulse/">Enter project</a>
+        </div></div></div>
+      </li>
+      <li class="card">
+        <button class="toggle" aria-expanded="false">Mike's Study App<span class="chev"></span></button>
+        <div class="drawer"><div><div class="drawer-inner">
+          <img src="qr/mike-study-app.svg" alt="QR code for Mike's Study App" loading="lazy">
+          <a class="enter" href="https://greiye.github.io/MikeStudyApp/">Enter project</a>
         </div></div></div>
       </li>
     </ul>
