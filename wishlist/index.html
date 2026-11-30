@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Wishlist</title>
+  <meta name="description" content="Personal wishlist with purchase tracking, savings and spending patterns.">
+  <link rel="icon" href="../MGoLogo.png">
+  <script>
+    try { var t = localStorage.getItem('theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&family=Playfair+Display:wght@800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<button class="theme-toggle" type="button" aria-label="Toggle night mode" title="Toggle night mode">
+  <svg class="moon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+  <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><path d="M12 1.5v2.5M12 20v2.5M1.5 12H4M20 12h2.5M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M4.6 19.4l1.8-1.8M17.6 6.4l1.8-1.8"/></svg>
+</button>
+
+<main>
+  <header class="top">
+    <a class="back" href="../">← Projects</a>
+    <h1>Wishlist</h1>
+    <p class="sync" id="syncStatus" aria-live="polite">Local storage</p>
+  </header>
+
+  <!-- 2 column x 1 row totals -->
+  <section class="totals" aria-label="Totals">
+    <div class="total">
+      <span class="label">Total wishlist cost</span>
+      <span class="value" id="totalWishlist">$0.00</span>
+      <span class="sub" id="totalWishlistSub">0 items</span>
+    </div>
+    <div class="total">
+      <span class="label">Total paid</span>
+      <span class="value" id="totalPaid">$0.00</span>
+      <span class="sub" id="totalPaidSub">0 purchased</span>
+    </div>
+  </section>
+
+  <!-- single row button group -->
+  <div class="btn-group" role="toolbar" aria-label="Wishlist actions">
+    <button type="button" id="scanBtn" class="primary">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+      <span>Scan online</span>
+    </button>
+    <button type="button" id="pasteBtn">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="1"/><path d="M9 4V2h6v2M9 10h6M9 14h6"/></svg>
+      <span>Paste</span>
+    </button>
+    <button type="button" id="copyMdBtn">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="1"/><path d="M16 8V4H4v12h4"/></svg>
+      <span>Copy MD</span>
+    </button>
+    <button type="button" id="exportBtn">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 21h16"/></svg>
+      <span>Export</span>
+    </button>
+    <button type="button" id="settingsBtn" aria-label="Settings">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3M4.9 4.9 7 7m10 10 2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/></svg>
+      <span>Settings</span>
+    </button>
+  </div>
+
+  <!-- wishlist table -->
+  <section class="panel" aria-labelledby="h-wish">
+    <div class="panel-head">
+      <h2 id="h-wish">Wishlist</h2>
+      <label class="switch"><input type="checkbox" id="hidePurchased"> Hide purchased</label>
+    </div>
+    <form id="addForm" class="add-row" autocomplete="off">
+      <input id="addInput" type="text" placeholder="Paste item name, a list, or a markdown table…" aria-label="Add item">
+      <button type="submit">Add</button>
+    </form>
+    <div class="table-wrap">
+      <table class="wish" id="wishTable">
+        <thead>
+          <tr>
+            <th scope="col">Item name</th>
+            <th scope="col">Image</th>
+            <th scope="col" class="num">Retail price</th>
+            <th scope="col" class="num">Price paid</th>
+            <th scope="col">Added</th>
+            <th scope="col" class="center">Purchased</th>
+            <th scope="col">Purchased on</th>
+            <th scope="col"><span class="sr">Actions</span></th>
+          </tr>
+        </thead>
+        <tbody id="wishBody"></tbody>
+      </table>
+      <p class="empty" id="wishEmpty">Nothing here yet. Paste an item name above.</p>
+    </div>
+    <p class="hint">Press and hold a checkbox for ½ second to record a purchase.</p>
+  </section>
+
+  <!-- purchased table -->
+  <section class="panel" aria-labelledby="h-bought">
+    <div class="panel-head"><h2 id="h-bought">Purchased</h2></div>
+    <div class="table-wrap">
+      <table class="bought" id="boughtTable">
+        <thead>
+          <tr>
+            <th scope="col">Item</th>
+            <th scope="col" class="num">Retail</th>
+            <th scope="col" class="num">Paid</th>
+            <th scope="col" class="num">Saved</th>
+            <th scope="col">Bought</th>
+            <th scope="col" class="num">Waited</th>
+          </tr>
+        </thead>
+        <tbody id="boughtBody"></tbody>
+        <tfoot>
+          <tr>
+            <th scope="row">Total</th>
+            <td class="num" id="ftRetail" data-label="Retail">$0.00</td>
+            <td class="num" id="ftPaid" data-label="Paid">$0.00</td>
+            <td class="num" id="ftSaved" data-label="Saved">$0.00</td>
+            <td></td>
+            <td></td>
+          </tr>
+        </tfoot>
+      </table>
+      <p class="empty" id="boughtEmpty">No purchases recorded yet.</p>
+    </div>
+    <div class="savings" id="savingsLine"></div>
+  </section>
+
+  <!-- patterns -->
+  <section class="panel" aria-labelledby="h-patterns">
+    <div class="panel-head"><h2 id="h-patterns">Wants patterns</h2></div>
+    <div id="patterns"><p class="empty show">Patterns appear after your first recorded purchase.</p></div>
+  </section>
+
+  <footer><a href="README.md">Backend API &amp; data schema</a></footer>
+</main>
+
+<!-- paste dialog -->
+<dialog id="pasteDialog">
+  <form method="dialog" class="dlg">
+    <h3>Paste items</h3>
+    <p class="muted">One name per line, a bulleted list, or a markdown table with any of these headers: <code>Item name</code>, <code>Item image</code>, <code>Retail price</code>, <code>Price paid</code>, <code>Date added</code>, <code>Purchased</code>, <code>Purchased date</code>.</p>
+    <textarea id="pasteArea" rows="9" placeholder="| Item name | Retail price |&#10;|---|---|&#10;| Sony WH-1000XM6 | 449.99 |"></textarea>
+    <div class="dlg-actions">
+      <button value="cancel" type="submit">Cancel</button>
+      <button value="ok" type="submit" class="primary" id="pasteOk">Add items</button>
+    </div>
+  </form>
+</dialog>
+
+<!-- export dialog -->
+<dialog id="exportDialog">
+  <form method="dialog" class="dlg">
+    <h3>Export / import</h3>
+    <div class="dlg-grid">
+      <button type="button" data-export="json">Download JSON</button>
+      <button type="button" data-export="csv">Download CSV</button>
+      <button type="button" data-export="md">Download Markdown</button>
+      <label class="file-btn">Import JSON<input type="file" id="importFile" accept="application/json,.json"></label>
+    </div>
+    <div class="dlg-actions"><button value="close" type="submit">Close</button></div>
+  </form>
+</dialog>
+
+<!-- settings dialog -->
+<dialog id="settingsDialog">
+  <form method="dialog" class="dlg" id="settingsForm">
+    <h3>Settings</h3>
+
+    <fieldset>
+      <legend>Storage</legend>
+      <label class="radio"><input type="radio" name="storage" value="local"> This browser only</label>
+      <label class="radio"><input type="radio" name="storage" value="rest"> Finances app backend (REST)</label>
+      <div class="field rest-only">
+        <label for="apiBase">API base URL</label>
+        <input id="apiBase" type="url" placeholder="https://finances.example.com/api/wishlist">
+      </div>
+      <div class="field rest-only">
+        <label for="apiToken">Bearer token (optional)</label>
+        <input id="apiToken" type="password" autocomplete="off">
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>Scan online</legend>
+      <label class="radio"><input type="radio" name="scanner" value="claude"> Claude web search (API key)</label>
+      <label class="radio"><input type="radio" name="scanner" value="rest"> Backend <code>/lookup</code> endpoint</label>
+      <div class="field claude-only">
+        <label for="claudeKey">Anthropic API key</label>
+        <input id="claudeKey" type="password" autocomplete="off" placeholder="sk-ant-…">
+        <small class="muted">Stored only in this browser and sent only to api.anthropic.com. Prefer the backend option on shared devices.</small>
+      </div>
+      <div class="field">
+        <label for="region">Shopping region</label>
+        <input id="region" type="text" placeholder="US">
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>Display</legend>
+      <div class="field">
+        <label for="currency">Currency</label>
+        <input id="currency" type="text" maxlength="3" placeholder="USD">
+      </div>
+    </fieldset>
+
+    <div class="dlg-actions">
+      <button value="cancel" type="submit">Cancel</button>
+      <button value="ok" type="submit" class="primary">Save</button>
+    </div>
+  </form>
+</dialog>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
