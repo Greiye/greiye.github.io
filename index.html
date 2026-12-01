@@ -155,6 +155,21 @@
     @media (min-width: 1024px) {
       .drawer img { width: min(100%, 420px); }
     }
+    .details { width: 100%; text-align: left; }
+    .details p { margin: 0 0 10px; font-size: .95rem; line-height: 1.55; }
+    .tags { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+    .tags li {
+      font-size: .7rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase;
+      padding: 4px 9px; border: 1.5px solid var(--ink); border-radius: 999px;
+    }
+    .wip { text-align: center; }
+    .wip .badge {
+      display: inline-block; margin-bottom: 10px;
+      font-size: .7rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase;
+      padding: 4px 10px; background: var(--ink); color: var(--bg);
+    }
+    .wip p { margin: 0; font-size: 1rem; line-height: 1.5; }
+    .wip p + p { color: var(--muted); font-size: .9rem; }
     .enter {
       display: inline-block;
       padding: 10px 22px;
@@ -211,6 +226,7 @@
       <li class="card" style="--img:url('BonnEdited.jpg'); --pos:center 20%;">
         <button class="toggle" aria-expanded="false">Lore Compendium<span class="chev"></span></button>
         <div class="drawer"><div><div class="drawer-inner">
+          <div class="details"><p>An abbey-library reference site for the world of Artheria: places, peoples, characters, gods, creatures, history and a timeline, with tales on a 3D bookshelf and "Sources disagree" notes in the margins. The same content is published as a static JSON API.</p><ul class="tags"><li>Lore site</li><li>Static JSON API</li><li>No server</li></ul></div>
           <img src="qr/lore-compendium.svg" alt="QR code for Lore Compendium" loading="lazy">
           <a class="enter" href="https://greiye.github.io/ArtheriaCompendium/#/stories">Enter project</a>
         </div></div></div>
@@ -218,6 +234,7 @@
       <li class="card" style="--img:url('BonnEdited.jpg'); --pos:center 60%;">
         <button class="toggle" aria-expanded="false">3D Game Prototype<span class="chev"></span></button>
         <div class="drawer"><div><div class="drawer-inner">
+          <div class="details"><p>Tales of Artheria: arrive by stagecoach at a storybook town beside the Ruined Library. Read and write lore, make characters and weapons, follow a missing-party mystery and delve the dungeon under the library.</p><ul class="tags"><li>3D</li><li>PC, phone & tablet</li><li>No install</li></ul></div>
           <img src="qr/3d-game-prototype.svg" alt="QR code for 3D Game Prototype" loading="lazy">
           <a class="enter" href="https://greiye.github.io/Artheria.ES.3D.Lore.Game/">Enter project</a>
         </div></div></div>
@@ -231,6 +248,7 @@
       <li class="card">
         <button class="toggle" aria-expanded="false">Car Maintenance App<span class="chev"></span></button>
         <div class="drawer"><div><div class="drawer-inner">
+          <div class="details"><p>Vehicle maintenance tracker with a 3D health map. Every part is colour-coded by health from service intervals, age, measurements and live OBD alerts, with a full service log, receipts, photos and tire rotation history.</p><ul class="tags"><li>3D model</li><li>OBD over Bluetooth</li><li>Service log</li></ul></div>
           <img src="qr/garage-health.svg" alt="QR code for Car Maintenance App" loading="lazy">
           <a class="enter" href="https://github.com/Greiye/garage-health">Enter project</a>
         </div></div></div>
@@ -238,6 +256,7 @@
       <li class="card">
         <button class="toggle" aria-expanded="false">Haptic Pulse Meditation<span class="chev"></span></button>
         <div class="drawer"><div><div class="drawer-inner">
+          <div class="details"><p>A meditation timer that vibrates your phone once per second, so you can keep time with your eyes closed. Open or countdown sessions, minute markers, a soft tick, and a fade-out over the last ten pulses.</p><ul class="tags"><li>Vibration API</li><li>Installable</li><li>Plain HTML/JS</li></ul></div>
           <img src="qr/meditation-pulse.svg" alt="QR code for Haptic Pulse Meditation" loading="lazy">
           <a class="enter" href="https://greiye.github.io/meditation-pulse/">Enter project</a>
         </div></div></div>
@@ -245,6 +264,7 @@
       <li class="card">
         <button class="toggle" aria-expanded="false">Mike's Study App<span class="chev"></span></button>
         <div class="drawer"><div><div class="drawer-inner">
+          <div class="details"><p>A notebook-styled study app for WGU C955 (Applied Probability and Statistics): randomly generated practice tests by topic, red-pen corrections, test history charts and a degree progress tracker.</p><ul class="tags"><li>Practice tests</li><li>Progress tracker</li><li>Single page</li></ul></div>
           <img src="qr/mike-study-app.svg" alt="QR code for Mike's Study App" loading="lazy">
           <a class="enter" href="https://greiye.github.io/MikeStudyApp/">Enter project</a>
         </div></div></div>
@@ -252,8 +272,64 @@
       <li class="card">
         <button class="toggle" aria-expanded="false">Drone Game<span class="chev"></span></button>
         <div class="drawer"><div><div class="drawer-inner">
+          <div class="details"><p>Sky Drone: build RC bots from parts (frames, batteries, quad, wheels, boat or fixed-wing) and hunt terminator robots in a city arena, solo or in peer-to-peer multiplayer, with analog or thermal camera feeds.</p><ul class="tags"><li>Rapier physics</li><li>P2P multiplayer</li><li>Flight modes</li></ul></div>
           <img src="qr/drone-game.svg" alt="QR code for Drone Game" loading="lazy">
           <a class="enter" href="https://greiye.github.io/DroneGame/">Enter project</a>
+        </div></div></div>
+      </li>
+    </ul>
+  </section>
+
+  <section class="group" aria-labelledby="g-proto">
+    <h2 id="g-proto">Prototypes</h2>
+    <p class="desc">Work in progress. Links and QR codes are added once each one goes live.</p>
+    <ul class="links">
+      <li class="card">
+        <button class="toggle" aria-expanded="false">AI Text Storybook RPG<span class="chev"></span></button>
+        <div class="drawer"><div><div class="drawer-inner">
+          <div class="wip"><span class="badge">Prototype</span><p>No QR code yet.</p><p>Work in progress.</p></div>
+        </div></div></div>
+      </li>
+      <li class="card">
+        <button class="toggle" aria-expanded="false">Enemy Intelligent AI Prototype<span class="chev"></span></button>
+        <div class="drawer"><div><div class="drawer-inner">
+          <div class="wip"><span class="badge">Prototype</span><p>No QR code yet.</p><p>Work in progress.</p></div>
+        </div></div></div>
+      </li>
+      <li class="card">
+        <button class="toggle" aria-expanded="false">Web Browser 3D Limitations App<span class="chev"></span></button>
+        <div class="drawer"><div><div class="drawer-inner">
+          <div class="wip"><span class="badge">Prototype</span><p>No QR code yet.</p><p>Work in progress.</p></div>
+        </div></div></div>
+      </li>
+      <li class="card">
+        <button class="toggle" aria-expanded="false">Fitness Tracking App<span class="chev"></span></button>
+        <div class="drawer"><div><div class="drawer-inner">
+          <div class="wip"><span class="badge">Prototype</span><p>No QR code yet.</p><p>Work in progress.</p></div>
+        </div></div></div>
+      </li>
+      <li class="card">
+        <button class="toggle" aria-expanded="false">Skills Gaining and Recording App<span class="chev"></span></button>
+        <div class="drawer"><div><div class="drawer-inner">
+          <div class="wip"><span class="badge">Prototype</span><p>No QR code yet.</p><p>Work in progress.</p></div>
+        </div></div></div>
+      </li>
+      <li class="card">
+        <button class="toggle" aria-expanded="false">Healthy Food Nodes App<span class="chev"></span></button>
+        <div class="drawer"><div><div class="drawer-inner">
+          <div class="wip"><span class="badge">Prototype</span><p>No QR code yet.</p><p>Work in progress.</p></div>
+        </div></div></div>
+      </li>
+      <li class="card">
+        <button class="toggle" aria-expanded="false">Personal Calendar Todo API App<span class="chev"></span></button>
+        <div class="drawer"><div><div class="drawer-inner">
+          <div class="wip"><span class="badge">Prototype</span><p>No QR code yet.</p><p>Work in progress.</p></div>
+        </div></div></div>
+      </li>
+      <li class="card">
+        <button class="toggle" aria-expanded="false">Art Gallery App<span class="chev"></span></button>
+        <div class="drawer"><div><div class="drawer-inner">
+          <div class="wip"><span class="badge">Prototype</span><p>No QR code yet.</p><p>Work in progress.</p></div>
         </div></div></div>
       </li>
     </ul>
