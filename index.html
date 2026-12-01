@@ -64,6 +64,15 @@
       letter-spacing: -0.01em;
     }
 
+    .page-qr {
+      display: block;
+      width: min(100%, 280px); height: auto; aspect-ratio: 1;
+      margin: 0 auto clamp(32px, 7vw, 48px);
+      background: #fff; padding: 6px;
+      image-rendering: pixelated;
+      box-shadow: 4px 4px 0 var(--accent);
+    }
+
     /* ---------- groups ---------- */
     .group { margin-bottom: 40px; }
     .group h2 {
@@ -194,6 +203,7 @@
 </button>
 <main>
   <h1>Michael Go<br>Software Projects</h1>
+  <img class="page-qr" src="qr/home.svg" alt="QR code for this page">
   <section class="group" aria-labelledby="g-artheria">
     <h2 id="g-artheria">Artheria Projects</h2>
     <p class="desc">An original fantasy world I'm building with friends. <br> its stories and lore, and a 3D game set inside it.</p>
