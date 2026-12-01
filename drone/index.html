@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <title>Sky Drone</title>
+  <meta name="description" content="Fly, drive and sail RC vehicles around real places in photorealistic 3D.">
+  <link rel="icon" href="../MGoLogo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/cesium@1.135.0/Build/Cesium/Widgets/widgets.css" rel="stylesheet">
+  <link href="style.css" rel="stylesheet">
+</head>
+<body>
+  <div id="cesium"></div>
+
+  <!-- ===== HUD ===== -->
+  <div id="hud" hidden>
+    <div class="hud-top" id="readouts"></div>
+    <div id="h-mode" class="chip">FPV · NORMAL</div>
+    <div id="ring-panel" hidden>
+      <div class="ring-arrow"><svg viewBox="0 0 40 40" id="ring-arrow"><path d="M20 4 L32 30 L20 24 L8 30 Z"/></svg></div>
+      <div><div id="ring-count">RING 1/8</div><div id="ring-dist">0 m</div><div id="ring-time">0.0 s</div></div>
+    </div>
+    <div class="reticle" id="reticle"></div>
+    <div id="toast" hidden></div>
+    <button id="btn-menu" class="hud-btn" title="Menu (Esc)">☰</button>
+    <button id="btn-rings" class="hud-btn" title="Ring Run (G)">◎</button>
+    <button id="btn-cam" class="hud-btn touch-only" title="Camera (V)">◉</button>
+    <button id="btn-vehicle" class="hud-btn" title="Next vehicle (Tab)">✣</button>
+    <button id="btn-boost" class="hud-btn touch-only" title="Sport mode">⚡</button>
+    <button id="btn-action" class="hud-btn touch-only" title="Handbrake / jump">⏚</button>
+    <div class="stick touch-only" id="stick-l"><div class="knob"></div><span>ALT / YAW</span></div>
+    <div class="stick touch-only" id="stick-r"><div class="knob"></div><span>MOVE</span></div>
+  </div>
+
+  <div id="crash" hidden>
+    <div class="crash-box">
+      <h2>CRASHED</h2>
+      <p id="crash-msg">Hit an obstacle.</p>
+      <button id="btn-respawn" class="primary">Respawn <kbd>Enter</kbd></button>
+    </div>
+  </div>
+
+  <!-- ===== MENU ===== -->
+  <div id="menu">
+    <div class="panel">
+      <h1>SKY<span>DRONE</span></h1>
+      <p class="tag">Fly, drive and sail RC vehicles around real places in photorealistic 3D.</p>
+
+      <section id="key-section">
+        <label for="api-key">Google Maps API key <small>(Map Tiles API enabled)</small></label>
+        <div class="row">
+          <input id="api-key" type="password" autocomplete="off" spellcheck="false" placeholder="AIza…">
+          <button id="btn-showkey" type="button" class="ghost" aria-label="Show key">👁</button>
+        </div>
+        <details>
+          <summary>How do I get a key?</summary>
+          <ol>
+            <li>Open <a href="https://console.cloud.google.com/google/maps-apis/api-list" target="_blank" rel="noopener">Google Cloud Console → Maps APIs</a>.</li>
+            <li>Enable <b>Map Tiles API</b>.</li>
+            <li>Create an API key under <i>Credentials</i>. Restrict it to the Map Tiles API and to this site's address (HTTP referrer).</li>
+          </ol>
+          <p>Your key is stored only in this browser.</p>
+        </details>
+      </section>
+
+      <section>
+        <label>Vehicle</label>
+        <div id="vehicles"></div>
+        <p id="veh-help" class="hint"></p>
+      </section>
+
+      <section>
+        <label for="search">Where to?</label>
+        <form id="search-form" class="row">
+          <input id="search" type="text" placeholder="Search a place or paste lat, lng" autocomplete="off">
+          <button type="submit" class="ghost">Search</button>
+        </form>
+        <ul id="results"></ul>
+        <div id="presets"></div>
+      </section>
+
+      <div class="actions">
+        <button id="btn-fly" class="primary">Go</button>
+        <button id="btn-resume" class="ghost" hidden>Resume</button>
+        <button id="btn-demo" class="ghost" title="Flat map, no API key needed">Demo (no key)</button>
+      </div>
+      <p id="menu-msg" role="status"></p>
+      <p id="pad-hint" class="hint" hidden>🎮 Controller connected — <b>A/Start</b> go · <b>D-pad ◀▶</b> vehicle · <b>LB/RB</b> location · <b>B</b> resume</p>
+
+      <details class="controls">
+        <summary>Controls</summary>
+        <table>
+          <tr><th colspan="2">Keyboard</th></tr>
+          <tr><td><kbd>1</kbd>–<kbd>7</kbd> / <kbd>Tab</kbd></td><td>Switch vehicle</td></tr>
+          <tr><td><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></td><td>Move / gas &amp; steer / pitch &amp; roll</td></tr>
+          <tr><td><kbd>Q</kbd><kbd>E</kbd> or <kbd>←</kbd><kbd>→</kbd></td><td>Turn / rudder</td></tr>
+          <tr><td><kbd>Space</kbd> <kbd>C</kbd></td><td>Up / down · throttle (plane) · handbrake / jump (ground)</td></tr>
+          <tr><td><kbd>Shift</kbd></td><td>Sport / boost / run</td></tr>
+          <tr><td><kbd>V</kbd></td><td>First-person / chase camera</td></tr>
+          <tr><td><kbd>R</kbd><kbd>F</kbd> / wheel</td><td>Tilt camera</td></tr>
+          <tr><td><kbd>G</kbd></td><td>Start Ring Run</td></tr>
+          <tr><td><kbd>Enter</kbd></td><td>Respawn / reset</td></tr>
+          <tr><td><kbd>Esc</kbd></td><td>Menu</td></tr>
+          <tr><th colspan="2">Gamepad (Xbox layout)</th></tr>
+          <tr><td>Drone / heli / plane</td><td>Mode 2: left stick throttle &amp; yaw, right stick pitch &amp; roll</td></tr>
+          <tr><td>Truck / car / boat</td><td>Left stick steer, RT gas, LT brake, A handbrake</td></tr>
+          <tr><td>Robot</td><td>Left stick walk, right stick turn, A jump</td></tr>
+          <tr><td>Buttons</td><td>RB boost · Y camera · X ring run · B respawn · LB/View next vehicle · D-pad ▲▼ tilt camera · Start menu</td></tr>
+        </table>
+      </details>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/cesium@1.135.0/Build/Cesium/Cesium.js"></script>
+  <script type="module" src="game.js"></script>
+</body>
+</html>
