@@ -75,7 +75,7 @@
 
     .page-qr {
       display: block;
-      width: min(100%, 280px); height: auto; aspect-ratio: 1;
+      width: min(100%, 360px); min-width: 300px; height: auto; aspect-ratio: 1;
       margin: 0 auto clamp(32px, 7vw, 48px);
       background: #fff; padding: 6px;
       image-rendering: pixelated;
@@ -127,6 +127,17 @@
       background-size: cover;
       background-position: var(--pos, center);
       text-shadow: 0 1px 3px rgba(0,0,0,.45);
+    }
+    .has-video .toggle { background-image: none; isolation: isolate; overflow: hidden; }
+    .toggle .bg {
+      position: absolute; inset: 0; z-index: -2;
+      width: 100%; height: 100%; object-fit: cover;
+      pointer-events: none;
+    }
+    .toggle .bg.light { filter: brightness(.55) saturate(1.2); }
+    .has-video .toggle::after {
+      content: ""; position: absolute; inset: 0; z-index: -1;
+      background: rgba(20,28,60,.5);
     }
     .toggle:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
     .toggle .chev {
@@ -241,6 +252,7 @@
 
     footer { text-align: center; font-size: .8rem; color: var(--muted); }
     footer a { color: inherit; }
+    footer .updated { display: block; margin-top: 6px; }
 
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { transition: none !important; }
@@ -254,7 +266,7 @@
 </button>
 <main>
   <h1>Michael Go<br>Software Projects</h1>
-  <img class="page-qr" src="qr/home.svg" alt="QR code for this page">
+  <img class="page-qr" src="qr/home.webp" width="540" height="540" alt="Animated QR code for greiye.github.io">
   <section class="group about" aria-labelledby="g-about">
     <h2 id="g-about"><button class="group-toggle" type="button" aria-expanded="false" aria-controls="b-about">About me<span class="chev"></span></button></h2>
     <div class="group-body" id="b-about" hidden>
@@ -270,16 +282,16 @@
     <h2 id="g-artheria">Artheria Projects</h2>
     <p class="desc">An original fantasy world I'm building with friends. <br> its stories and lore, and a 3D game set inside it.</p>
     <ul class="links">
-      <li class="card" style="--img:url('BonnEdited.webp'); --pos:center 20%;">
-        <button class="toggle" aria-expanded="false">Lore Compendium<span class="chev"></span></button>
+      <li class="card has-video" style="--img:url('BonnEdited.webp'); --pos:center 20%;">
+        <button class="toggle" aria-expanded="false"><video class="bg" src="media/compendium.webm" poster="media/compendium.webp" autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video>Lore Compendium<span class="chev"></span></button>
         <div class="drawer"><div><div class="drawer-inner">
           <div class="details"><p>An abbey-library reference site for the world of Artheria: places, peoples, characters, gods, creatures, history and a timeline, with tales on a 3D bookshelf and "Sources disagree" notes in the margins. The same content is published as a static JSON API.</p><ul class="tags"><li>Lore site</li><li>Static JSON API</li><li>No server</li></ul></div>
           <img src="qr/lore-compendium.svg" alt="QR code for Lore Compendium" loading="lazy">
           <a class="enter" href="https://greiye.github.io/ArtheriaCompendium/#/stories">Enter project</a>
         </div></div></div>
       </li>
-      <li class="card" style="--img:url('BonnEdited.webp'); --pos:center 60%;">
-        <button class="toggle" aria-expanded="false">3D Game Prototype<span class="chev"></span></button>
+      <li class="card has-video" style="--img:url('BonnEdited.webp'); --pos:center 60%;">
+        <button class="toggle" aria-expanded="false"><video class="bg" src="media/game.webm" poster="media/game.webp" autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video>3D Game Prototype<span class="chev"></span></button>
         <div class="drawer"><div><div class="drawer-inner">
           <div class="details"><p>Tales of Artheria: arrive by stagecoach at a storybook town beside the Ruined Library. Read and write lore, make characters and weapons, follow a missing-party mystery and delve the dungeon under the library.</p><ul class="tags"><li>3D</li><li>PC, phone & tablet</li><li>No install</li></ul></div>
           <img src="qr/3d-game-prototype.svg" alt="QR code for 3D Game Prototype" loading="lazy">
@@ -292,32 +304,32 @@
   <section class="group" aria-labelledby="g-other">
     <h2 id="g-other">Other Projects</h2>
     <ul class="links">
-      <li class="card">
-        <button class="toggle" aria-expanded="false">Car Maintenance App<span class="chev"></span></button>
+      <li class="card has-video">
+        <button class="toggle" aria-expanded="false"><video class="bg" src="media/garage.webm" poster="media/garage.webp" autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video>Car Maintenance App<span class="chev"></span></button>
         <div class="drawer"><div><div class="drawer-inner">
           <div class="details"><p>Vehicle maintenance tracker with a 3D health map. Every part is colour-coded by health from service intervals, age, measurements and live OBD alerts, with a full service log, receipts, photos and tire rotation history.</p><ul class="tags"><li>3D model</li><li>OBD over Bluetooth</li><li>Service log</li></ul></div>
           <img src="qr/garage-health.svg" alt="QR code for Car Maintenance App" loading="lazy">
           <a class="enter" href="https://greiye.github.io/garage-health/">Enter project</a>
         </div></div></div>
       </li>
-      <li class="card">
-        <button class="toggle" aria-expanded="false">Haptic Pulse Meditation<span class="chev"></span></button>
+      <li class="card has-video">
+        <button class="toggle" aria-expanded="false"><video class="bg light" src="media/meditation.webm" poster="media/meditation.webp" autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video>Haptic Pulse Meditation<span class="chev"></span></button>
         <div class="drawer"><div><div class="drawer-inner">
           <div class="details"><p>A meditation timer that vibrates your phone once per second, so you can keep time with your eyes closed. Open or countdown sessions, minute markers, a soft tick, and a fade-out over the last ten pulses.</p><ul class="tags"><li>Vibration API</li><li>Installable</li><li>Plain HTML/JS</li></ul></div>
           <img src="qr/meditation-pulse.svg" alt="QR code for Haptic Pulse Meditation" loading="lazy">
           <a class="enter" href="https://greiye.github.io/meditation-pulse/">Enter project</a>
         </div></div></div>
       </li>
-      <li class="card">
-        <button class="toggle" aria-expanded="false">Mike's Study App<span class="chev"></span></button>
+      <li class="card has-video">
+        <button class="toggle" aria-expanded="false"><video class="bg light" src="media/study.webm" poster="media/study.webp" autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video>Mike's Study App<span class="chev"></span></button>
         <div class="drawer"><div><div class="drawer-inner">
           <div class="details"><p>A notebook-styled study app for WGU C955 (Applied Probability and Statistics): randomly generated practice tests by topic, red-pen corrections, test history charts and a degree progress tracker.</p><ul class="tags"><li>Practice tests</li><li>Progress tracker</li><li>Single page</li></ul></div>
           <img src="qr/mike-study-app.svg" alt="QR code for Mike's Study App" loading="lazy">
           <a class="enter" href="https://greiye.github.io/MikeStudyApp/">Enter project</a>
         </div></div></div>
       </li>
-      <li class="card">
-        <button class="toggle" aria-expanded="false">Drone Game<span class="chev"></span></button>
+      <li class="card has-video">
+        <button class="toggle" aria-expanded="false"><video class="bg" src="media/drone.webm" poster="media/drone.webp" autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video>Drone Game<span class="chev"></span></button>
         <div class="drawer"><div><div class="drawer-inner">
           <div class="details"><p>Sky Drone: build RC bots from parts (frames, batteries, quad, wheels, boat or fixed-wing) and hunt terminator robots in a city arena, solo or in peer-to-peer multiplayer, with analog or thermal camera feeds.</p><ul class="tags"><li>Rapier physics</li><li>P2P multiplayer</li><li>Flight modes</li></ul></div>
           <img src="qr/drone-game.svg" alt="QR code for Drone Game" loading="lazy">
@@ -407,7 +419,7 @@
     </div>
   </section>
 
-  <footer><a href="skills-cv/">Skills CV</a> · <a href="portfolio.html">Old portfolio</a></footer>
+  <footer><a href="skills-cv/">Skills CV</a> · <a href="portfolio.html">Old portfolio</a><span class="updated" id="updated"></span></footer>
 </main>
 
 <script>
@@ -435,6 +447,34 @@
       body.hidden = !open;
     });
   });
+
+  // Card background clips: play only while on screen; still poster if reduced motion is on.
+  const clips = document.querySelectorAll('video.bg');
+  const still = matchMedia('(prefers-reduced-motion: reduce)');
+  const io = 'IntersectionObserver' in window ? new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting && !still.matches) e.target.play().catch(() => {});
+      else e.target.pause();
+    });
+  }) : null;
+  clips.forEach(v => { if (still.matches) { v.removeAttribute('autoplay'); v.pause(); } if (io) io.observe(v); });
+
+  // Footer: last updated, from the latest commit (falls back to the page's own date).
+  (() => {
+    const el = document.getElementById('updated');
+    const fmt = d => d.toLocaleDateString(undefined, { year: 'numeric', month: 'short', day: 'numeric' });
+    const fallback = () => { const d = new Date(document.lastModified); if (!isNaN(d)) el.textContent = 'Last updated ' + fmt(d); };
+    fetch('https://api.github.com/repos/Greiye/greiye.github.io/commits?per_page=1')
+      .then(r => r.ok ? r.json() : Promise.reject())
+      .then(([c]) => {
+        const a = document.createElement('a');
+        a.href = c.html_url;
+        a.textContent = c.commit.message.split('\n')[0];
+        el.textContent = 'Last updated ' + fmt(new Date(c.commit.committer.date)) + ' · ';
+        el.append(a);
+      })
+      .catch(fallback);
+  })();
 
   // Accordion: one project open at a time.
   document.querySelectorAll('.toggle').forEach(btn => {
