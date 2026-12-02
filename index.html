@@ -170,6 +170,23 @@
     }
     .wip p { margin: 0; font-size: 1rem; line-height: 1.5; }
     .wip p + p { color: var(--muted); font-size: .9rem; }
+    .group-toggle {
+      all: unset; cursor: pointer;
+      display: inline-flex; align-items: center; gap: 10px;
+      font: inherit; letter-spacing: inherit; text-transform: inherit;
+    }
+    .group-toggle:focus-visible { outline: 3px solid var(--ink); outline-offset: 4px; }
+    .group-toggle .count { color: var(--muted); }
+    .group-toggle .chev {
+      width: 7px; height: 7px;
+      border-right: 2px solid currentColor; border-bottom: 2px solid currentColor;
+      transform: translateY(-2px) rotate(45deg);
+      transition: transform .3s ease;
+    }
+    .group-toggle[aria-expanded="true"] .chev { transform: translateY(1px) rotate(-135deg); }
+    .group-body { margin-top: 6px; }
+    .group-body[hidden] { display: none; }
+    .wip .more { display: inline-block; margin-top: 12px; color: var(--ink); font-weight: 700; font-size: .9rem; }
     .enter {
       display: inline-block;
       padding: 10px 22px;
@@ -281,7 +298,8 @@
   </section>
 
   <section class="group" aria-labelledby="g-proto">
-    <h2 id="g-proto">Prototypes</h2>
+    <h2 id="g-proto"><button class="group-toggle" type="button" aria-expanded="false" aria-controls="b-proto">Prototypes <span class="count">(8)</span><span class="chev"></span></button></h2>
+    <div class="group-body" id="b-proto" hidden>
     <p class="desc">Work in progress. Links and QR codes are added once each one goes live.</p>
     <ul class="links">
       <li class="card">
@@ -333,6 +351,23 @@
         </div></div></div>
       </li>
     </ul>
+    </div>
+  </section>
+
+  <section class="group" aria-labelledby="g-concept">
+    <h2 id="g-concept"><button class="group-toggle" type="button" aria-expanded="false" aria-controls="b-concept">Concepts <span class="count">(1)</span><span class="chev"></span></button></h2>
+    <div class="group-body" id="b-concept" hidden>
+    <p class="desc">Design documents for ideas still on paper.</p>
+    <ul class="links">
+      <li class="card">
+        <button class="toggle" aria-expanded="false">Mech Armor Design<span class="chev"></span></button>
+        <div class="drawer"><div><div class="drawer-inner">
+          <div class="details"><p>A frame armor module for Tales of Artheria: a pilotable mech built from about 60 parts over 16 body zones. Hits pass through layered armor, parts break and must be repaired at the smithy, with no instant healing. Opponents are AI-controlled frames.</p><ul class="tags"><li>Design doc</li><li>Layered armor</li><li>Repair loop</li></ul></div>
+          <div class="wip"><span class="badge">Concept</span><p>No QR code yet.</p><p>Work in progress.</p><a class="more" href="https://github.com/Greiye/artheria.es.3d.lore.game/tree/docs/mech-armor-design">View design branch</a></div>
+        </div></div></div>
+      </li>
+    </ul>
+    </div>
   </section>
 
   <footer><a href="skills-cv/">Skills CV</a> · <a href="portfolio.html">Old portfolio</a></footer>
@@ -352,6 +387,16 @@
     root.dataset.theme = next;
     try { localStorage.setItem('theme', next); } catch (e) {}
     syncLabel();
+  });
+
+  // Collapsible groups (Prototypes, Concepts start collapsed).
+  document.querySelectorAll('.group-toggle').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const body = document.getElementById(btn.getAttribute('aria-controls'));
+      const open = btn.getAttribute('aria-expanded') !== 'true';
+      btn.setAttribute('aria-expanded', String(open));
+      body.hidden = !open;
+    });
   });
 
   // Accordion: one project open at a time.
