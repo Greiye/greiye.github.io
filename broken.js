@@ -13,11 +13,18 @@
     { id: 'corrupt', label: 'Text corruption',     def: 30 },
     { id: 'term',    label: 'Intruder terminal',   def: 50 },
     { id: 'scav',    label: 'Scavenged parts',     def: 100 },
+    { id: 'labels',  label: 'Salvaged part tags',  def: 100 },
+    { id: 'tapcrack',label: 'Cracks where you tap', def: 60 },
+    { id: 'phantom', label: 'Phantom touches',     def: 40 },
+    { id: 'ghost',   label: 'Lagging ghost cursor', def: 50 },
+    { id: 'battery', label: 'Dying battery',       def: 50 },
+    { id: 'boot',    label: 'Boot screen on start', def: 50 },
+    { id: 'sound',   label: 'Buzz + click sounds', def: 40, off: true },
   ];
   const still = matchMedia('(prefers-reduced-motion: reduce)');
 
   // ---------- state ----------
-  const defaults = () => ({ on: false, fx: Object.fromEntries(EFFECTS.map(e => [e.id, { on: true, s: e.def }])) });
+  const defaults = () => ({ on: false, fx: Object.fromEntries(EFFECTS.map(e => [e.id, { on: !e.off, s: e.def }])) });
   let state = defaults();
   try {
     const saved = JSON.parse(localStorage.getItem(KEY));
@@ -45,7 +52,7 @@
   layer.id = 'fx-layer';
   layer.setAttribute('aria-hidden', 'true');
   layer.hidden = true;
-  layer.innerHTML = '<div class="fx-flicker" id="fx-flick"><canvas id="fx-lines"></canvas></div><canvas id="fx-blot"></canvas><div class="fx-band b1"></div><div class="fx-band b2"></div><div class="fx-band b3"></div><div class="fx-scan"></div><canvas id="fx-cracks"></canvas><div class="fx-term"></div>';
+  layer.innerHTML = '<div class="fx-flicker" id="fx-flick"><canvas id="fx-lines"></canvas></div><canvas id="fx-blot"></canvas><div class="fx-band b1"></div><div class="fx-band b2"></div><div class="fx-band b3"></div><div class="fx-scan"></div><canvas id="fx-cracks"></canvas><canvas id="fx-taps"></canvas><div class="fx-dim"></div><div class="fx-term"></div><div class="fx-batt"><span class="cell"><i></i></span><b>100%</b></div><svg class="fx-ghost" viewBox="0 0 16 24" aria-hidden="true"><path d="M1 1v19l5-5 4 8 3-1.5-4-8h7z"/></svg>';
   document.body.appendChild(layer);
   const $ = s => layer.querySelector(s);
   const bands = [...layer.querySelectorAll('.fx-band')];
@@ -173,7 +180,7 @@
 
   function redraw() {
     W = innerWidth; H = innerHeight; DPR = Math.min(devicePixelRatio || 1, 2);
-    drawLines(); drawBlot(); drawCracks(); placeBands();
+    drawLines(); drawBlot(); drawCracks(); placeBands(); drawTaps();
   }
 
   // ---------- page-level effects ----------
@@ -196,6 +203,7 @@
         el.style.setProperty('--jh', Math.round(Math.random() * 300) + 'deg');
         el.style.setProperty('--jt', t + '%'); el.style.setProperty('--jb', b + '%');
         el.classList.add('fx-jolt');
+        if (i === 0) sfx('buzz');
         setTimeout(() => el.classList.remove('fx-jolt'), 70 + Math.random() * 110);
       }
       joltLoop();
@@ -213,6 +221,7 @@
       const nodes = []; while (walker.nextNode()) nodes.push(walker.currentNode);
       const saved = nodes.map(n => n.nodeValue);
       let frames = 0;
+      sfx('click');
       const tick = () => {
         nodes.forEach((n, i) => {
           n.nodeValue = [...saved[i]].map(c => c !== ' ' && Math.random() < 0.12 + k * 0.25 ? GLYPHS[Math.floor(Math.random() * GLYPHS.length)] : c).join('');
@@ -256,6 +265,176 @@
     later(next, 400);
   }
 
+  // ---------- sound (opt-in; needs a tap first, as browsers require) ----------
+  let actx = null;
+  const audio = () => { if (!actx) { try { actx = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) {} } if (actx && actx.state === 'suspended') actx.resume(); return actx; };
+  function sfx(kind) {
+    const k = level('sound'); if (!k || !actx) return;
+    const t = actx.currentTime, g = actx.createGain();
+    g.connect(actx.destination);
+    if (kind === 'buzz') {
+      const o = actx.createOscillator(); o.type = 'sawtooth'; o.frequency.value = 55 + Math.random() * 40;
+      g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.09 * k, t + 0.01); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.14);
+      o.connect(g); o.start(t); o.stop(t + 0.15);
+    } else {
+      const len = Math.floor(actx.sampleRate * 0.03), buf = actx.createBuffer(1, len, actx.sampleRate), d = buf.getChannelData(0);
+      for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 3);
+      const n = actx.createBufferSource(); n.buffer = buf;
+      g.gain.value = (kind === 'crack' ? 0.5 : 0.18) * k; n.connect(g); n.start(t);
+    }
+  }
+
+  // ---------- cracks where you tap + phantom touches ----------
+  let taps = [];
+  function drawTaps() {
+    const x = ctxFor('#fx-taps'), k = level('tapcrack');
+    if (!k) return;
+    taps.forEach(([tx, ty, seed]) => {
+      const r = rng(seed), arms = 5 + Math.floor(r() * 5), len = 30 + k * 90;
+      for (let i = 0; i < arms; i++) {
+        let a = (i / arms) * Math.PI * 2 + r(), px = tx, py = ty;
+        x.beginPath(); x.moveTo(px, py);
+        const steps = 5, L = len * (0.4 + r() * 0.8);
+        for (let j = 0; j < steps; j++) { a += (r() - 0.5) * 0.6; px += Math.cos(a) * L / steps; py += Math.sin(a) * L / steps; x.lineTo(px, py); }
+        x.strokeStyle = 'rgba(0,0,0,.45)'; x.lineWidth = 1.8; x.stroke();
+        x.strokeStyle = 'rgba(255,255,255,.85)'; x.lineWidth = 0.8; x.stroke();
+      }
+      x.fillStyle = 'rgba(255,255,255,.5)';
+      for (let i = 0; i < 25; i++) { const a = r() * 6.3, d = r() * 7; x.fillRect(tx + Math.cos(a) * d, ty + Math.sin(a) * d, 1, 1); }
+    });
+  }
+  function ripple(cx, cy) {
+    const el = document.createElement('span');
+    el.className = 'fx-ripple';
+    el.style.left = cx + 'px'; el.style.top = cy + 'px';
+    layer.appendChild(el);
+    setTimeout(() => el.remove(), 700);
+  }
+  document.addEventListener('pointerdown', e => {
+    if (!state.on || panel.contains(e.target) || btn.contains(e.target)) return;
+    if (level('sound')) audio();
+    if (level('tapcrack')) {
+      taps.push([e.clientX, e.clientY, Math.floor(Math.random() * 1e9)]);
+      if (taps.length > 40) taps.shift();
+      drawTaps(); sfx('crack');
+    }
+    if (level('phantom')) {
+      const k = level('phantom'), a = Math.random() * 6.3, d = 20 + Math.random() * 50 * k;
+      ripple(e.clientX + Math.cos(a) * d, e.clientY + Math.sin(a) * d);
+    }
+  }, true);
+  function phantomLoop() {
+    const k = level('phantom'); if (!k) return;
+    later(() => { ripple(Math.random() * innerWidth, Math.random() * innerHeight); phantomLoop(); }, 2500 + Math.random() * (12000 - 9000 * k));
+  }
+
+  // ---------- lagging ghost cursor (mouse only) ----------
+  const ghost = () => $('.fx-ghost');
+  let gx = -50, gy = -50, mx = -50, my = -50, ghostRaf = 0;
+  addEventListener('pointermove', e => { if (e.pointerType === 'mouse') { mx = e.clientX; my = e.clientY; } }, { passive: true });
+  function ghostLoop() {
+    cancelAnimationFrame(ghostRaf);
+    const k = level('ghost'), g = ghost();
+    g.style.display = k && matchMedia('(pointer: fine)').matches ? '' : 'none';
+    if (g.style.display) return;
+    const ease = 0.22 - k * 0.18;
+    const step = () => {
+      if (!level('ghost')) return;
+      gx += (mx - gx) * (still.matches ? 1 : ease); gy += (my - gy) * (still.matches ? 1 : ease);
+      g.style.transform = `translate(${gx}px, ${gy}px)`;
+      ghostRaf = requestAnimationFrame(step);
+    };
+    step();
+  }
+
+  // ---------- dying battery ----------
+  let pct = 100;
+  function batteryLoop() {
+    const k = level('battery'), box = $('.fx-batt'), dim = $('.fx-dim');
+    box.style.display = k ? '' : 'none';
+    if (!k) { dim.style.opacity = 0; return; }
+    const show = charging => {
+      box.querySelector('b').textContent = (charging ? '⚡' : '') + Math.round(pct) + '%';
+      box.querySelector('i').style.width = pct + '%';
+      box.classList.toggle('low', pct <= 10 && !charging);
+      box.classList.toggle('charging', charging);
+      dim.style.opacity = charging ? 0 : ((100 - pct) / 100) * (0.2 + k * 0.35);
+    };
+    const drain = () => {
+      pct = Math.max(2, pct - (0.5 + k * 1.5));
+      show(false);
+      if (pct <= 2) later(charge, 2500); else later(drain, 1000);
+    };
+    const charge = () => {
+      pct = Math.min(100, pct + 9);
+      show(true);
+      if (pct >= 100) later(drain, 4000); else later(charge, 120);
+    };
+    show(false); later(drain, 1000);
+  }
+
+  // ---------- salvaged part tags ----------
+  const TAGS = {
+    'Lore Compendium': 'salvaged from: old library terminal',
+    '3D Game Prototype': 'pulled from: arcade cab #2',
+    'Car Maintenance App': 'from: 2001 Mustang dash',
+    'Haptic Pulse Meditation': 'ripped out of: broken pager',
+    "Mike's Study App": 'from: school calculator',
+    'Drone Game': 'parts: crashed quad',
+  };
+  let fontLoaded = false;
+  function labels() {
+    const on = !!level('labels');
+    document.body.classList.toggle('fx-labels', on);
+    if (!on) return;
+    if (!fontLoaded) {
+      fontLoaded = true;
+      const l = document.createElement('link'); l.rel = 'stylesheet';
+      l.href = 'https://fonts.googleapis.com/css2?family=Caveat:wght@600&display=swap';
+      document.head.appendChild(l);
+    }
+    document.querySelectorAll('.card').forEach((card, i) => {
+      if (card.querySelector('.fx-tag')) return;
+      const name = card.querySelector('.toggle').textContent.trim();
+      const group = card.closest('section')?.querySelector('h2')?.id;
+      const text = TAGS[name] || (group === 'g-concept' ? 'blueprint only' : 'untested, do not power on');
+      const tag = document.createElement('span');
+      tag.className = 'fx-tag'; tag.setAttribute('aria-hidden', 'true');
+      tag.textContent = text;
+      tag.style.setProperty('--r', ((i % 3) - 1) * 3 + 2 + 'deg');
+      card.appendChild(tag);
+    });
+  }
+
+  // ---------- boot screen ----------
+  const BOOT = [
+    'ARTHERIA BIOS v0.16  (c) salvage yard',
+    'CPU ........................ OK',
+    'MEMORY 640K ................ OK (probably)',
+    'DISPLAY PANEL .............. FAIL',
+    'TOUCH LAYER ................ 61%',
+    'GLASS ...................... CRACKED',
+    'mounting projects.list ..... OK',
+    'continuing anyway_',
+  ];
+  function boot() {
+    const k = level('boot'); if (!k) return;
+    const el = document.createElement('div');
+    el.className = 'fx-boot'; el.setAttribute('role', 'status');
+    document.body.appendChild(el);
+    const lines = BOOT.slice(0, 4 + Math.round(k * 4));
+    let i = 0, done = false;
+    const end = () => { if (done) return; done = true; el.classList.add('out'); setTimeout(() => el.remove(), 400); };
+    el.addEventListener('pointerdown', end);
+    addEventListener('keydown', end, { once: true });
+    const next = () => {
+      if (done) return;
+      if (i < lines.length) { el.textContent += lines[i++] + '\n'; sfx('click'); setTimeout(next, still.matches ? 40 : 110 + Math.random() * 120); }
+      else setTimeout(end, 500);
+    };
+    next();
+  }
+
   // ---------- apply ----------
   function apply({ burst = false } = {}) {
     clearTimers();
@@ -269,9 +448,16 @@
     b.style.setProperty('--fx-scav', level('scav').toFixed(2));
     const scan = $('.fx-scan'); scan.style.opacity = level('scan'); scan.style.display = level('scan') ? '' : 'none';
     $('#fx-flick').classList.toggle('fx-flicker', !!level('scan') && !still.matches);
-    if (!on) { term.textContent = ''; document.querySelectorAll('.fx-jolt').forEach(e => e.classList.remove('fx-jolt')); return; }
+    labels();
+    if (!on) {
+      term.textContent = ''; taps = []; cancelAnimationFrame(ghostRaf); $('.fx-dim').style.opacity = 0;
+      document.querySelectorAll('.fx-jolt').forEach(e => e.classList.remove('fx-jolt'));
+      return;
+    }
     redraw();
-    joltLoop(); corruptLoop(); termLoop();
+    drawTaps();
+    joltLoop(); corruptLoop(); termLoop(); phantomLoop(); ghostLoop(); batteryLoop();
+    if (burst) { if (level('sound')) audio(); boot(); }
     if (burst && !still.matches) {
       b.classList.remove('fx-shake'); void b.offsetWidth; b.classList.add('fx-shake');
       setTimeout(() => b.classList.remove('fx-shake'), 800);
@@ -316,6 +502,7 @@
     const f = state.fx[li.dataset.id];
     if (e.target.dataset.k === 'on') f.on = e.target.checked; else { f.s = +e.target.value; f.on = f.s > 0; }
     if (!state.on && f.on) state.on = true;   // touching a setting switches the filter on
+    if (li.dataset.id === 'sound' && f.on) audio();
     save(); syncPanel(); apply();
   });
   panel.addEventListener('click', e => {
