@@ -25,8 +25,17 @@
     { id: 'pwned',   label: 'Hacker takeover',     def: 30 },
     { id: 'signal',  label: 'Signal loss',         def: 30 },
     { id: 'sos',     label: 'Morse SOS flicker',   def: 40 },
+    { id: 'chat',    label: 'Intruder chat',       def: 50 },
+    { id: 'source',  label: 'Leaking source code', def: 40 },
+    { id: 'qrbreak', label: 'Cracked QR codes',    def: 60 },
+    { id: 'oddpart', label: 'Mismatched part',     def: 100 },
+    { id: 'bruise',  label: 'Pressure bruise',     def: 60 },
+    { id: 'lag',     label: 'Scroll smear',        def: 50 },
+    { id: 'replog',  label: 'Repair log note',     def: 100 },
   ];
   const still = matchMedia('(prefers-reduced-motion: reduce)');
+
+  const SOURCE = document.documentElement.outerHTML;
 
   // ---------- state ----------
   const defaults = () => ({ on: false, fx: Object.fromEntries(EFFECTS.map(e => [e.id, { on: !e.off, s: e.def }])) });
@@ -36,6 +45,7 @@
     if (saved && saved.fx) {
       state.on = !!saved.on;
       for (const e of EFFECTS) if (saved.fx[e.id]) state.fx[e.id] = { on: !!saved.fx[e.id].on, s: +saved.fx[e.id].s || 0 };
+      if (Array.isArray(saved.log)) state.log = saved.log.slice(-6).map(String);
     }
   } catch (e) {}
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} };
@@ -58,13 +68,18 @@
   layer.id = 'fx-layer';
   layer.setAttribute('aria-hidden', 'true');
   layer.hidden = true;
-  layer.innerHTML = '<div class="fx-flicker" id="fx-flick"><canvas id="fx-lines"></canvas></div><canvas id="fx-blot"></canvas><div class="fx-band b1"></div><div class="fx-band b2"></div><div class="fx-band b3"></div><div class="fx-scan"></div><canvas id="fx-cracks"></canvas><canvas id="fx-taps"></canvas><canvas id="fx-tape"></canvas><div class="fx-sos"></div><div class="fx-dim"></div><div class="fx-term"></div><div class="fx-batt"><span class="cell"><i></i></span><b>100%</b></div><svg class="fx-ghost" viewBox="0 0 16 24" aria-hidden="true"><path d="M1 1v19l5-5 4 8 3-1.5-4-8h7z"/></svg>';
+  layer.innerHTML = '<div class="fx-flicker" id="fx-flick"><canvas id="fx-lines"></canvas></div><canvas id="fx-blot"></canvas><div class="fx-band b1"></div><div class="fx-band b2"></div><div class="fx-band b3"></div><div class="fx-scan"></div><canvas id="fx-cracks"></canvas><canvas id="fx-taps"></canvas><canvas id="fx-tape"></canvas><div class="fx-sos"></div><div class="fx-src"><pre></pre></div><div class="fx-note"></div><div class="fx-dim"></div><div class="fx-term"></div><div class="fx-batt"><span class="cell"><i></i></span><b>100%</b></div><svg class="fx-ghost" viewBox="0 0 16 24" aria-hidden="true"><path d="M1 1v19l5-5 4 8 3-1.5-4-8h7z"/></svg>';
   document.body.appendChild(layer);
   const $ = s => layer.querySelector(s);
   const bands = [...layer.querySelectorAll('.fx-band')];
   const term = $('.fx-term');
 
   // tape for the page QR (only visible with "Scavenged parts")
+  document.querySelectorAll('.drawer img').forEach(img => {
+    if (img.parentElement.classList.contains('qr-wrap')) return;
+    const w = document.createElement('span'); w.className = 'qr-wrap';
+    img.replaceWith(w); w.append(img);
+  });
   const qr = document.querySelector('.page-qr');
   if (qr && !qr.parentElement.classList.contains('qr-wrap')) {
     const wrap = document.createElement('span');
@@ -252,6 +267,16 @@
     '> still serving pages. somehow.',
     "> maintenance hint: type 'fix'",
   ];
+  const CHAT = [
+    'nice portfolio. shame about the glass.',
+    'who builds a drone game on a cracked screen?',
+    'i left your projects alone. mostly.',
+    'that study app is actually useful. dont tell anyone.',
+    'tried to delete the QR code. it fought back.',
+    'you know duct tape is not a repair, right?',
+    'still here. still watching the SOS.',
+    'ok the meditation timer helped. thanks.',
+  ];
   function termLoop() {
     const k = level('term');
     if (!k) { term.textContent = ''; return; }
@@ -259,7 +284,7 @@
     const lines = [];
     const next = () => {
       if (!level('term')) { term.textContent = ''; return; }
-      const msg = LOG[i++ % LOG.length];
+      const msg = Math.random() < level('chat') * 0.6 ? '<intruder> ' + CHAT[Math.floor(Math.random() * CHAT.length)] : LOG[i++ % LOG.length];
       lines.push(''); if (lines.length > 1 + Math.round(k * 3)) lines.shift();
       let c = 0;
       const type = () => {
@@ -471,9 +496,22 @@
     if (level('cracks')) { strip(W * .3, H * .13, 190, -0.6, 1); strip(W * .3, H * .13, 170, 0.75, 2); }
     taps.forEach(([tx, ty, seed]) => strip(tx, ty, 90, (seed % 100) / 30, seed));
   }
+  function logRepair(what) {
+    state.log = state.log || [];
+    const d = new Date(), stamp = (d.getMonth() + 1) + '/' + d.getDate();
+    const again = state.log.some(l => l.endsWith(what) || l.endsWith(what + ', again'));
+    state.log.push(stamp + ': ' + what + (again ? ', again' : ''));
+    state.log = state.log.slice(-6); save(); drawNote();
+  }
+  function drawNote() {
+    const n = $('.fx-note');
+    const lines = level('replog') && state.log && state.log.length ? state.log : [];
+    n.style.display = lines.length ? '' : 'none';
+    n.textContent = lines.length ? 'REPAIR LOG\n' + lines.join('\n') : '';
+  }
   function repair() {
     if (!state.on) { state.on = true; save(); syncPanel(); apply(); }
-    repaired = true; drawTape(); sfx('crack');
+    repaired = true; drawTape(); sfx('crack'); logRepair('taped the glass');
     say('> duct tape applied. damage contained.');
   }
   function say(msg) {
@@ -563,6 +601,7 @@
     keys = (keys + (e.key || '').toLowerCase()).slice(-3);
     if (keys !== 'fix') return;
     keys = '';
+    logRepair("typed fix. it didn't last");
     suspended = true; apply();
     const toast = document.createElement('div');
     toast.className = 'fx-toast'; toast.setAttribute('role', 'status');
@@ -571,6 +610,137 @@
     setTimeout(() => toast.remove(), 2800);
     setTimeout(() => { suspended = false; if (state.on) apply({ burst: true }); }, 60000);
   });
+
+  // ---------- leaking source code ----------
+  function sourceLeak() {
+    const k = level('source'), box = $('.fx-src');
+    box.style.display = k ? '' : 'none';
+    if (!k) return;
+    const pre = box.querySelector('pre');
+    if (!pre.textContent) pre.textContent = SOURCE.replace(/\s+\n/g, '\n').slice(0, 9000) + '\n' + SOURCE.slice(0, 3000);
+    box.style.opacity = (0.15 + k * 0.45).toFixed(2);
+    box.style.width = Math.round(80 + k * 140) + 'px';
+  }
+
+  // ---------- cracked QR codes (finder squares left clean so they still scan) ----------
+  function qrCracks() {
+    const k = level('qrbreak');
+    document.body.classList.toggle('fx-qrbreak', !!k);
+    document.body.style.setProperty('--fx-qr', k.toFixed(2));
+    if (!k || document.querySelector('.qr-crack')) return;
+    document.querySelectorAll('.qr-wrap').forEach((w, i) => {
+      const r = rng(500 + i), lines = [];
+      const sx = 45 + r() * 20, sy = 45 + r() * 20;
+      for (let a = 0; a < 7; a++) {
+        let x = sx, y = sy, ang = a * 0.9 + r(); let d = 'M' + x.toFixed(1) + ' ' + y.toFixed(1);
+        for (let j = 0; j < 5; j++) {
+          ang += (r() - .5) * .7; x += Math.cos(ang) * 6; y += Math.sin(ang) * 6;
+          // keep clear of the three finder squares
+          if ((x < 30 && y < 30) || (x > 70 && y < 30) || (x < 30 && y > 70)) break;
+          d += ' L' + x.toFixed(1) + ' ' + y.toFixed(1);
+        }
+        lines.push(d);
+      }
+      const svg = `<svg class="qr-crack" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><g fill="none" stroke-linecap="round">${lines.map(d => `<path d="${d}" stroke="rgba(0,0,0,.35)" stroke-width=".9"/><path d="${d}" stroke="rgba(255,255,255,.95)" stroke-width=".45"/>`).join('')}</g></svg>`;
+      w.insertAdjacentHTML('beforeend', svg);
+    });
+  }
+
+  // ---------- one mismatched part ----------
+  function oddPart() {
+    const k = level('oddpart');
+    document.querySelectorAll('.fx-odd').forEach(c => c.classList.remove('fx-odd'));
+    if (!k) return;
+    const cards = [...document.querySelectorAll('.card.has-video')];
+    const pick = cards[3] || cards[0];
+    if (pick) pick.classList.add('fx-odd');
+  }
+
+  // ---------- pressure bruise while a finger or mouse is held down ----------
+  let bruise = null, bruiseRaf = 0;
+  document.addEventListener('pointerdown', e => {
+    const k = level('bruise');
+    if (!k || panel.contains(e.target) || btn.contains(e.target)) return;
+    const el = document.createElement('span');
+    el.className = 'fx-bruise';
+    el.style.left = e.clientX + 'px'; el.style.top = e.clientY + 'px';
+    layer.appendChild(el);
+    const t0 = performance.now(), max = 40 + k * 140;
+    bruise = el;
+    const grow = now => {
+      if (bruise !== el) return;
+      const t = Math.max(0, (now - t0 - 300) / 1500);     // starts after a short hold
+      const size = Math.min(max, t * max);
+      el.style.width = el.style.height = size + 'px';
+      el.style.opacity = size ? 1 : 0;
+      bruiseRaf = requestAnimationFrame(grow);
+    };
+    bruiseRaf = requestAnimationFrame(grow);
+  }, true);
+  const releaseBruise = () => {
+    if (!bruise) return;
+    const el = bruise; bruise = null; cancelAnimationFrame(bruiseRaf);
+    el.classList.add('fade'); setTimeout(() => el.remove(), 900);
+  };
+  ['pointerup', 'pointercancel'].forEach(t => addEventListener(t, releaseBruise, true));
+  addEventListener('blur', e => { if (e.target === window) releaseBruise(); });
+
+  // ---------- scroll smear ----------
+  const main = document.querySelector('main');
+  const blurNode = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+  blurNode.setAttribute('width', 0); blurNode.setAttribute('height', 0); blurNode.style.position = 'absolute';
+  blurNode.innerHTML = '<defs><filter id="fx-vblur" x="0" y="-5%" width="100%" height="110%"><feGaussianBlur stdDeviation="0 0"/></filter><filter id="fx-pixel" x="0" y="0"><feFlood x="3" y="3" height="1" width="1"/><feComposite width="7" height="7"/><feTile result="a"/><feComposite in="SourceGraphic" in2="a" operator="in"/><feMorphology operator="dilate" radius="3"/></filter></defs>';
+  document.body.appendChild(blurNode);
+  const gblur = blurNode.querySelector('feGaussianBlur');
+  let lastY = scrollY, lastT = performance.now(), smear = 0, smearRaf = 0;
+  addEventListener('scroll', () => {
+    const k = level('lag');
+    if (!k || still.matches) return;
+    const now = performance.now(), v = (scrollY - lastY) / Math.max(1, now - lastT);
+    lastY = scrollY; lastT = now;
+    smear = Math.max(-1, Math.min(1, smear + v * 0.25));
+    if (!smearRaf) smearRaf = requestAnimationFrame(settle);
+  }, { passive: true });
+  function settle() {
+    const k = level('lag');
+    smear *= 0.86;
+    if (!k || Math.abs(smear) < 0.01) { smear = 0; main.style.transform = ''; main.style.filter = ''; smearRaf = 0; return; }
+    main.style.transform = `translateY(${(smear * 26 * k).toFixed(1)}px)`;
+    gblur.setAttribute('stdDeviation', '0 ' + Math.abs(smear * 7 * k).toFixed(2));
+    main.style.filter = 'url(#fx-vblur)';
+    smearRaf = requestAnimationFrame(settle);
+  }
+
+  // ---------- safe mode: plain fallback rendering, everything still works ----------
+  let safeSheet = null, safeBar = null, offSheets = [];
+  function safeMode(on) {
+    if (on && !safeSheet) {
+      closePanel();
+      offSheets = [...document.styleSheets].filter(sh => !sh.disabled);
+      offSheets.forEach(sh => { sh.disabled = true; });
+      safeSheet = document.createElement('style');
+      safeSheet.textContent = `
+        body { background: #000; color: #c8c8c8; font: 15px/1.55 ui-monospace, Menlo, Consolas, monospace; max-width: 680px; margin: 0 auto; padding: 64px 16px 40px; }
+        a { color: #6cf; } h1, h2 { font-size: 1.1em; color: #fff; }
+        img { max-width: 160px; height: auto; display: block; margin: 6px 0; }
+        video, svg, #fx-layer, .fx-panel, .fx-toggle, .theme-toggle, .tape, .fx-tag, .qr-crack { display: none !important; }
+        button { font: inherit; background: none; color: #fff; border: 1px solid #555; padding: 4px 8px; cursor: pointer; text-align: left; }
+        ul { padding-left: 18px; } li { margin: 8px 0; }
+        .fx-safebar { position: fixed; top: 0; left: 0; right: 0; background: #1a3cff; color: #fff; padding: 10px 16px; display: flex; gap: 12px; align-items: center; justify-content: space-between; z-index: 9; }
+        .fx-safebar button { border-color: #fff; }`;
+      document.head.appendChild(safeSheet);
+      safeBar = document.createElement('div');
+      safeBar.className = 'fx-safebar'; safeBar.setAttribute('role', 'status');
+      safeBar.innerHTML = '<span>SAFE MODE: display driver failed. Links still work.</span><button type="button">Exit safe mode</button>';
+      safeBar.querySelector('button').addEventListener('click', () => safeMode(false));
+      document.body.prepend(safeBar);
+      safeBar.querySelector('button').focus();
+    } else if (!on && safeSheet) {
+      offSheets.forEach(sh => { sh.disabled = false; });
+      safeSheet.remove(); safeBar.remove(); safeSheet = safeBar = null;
+      btn.focus();
+    }
+  }
 
   // ---------- apply ----------
   function apply({ burst = false } = {}) {
@@ -585,7 +755,8 @@
     b.style.setProperty('--fx-scav', level('scav').toFixed(2));
     const scan = $('.fx-scan'); scan.style.opacity = level('scan'); scan.style.display = level('scan') ? '' : 'none';
     $('#fx-flick').classList.toggle('fx-flicker', !!level('scan') && !still.matches);
-    labels();
+    labels(); sourceLeak(); qrCracks(); oddPart(); drawNote();
+    if (!level('lag')) { main.style.transform = ''; main.style.filter = ''; }
     if (!on || suspended) {
       if (!on) { taps = []; repaired = false; creep = 0; }
       term.textContent = ''; cancelAnimationFrame(ghostRaf); $('.fx-dim').style.opacity = 0;
@@ -620,7 +791,7 @@
         <input type="range" min="0" max="100" step="5" data-k="s" aria-label="${e.label} strength">
       </li>`).join('')}
     </ul>
-    <footer><button type="button" data-act="reset">Reset defaults</button><button type="button" data-act="none">All effects off</button><button type="button" data-act="tape">Duct-tape repair</button></footer>`;
+    <footer><button type="button" data-act="reset">Reset defaults</button><button type="button" data-act="none">All effects off</button><button type="button" data-act="tape">Duct-tape repair</button><button type="button" data-act="safe">Safe mode</button></footer>`;
   document.body.appendChild(panel);
   btn.setAttribute('aria-controls', 'fx-panel');
 
@@ -647,7 +818,8 @@
   panel.addEventListener('click', e => {
     const act = e.target.dataset.act;
     if (act === 'tape') { repair(); return; }
-    if (act === 'reset') { state = { ...defaults(), on: true }; }
+    if (act === 'safe') { safeMode(true); return; }
+    if (act === 'reset') { state = { ...defaults(), on: true, log: state.log }; }
     else if (act === 'none') { for (const id in state.fx) state.fx[id].on = false; }
     else if (e.target.closest('.x')) { closePanel(); return; }
     else return;
