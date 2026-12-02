@@ -1,0 +1,172 @@
+{
+  "$schema": "https://raw.githubusercontent.com/jsonresume/resume-schema/v1.0.0/schema.json",
+  "basics": {
+    "name": "Michael Go",
+    "label": "Software Engineering student · AI-directed app developer",
+    "url": "https://greiye.github.io/",
+    "summary": "Builds and ships web apps, 3D browser games and tools by directing AI coding agents (Claude), then reviewing, testing and deploying the results. Open to internships and junior developer roles.",
+    "location": {
+      "city": "Las Vegas",
+      "region": "NV",
+      "countryCode": "US"
+    },
+    "profiles": [
+      {
+        "network": "GitHub",
+        "username": "Greiye",
+        "url": "https://github.com/Greiye"
+      },
+      {
+        "network": "LinkedIn",
+        "url": "https://www.linkedin.com/in/michael-go-82a95a113/"
+      }
+    ]
+  },
+  "education": [
+    {
+      "institution": "Western Governors University",
+      "area": "Software Engineering",
+      "studyType": "Bachelor of Science (in progress)",
+      "url": "https://www.wgu.edu/"
+    }
+  ],
+  "skills": [
+    {
+      "name": "Web development",
+      "keywords": [
+        "JavaScript",
+        "TypeScript",
+        "HTML",
+        "CSS",
+        "Vite",
+        "PWA"
+      ]
+    },
+    {
+      "name": "3D and games",
+      "keywords": [
+        "three.js",
+        "WebGL",
+        "Rapier physics",
+        "WebRTC multiplayer"
+      ]
+    },
+    {
+      "name": "Mobile and devices",
+      "keywords": [
+        "Capacitor (Android)",
+        "Web Bluetooth",
+        "Web Serial",
+        "OBD-II",
+        "Vibration API"
+      ]
+    },
+    {
+      "name": "Tooling and delivery",
+      "keywords": [
+        "Git",
+        "GitHub Actions",
+        "GitHub Pages",
+        "Vitest",
+        "Playwright",
+        "Node.js"
+      ]
+    },
+    {
+      "name": "AI-directed development",
+      "keywords": [
+        "Claude",
+        "multi-LLM prototyping",
+        "code review of AI changes",
+        "build planning and decision logs"
+      ]
+    }
+  ],
+  "projects": [
+    {
+      "name": "Lore Compendium",
+      "description": "Reference site and static JSON API for the fantasy world of Artheria, generated from a Markdown lore repository.",
+      "url": "https://greiye.github.io/ArtheriaCompendium/#/stories",
+      "keywords": [
+        "Node.js",
+        "Markdown (marked)",
+        "three.js",
+        "Static JSON API",
+        "GitHub Pages"
+      ],
+      "repository": "https://github.com/Greiye/ArtheriaCompendium"
+    },
+    {
+      "name": "Tales of Artheria (3D game prototype)",
+      "description": "Browser 3D lore game with a storybook town, character and weapon makers, a dungeon, and mobile support.",
+      "url": "https://greiye.github.io/Artheria.ES.3D.Lore.Game/",
+      "keywords": [
+        "TypeScript",
+        "three.js",
+        "Vite",
+        "Vitest",
+        "Playwright",
+        "WebRTC (Trystero)",
+        "MediaPipe"
+      ],
+      "repository": "https://github.com/Greiye/Artheria.ES.3D.Lore.Game"
+    },
+    {
+      "name": "Garage Health (car maintenance app)",
+      "description": "Vehicle maintenance tracker with a 3D health map, service log, and live OBD-II data over Bluetooth or Web Serial; runs in the browser, as a PC app and on Android.",
+      "url": "https://greiye.github.io/garage-health/",
+      "keywords": [
+        "JavaScript",
+        "three.js",
+        "Vite",
+        "Capacitor (Android)",
+        "IndexedDB (Dexie)",
+        "OBD-II / ELM327",
+        "PWA"
+      ],
+      "repository": "https://github.com/Greiye/garage-health"
+    },
+    {
+      "name": "Haptic Pulse Meditation",
+      "description": "Meditation timer that vibrates the phone once per second so time can be kept with eyes closed.",
+      "url": "https://greiye.github.io/meditation-pulse/",
+      "keywords": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Vibration API",
+        "PWA / service worker"
+      ],
+      "repository": "https://github.com/Greiye/meditation-pulse"
+    },
+    {
+      "name": "Mike's Study App",
+      "description": "Study app for WGU C955 statistics: generated practice tests, corrections, history charts and a degree progress tracker.",
+      "url": "https://greiye.github.io/MikeStudyApp/",
+      "keywords": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "localStorage"
+      ],
+      "repository": "https://github.com/Greiye/MikeStudyApp"
+    },
+    {
+      "name": "Sky Drone (drone game)",
+      "description": "Build RC bots from parts and hunt robots in a 3D arena, solo or peer-to-peer multiplayer, with physics-based flight modes.",
+      "url": "https://greiye.github.io/DroneGame/",
+      "keywords": [
+        "JavaScript",
+        "three.js",
+        "Rapier physics",
+        "PeerJS (WebRTC)",
+        "Vite"
+      ],
+      "repository": "https://github.com/Greiye/DroneGame"
+    }
+  ],
+  "meta": {
+    "canonical": "https://greiye.github.io/resume.json",
+    "lastModified": "2026-12-02"
+  }
+}

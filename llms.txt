@@ -1,0 +1,49 @@
+# Michael Go
+
+> Software Engineering student at Western Governors University (WGU), Las Vegas, Nevada. Builds and ships web apps, 3D browser games and tools by directing AI coding agents (Claude), then reviewing, testing and deploying the results. Open to internships and junior developer roles.
+
+## Contact and profiles
+
+- Portfolio: https://greiye.github.io/
+- Skills CV (dated skill log): https://greiye.github.io/skills-cv/
+- GitHub: https://github.com/Greiye
+- LinkedIn: https://www.linkedin.com/in/michael-go-82a95a113/
+- Machine-readable resume: https://greiye.github.io/resume.json
+
+## How I work
+
+- I set scope and priorities, direct AI coding agents, review and merge every change, and test on real devices (browser, PC app, Android).
+- Every project below is public, with dated commits, and deployed with GitHub Actions or GitHub Pages.
+- I keep a dated skills log, including where I chose to build by hand instead of with AI.
+
+## Skills
+
+- AI-directed software development (Claude)
+- JavaScript
+- TypeScript
+- HTML and CSS
+- three.js / WebGL 3D
+- Vite
+- Progressive web apps
+- Android apps with Capacitor
+- WebRTC peer-to-peer multiplayer
+- Game physics (Rapier)
+- Web Bluetooth / Web Serial (OBD-II)
+- Static site and JSON API generation (Node.js)
+- Automated testing (Vitest, Playwright)
+- GitHub Actions and GitHub Pages deployment
+- Git and pull-request workflow
+
+## Live projects
+
+- [Lore Compendium](https://greiye.github.io/ArtheriaCompendium/#/stories): Reference site and static JSON API for the fantasy world of Artheria, generated from a Markdown lore repository. Stack: Node.js, Markdown (marked), three.js, Static JSON API, GitHub Pages. Source: https://github.com/Greiye/ArtheriaCompendium
+- [Tales of Artheria (3D game prototype)](https://greiye.github.io/Artheria.ES.3D.Lore.Game/): Browser 3D lore game with a storybook town, character and weapon makers, a dungeon, and mobile support. Stack: TypeScript, three.js, Vite, Vitest, Playwright, WebRTC (Trystero), MediaPipe. Source: https://github.com/Greiye/Artheria.ES.3D.Lore.Game
+- [Garage Health (car maintenance app)](https://greiye.github.io/garage-health/): Vehicle maintenance tracker with a 3D health map, service log, and live OBD-II data over Bluetooth or Web Serial; runs in the browser, as a PC app and on Android. Stack: JavaScript, three.js, Vite, Capacitor (Android), IndexedDB (Dexie), OBD-II / ELM327, PWA. Source: https://github.com/Greiye/garage-health
+- [Haptic Pulse Meditation](https://greiye.github.io/meditation-pulse/): Meditation timer that vibrates the phone once per second so time can be kept with eyes closed. Stack: HTML, CSS, JavaScript, Vibration API, PWA / service worker. Source: https://github.com/Greiye/meditation-pulse
+- [Mike's Study App](https://greiye.github.io/MikeStudyApp/): Study app for WGU C955 statistics: generated practice tests, corrections, history charts and a degree progress tracker. Stack: HTML, CSS, JavaScript, localStorage. Source: https://github.com/Greiye/MikeStudyApp
+- [Sky Drone (drone game)](https://greiye.github.io/DroneGame/): Build RC bots from parts and hunt robots in a 3D arena, solo or peer-to-peer multiplayer, with physics-based flight modes. Stack: JavaScript, three.js, Rapier physics, PeerJS (WebRTC), Vite. Source: https://github.com/Greiye/DroneGame
+
+## Prototypes and concepts (work in progress)
+
+- Prototypes: AI Text Storybook RPG, Enemy Intelligent AI, Web Browser 3D Limitations App, Fitness Tracking App, Skills Gaining and Recording App, Healthy Food Nodes App, Personal Calendar Todo API App, Art Gallery App.
+- Concepts: Mech Armor Design (frame armor module for Tales of Artheria), Philosopher App (node graph linking actions to philosophies and outcomes).

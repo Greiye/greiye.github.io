@@ -1,0 +1,19 @@
+# Search engines and AI assistants are welcome.
+User-agent: *
+Allow: /
+Disallow: /portfolio.html
+
+User-agent: GPTBot
+Allow: /
+User-agent: OAI-SearchBot
+Allow: /
+User-agent: ClaudeBot
+Allow: /
+User-agent: Claude-SearchBot
+Allow: /
+User-agent: PerplexityBot
+Allow: /
+User-agent: Google-Extended
+Allow: /
+
+Sitemap: https://greiye.github.io/sitemap.xml

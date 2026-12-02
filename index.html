@@ -3,12 +3,17 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Michael Go</title>
-  <meta name="description" content="Michael Go's software projects: games, apps and tools, plus prototypes and concepts.">
+  <title>Michael Go · Software Engineering Student &amp; AI-Directed App Developer</title>
+  <meta name="description" content="Michael Go, Software Engineering student at WGU in Las Vegas. Live web apps, 3D browser games and tools built with JavaScript, TypeScript and three.js by directing AI coding agents, then testing and shipping them.">
+  <meta name="author" content="Michael Go">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://greiye.github.io/">
+  <link rel="alternate" type="text/markdown" href="https://greiye.github.io/llms.txt" title="Plain-text profile for AI assistants">
+  <link rel="alternate" type="application/json" href="https://greiye.github.io/resume.json" title="Machine-readable resume (JSON Resume)">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://greiye.github.io/">
-  <meta property="og:title" content="Michael Go · Software Projects">
-  <meta property="og:description" content="Games, apps and tools: live projects, prototypes and concepts.">
+  <meta property="og:title" content="Michael Go · Software Engineering Student &amp; AI-Directed App Developer">
+  <meta property="og:description" content="Live web apps, 3D browser games and tools. WGU Software Engineering student in Las Vegas.">
   <meta property="og:image" content="https://greiye.github.io/og.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -64,6 +69,8 @@
       margin: 0 auto;
       padding: clamp(32px, 8vw, 64px) 16px 64px;
     }
+    .tagline { text-align: center; color: var(--muted); font-size: .95rem; line-height: 1.5; margin: calc(-1 * clamp(12px, 4vw, 28px)) auto clamp(24px, 6vw, 36px); max-width: 30em; }
+    .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
     h1 {
       font-family: "Playfair Display", Georgia, serif;
       font-weight: 800;
@@ -259,6 +266,186 @@
     }
   </style>
   <link rel="stylesheet" href="broken.css">
+  <script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebSite",
+   "@id": "https://greiye.github.io/#site",
+   "url": "https://greiye.github.io/",
+   "name": "Michael Go · Software Projects",
+   "publisher": {
+    "@id": "https://greiye.github.io/#me"
+   }
+  },
+  {
+   "@type": "ProfilePage",
+   "@id": "https://greiye.github.io/#page",
+   "url": "https://greiye.github.io/",
+   "name": "Michael Go · Software Engineering student and AI-directed app developer",
+   "isPartOf": {
+    "@id": "https://greiye.github.io/#site"
+   },
+   "mainEntity": {
+    "@id": "https://greiye.github.io/#me"
+   },
+   "dateModified": "2026-12-02"
+  },
+  {
+   "@type": "Person",
+   "@id": "https://greiye.github.io/#me",
+   "name": "Michael Go",
+   "alternateName": "Mike",
+   "url": "https://greiye.github.io/",
+   "image": "https://greiye.github.io/og.jpg",
+   "jobTitle": "Software Engineering student and AI-directed app developer",
+   "description": "Software Engineering student at Western Governors University (WGU) in Las Vegas, Nevada. Builds and ships web apps, 3D browser games and tools by directing AI coding agents, then reviewing, testing and deploying the results.",
+   "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "Las Vegas",
+    "addressRegion": "NV",
+    "addressCountry": "US"
+   },
+   "affiliation": {
+    "@type": "CollegeOrUniversity",
+    "name": "Western Governors University",
+    "url": "https://www.wgu.edu/"
+   },
+   "knowsAbout": [
+    "AI-directed software development (Claude)",
+    "JavaScript",
+    "TypeScript",
+    "HTML and CSS",
+    "three.js / WebGL 3D",
+    "Vite",
+    "Progressive web apps",
+    "Android apps with Capacitor",
+    "WebRTC peer-to-peer multiplayer",
+    "Game physics (Rapier)",
+    "Web Bluetooth / Web Serial (OBD-II)",
+    "Static site and JSON API generation (Node.js)",
+    "Automated testing (Vitest, Playwright)",
+    "GitHub Actions and GitHub Pages deployment",
+    "Git and pull-request workflow"
+   ],
+   "sameAs": [
+    "https://github.com/Greiye",
+    "https://www.linkedin.com/in/michael-go-82a95a113/",
+    "https://greiye.github.io/skills-cv/"
+   ]
+  },
+  {
+   "@type": "ItemList",
+   "name": "Live software projects by Michael Go",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "item": {
+      "@type": "SoftwareApplication",
+      "name": "Lore Compendium",
+      "url": "https://greiye.github.io/ArtheriaCompendium/#/stories",
+      "description": "Reference site and static JSON API for the fantasy world of Artheria, generated from a Markdown lore repository.",
+      "applicationCategory": "WebApplication",
+      "operatingSystem": "Web browser",
+      "author": {
+       "@id": "https://greiye.github.io/#me"
+      },
+      "keywords": "Node.js, Markdown (marked), three.js, Static JSON API, GitHub Pages",
+      "isBasedOn": "https://github.com/Greiye/ArtheriaCompendium"
+     }
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "item": {
+      "@type": "SoftwareApplication",
+      "name": "Tales of Artheria (3D game prototype)",
+      "url": "https://greiye.github.io/Artheria.ES.3D.Lore.Game/",
+      "description": "Browser 3D lore game with a storybook town, character and weapon makers, a dungeon, and mobile support.",
+      "applicationCategory": "WebApplication",
+      "operatingSystem": "Web browser",
+      "author": {
+       "@id": "https://greiye.github.io/#me"
+      },
+      "keywords": "TypeScript, three.js, Vite, Vitest, Playwright, WebRTC (Trystero), MediaPipe",
+      "isBasedOn": "https://github.com/Greiye/Artheria.ES.3D.Lore.Game"
+     }
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "item": {
+      "@type": "SoftwareApplication",
+      "name": "Garage Health (car maintenance app)",
+      "url": "https://greiye.github.io/garage-health/",
+      "description": "Vehicle maintenance tracker with a 3D health map, service log, and live OBD-II data over Bluetooth or Web Serial; runs in the browser, as a PC app and on Android.",
+      "applicationCategory": "WebApplication",
+      "operatingSystem": "Web browser",
+      "author": {
+       "@id": "https://greiye.github.io/#me"
+      },
+      "keywords": "JavaScript, three.js, Vite, Capacitor (Android), IndexedDB (Dexie), OBD-II / ELM327, PWA",
+      "isBasedOn": "https://github.com/Greiye/garage-health"
+     }
+    },
+    {
+     "@type": "ListItem",
+     "position": 4,
+     "item": {
+      "@type": "SoftwareApplication",
+      "name": "Haptic Pulse Meditation",
+      "url": "https://greiye.github.io/meditation-pulse/",
+      "description": "Meditation timer that vibrates the phone once per second so time can be kept with eyes closed.",
+      "applicationCategory": "WebApplication",
+      "operatingSystem": "Web browser",
+      "author": {
+       "@id": "https://greiye.github.io/#me"
+      },
+      "keywords": "HTML, CSS, JavaScript, Vibration API, PWA / service worker",
+      "isBasedOn": "https://github.com/Greiye/meditation-pulse"
+     }
+    },
+    {
+     "@type": "ListItem",
+     "position": 5,
+     "item": {
+      "@type": "SoftwareApplication",
+      "name": "Mike's Study App",
+      "url": "https://greiye.github.io/MikeStudyApp/",
+      "description": "Study app for WGU C955 statistics: generated practice tests, corrections, history charts and a degree progress tracker.",
+      "applicationCategory": "WebApplication",
+      "operatingSystem": "Web browser",
+      "author": {
+       "@id": "https://greiye.github.io/#me"
+      },
+      "keywords": "HTML, CSS, JavaScript, localStorage",
+      "isBasedOn": "https://github.com/Greiye/MikeStudyApp"
+     }
+    },
+    {
+     "@type": "ListItem",
+     "position": 6,
+     "item": {
+      "@type": "SoftwareApplication",
+      "name": "Sky Drone (drone game)",
+      "url": "https://greiye.github.io/DroneGame/",
+      "description": "Build RC bots from parts and hunt robots in a 3D arena, solo or peer-to-peer multiplayer, with physics-based flight modes.",
+      "applicationCategory": "WebApplication",
+      "operatingSystem": "Web browser",
+      "author": {
+       "@id": "https://greiye.github.io/#me"
+      },
+      "keywords": "JavaScript, three.js, Rapier physics, PeerJS (WebRTC), Vite",
+      "isBasedOn": "https://github.com/Greiye/DroneGame"
+     }
+    }
+   ]
+  }
+ ]
+}
+  </script>
 </head>
 <body>
 <button class="theme-toggle" type="button" aria-label="Toggle night mode" title="Toggle night mode">
@@ -267,11 +454,12 @@
 </button>
 <main>
   <h1>Michael Go<br>Software Projects</h1>
+  <p class="tagline">Software Engineering student at WGU · AI-directed web, game &amp; app development · Las Vegas, NV</p>
   <img class="page-qr" src="qr/home.webp" width="540" height="540" alt="Animated QR code for greiye.github.io">
   <section class="group about" aria-labelledby="g-about">
     <h2 id="g-about"><button class="group-toggle" type="button" aria-expanded="false" aria-controls="b-about">About me<span class="chev"></span></button></h2>
     <div class="group-body" id="b-about" hidden>
-      <p class="desc">Software Engineering student at WGU, based in Las Vegas, NV. I build games, apps and tools for the web: the 3D world of Artheria with friends, plus practical apps for study, fitness, cars and meditation.</p>
+      <p class="desc">Software Engineering student at Western Governors University (WGU), based in Las Vegas, NV. I build and ship web apps, 3D browser games and tools by directing AI coding agents (Claude), then reviewing, testing and deploying the results. Stack: JavaScript, TypeScript, three.js, Vite, PWAs, Capacitor for Android, WebRTC multiplayer and GitHub Actions. Open to internships and junior developer roles.</p>
       <ul class="social">
         <li><a href="https://github.com/Greiye">GitHub</a></li>
         <li><a href="https://www.linkedin.com/in/michael-go-82a95a113/">LinkedIn</a></li>
@@ -288,7 +476,7 @@
         <div class="drawer"><div><div class="drawer-inner">
           <div class="details"><p>An abbey-library reference site for the world of Artheria: places, peoples, characters, gods, creatures, history and a timeline, with tales on a 3D bookshelf and "Sources disagree" notes in the margins. The same content is published as a static JSON API.</p><ul class="tags"><li>Lore site</li><li>Static JSON API</li><li>No server</li></ul></div>
           <img src="qr/lore-compendium.svg" alt="QR code for Lore Compendium" loading="lazy">
-          <a class="enter" href="https://greiye.github.io/ArtheriaCompendium/#/stories">Enter project</a>
+          <a class="enter" href="https://greiye.github.io/ArtheriaCompendium/#/stories">Enter project<span class="sr-only">: Lore Compendium</span></a>
         </div></div></div>
       </li>
       <li class="card has-video" style="--img:url('BonnEdited.webp'); --pos:center 60%;">
@@ -296,7 +484,7 @@
         <div class="drawer"><div><div class="drawer-inner">
           <div class="details"><p>Tales of Artheria: arrive by stagecoach at a storybook town beside the Ruined Library. Read and write lore, make characters and weapons, follow a missing-party mystery and delve the dungeon under the library.</p><ul class="tags"><li>3D</li><li>PC, phone & tablet</li><li>No install</li></ul></div>
           <img src="qr/3d-game-prototype.svg" alt="QR code for 3D Game Prototype" loading="lazy">
-          <a class="enter" href="https://greiye.github.io/Artheria.ES.3D.Lore.Game/">Enter project</a>
+          <a class="enter" href="https://greiye.github.io/Artheria.ES.3D.Lore.Game/">Enter project<span class="sr-only">: 3D Game Prototype</span></a>
         </div></div></div>
       </li>
     </ul>
@@ -310,7 +498,7 @@
         <div class="drawer"><div><div class="drawer-inner">
           <div class="details"><p>Vehicle maintenance tracker with a 3D health map. Every part is colour-coded by health from service intervals, age, measurements and live OBD alerts, with a full service log, receipts, photos and tire rotation history.</p><ul class="tags"><li>3D model</li><li>OBD over Bluetooth</li><li>Service log</li></ul></div>
           <img src="qr/garage-health.svg" alt="QR code for Car Maintenance App" loading="lazy">
-          <a class="enter" href="https://greiye.github.io/garage-health/">Enter project</a>
+          <a class="enter" href="https://greiye.github.io/garage-health/">Enter project<span class="sr-only">: Car Maintenance App</span></a>
         </div></div></div>
       </li>
       <li class="card has-video">
@@ -318,7 +506,7 @@
         <div class="drawer"><div><div class="drawer-inner">
           <div class="details"><p>A meditation timer that vibrates your phone once per second, so you can keep time with your eyes closed. Open or countdown sessions, minute markers, a soft tick, and a fade-out over the last ten pulses.</p><ul class="tags"><li>Vibration API</li><li>Installable</li><li>Plain HTML/JS</li></ul></div>
           <img src="qr/meditation-pulse.svg" alt="QR code for Haptic Pulse Meditation" loading="lazy">
-          <a class="enter" href="https://greiye.github.io/meditation-pulse/">Enter project</a>
+          <a class="enter" href="https://greiye.github.io/meditation-pulse/">Enter project<span class="sr-only">: Haptic Pulse Meditation</span></a>
         </div></div></div>
       </li>
       <li class="card has-video">
@@ -326,7 +514,7 @@
         <div class="drawer"><div><div class="drawer-inner">
           <div class="details"><p>A notebook-styled study app for WGU C955 (Applied Probability and Statistics): randomly generated practice tests by topic, red-pen corrections, test history charts and a degree progress tracker.</p><ul class="tags"><li>Practice tests</li><li>Progress tracker</li><li>Single page</li></ul></div>
           <img src="qr/mike-study-app.svg" alt="QR code for Mike's Study App" loading="lazy">
-          <a class="enter" href="https://greiye.github.io/MikeStudyApp/">Enter project</a>
+          <a class="enter" href="https://greiye.github.io/MikeStudyApp/">Enter project<span class="sr-only">: Mike&#39;s Study App</span></a>
         </div></div></div>
       </li>
       <li class="card has-video">
@@ -334,7 +522,7 @@
         <div class="drawer"><div><div class="drawer-inner">
           <div class="details"><p>Sky Drone: build RC bots from parts (frames, batteries, quad, wheels, boat or fixed-wing) and hunt terminator robots in a city arena, solo or in peer-to-peer multiplayer, with analog or thermal camera feeds.</p><ul class="tags"><li>Rapier physics</li><li>P2P multiplayer</li><li>Flight modes</li></ul></div>
           <img src="qr/drone-game.svg" alt="QR code for Drone Game" loading="lazy">
-          <a class="enter" href="https://greiye.github.io/DroneGame/">Enter project</a>
+          <a class="enter" href="https://greiye.github.io/DroneGame/">Enter project<span class="sr-only">: Drone Game</span></a>
         </div></div></div>
       </li>
     </ul>
