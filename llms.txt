@@ -45,5 +45,6 @@
 
 ## Prototypes and concepts (work in progress)
 
-- Prototypes: AI Text Storybook RPG, Enemy Intelligent AI, Web Browser 3D Limitations App, Fitness Tracking App, Skills Gaining and Recording App, Healthy Food Nodes App, Personal Calendar Todo API App, Art Gallery App.
+- Playable prototype: [Medieval Mech Module](https://greiye.github.io/Medieval-Mech-Module/): frame-armor mech builder and duel for the Artheria games; 60 armor parts over 18 zones, layered protection, repairable damage, AI opponents. Stack: JavaScript, three.js.
+- Prototypes in planning: AI Text Storybook RPG, Enemy Intelligent AI, Web Browser 3D Limitations App, Fitness Tracking App, Skills Gaining and Recording App, Healthy Food Nodes App, Personal Calendar Todo API App, Art Gallery App.
 - Concepts: Mech Armor Design (frame armor module for Tales of Artheria), Philosopher App (node graph linking actions to philosophies and outcomes).
