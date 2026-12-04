@@ -163,6 +163,19 @@
         "Vite"
       ],
       "repository": "https://github.com/Greiye/DroneGame"
+    },
+    {
+      "name": "TTRPG Session Tool",
+      "description": "Jackbox-style tabletop RPG tool: a laptop hosts the game on the TV and players join from their phones by QR code over local Wi-Fi, with a 3D isometric battle map, visual-novel NPC dialogue and per-viewer state filtering. Self-hosted, so there is no hosted demo.",
+      "keywords": [
+        "Node.js",
+        "Express",
+        "Socket.IO",
+        "three.js",
+        "esbuild",
+        "Playwright"
+      ],
+      "repository": "https://github.com/Greiye/TTRPG-Session-Tool"
     }
   ],
   "meta": {
