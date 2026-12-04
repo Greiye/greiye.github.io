@@ -43,6 +43,10 @@
 - [Mike's Study App](https://greiye.github.io/MikeStudyApp/): Study app for WGU C955 statistics: generated practice tests, corrections, history charts and a degree progress tracker. Stack: HTML, CSS, JavaScript, localStorage. Source: https://github.com/Greiye/MikeStudyApp
 - [Sky Drone (drone game)](https://greiye.github.io/DroneGame/): Build RC bots from parts and hunt robots in a 3D arena, solo or peer-to-peer multiplayer, with physics-based flight modes. Stack: JavaScript, three.js, Rapier physics, PeerJS (WebRTC), Vite. Source: https://github.com/Greiye/DroneGame
 
+## Self-hosted project
+
+- TTRPG Session Tool: Jackbox-style tabletop RPG tool. A laptop hosts the game and shows the table on the TV; players join from their phones by QR code over local Wi-Fi. 3D isometric battle map with line of sight and cover, visual-novel NPC dialogue, saved characters, and per-viewer state filtering so DM secrets never reach phones. Runs on the host's laptop, so there is no hosted demo. Stack: Node.js, Express, Socket.IO, three.js, esbuild, Playwright. Source: https://github.com/Greiye/TTRPG-Session-Tool
+
 ## Prototypes and concepts (work in progress)
 
 - Playable prototype: [Medieval Mech Module](https://greiye.github.io/Medieval-Mech-Module/): frame-armor mech builder and duel for the Artheria games; 60 armor parts over 18 zones, layered protection, repairable damage, AI opponents. Stack: JavaScript, three.js.
