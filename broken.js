@@ -81,11 +81,12 @@
     img.replaceWith(w); w.append(img);
   });
   const qr = document.querySelector('.page-qr');
-  if (qr && !qr.parentElement.classList.contains('qr-wrap')) {
+  const qrBox = qr && (qr.closest('picture') || qr);   // keep <picture> intact so the animated source still applies
+  if (qrBox && !qrBox.parentElement.classList.contains('qr-wrap')) {
     const wrap = document.createElement('span');
     wrap.className = 'qr-wrap';
-    qr.replaceWith(wrap);
-    wrap.append(qr);
+    qrBox.replaceWith(wrap);
+    wrap.append(qrBox);
     wrap.insertAdjacentHTML('beforeend', '<span class="tape t1"></span><span class="tape t2"></span><span class="tape t3"></span>');
   }
 
