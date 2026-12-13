@@ -1,0 +1,327 @@
+{
+ "$schema": "./skills.schema.json",
+ "version": 1,
+ "updated": "2026-12-13",
+ "scale": "rubric.md (1-5, evidence-gated)",
+ "visibility": {
+  "public": [
+   "technical"
+  ]
+ },
+ "skills": [
+  {
+   "id": "decision-log",
+   "skill": "Decision log and build planning",
+   "category": "technical",
+   "level": 2,
+   "claimed_level": null,
+   "estimate_1_10": null,
+   "status": "active",
+   "evidence": [
+    {
+     "date": "2026-11-08",
+     "type": "doc",
+     "provenance": "ai-directed",
+     "note": "Artheria assumptions, rebuild plan, vision docs",
+     "link": "https://github.com/Greiye/Artheria.ES.3D.Lore.Game/blob/main/docs/rebuild-plan.md"
+    }
+   ],
+   "history": [
+    {
+     "month": "2026-11",
+     "level": 2,
+     "claimed_level": null
+    }
+   ]
+  },
+  {
+   "id": "dashboard-pipeline",
+   "skill": "Dashboard pipeline design",
+   "category": "technical",
+   "level": 2,
+   "claimed_level": null,
+   "estimate_1_10": null,
+   "status": "active",
+   "evidence": [
+    {
+     "date": "2026-11-08",
+     "type": "repo",
+     "provenance": "ai-directed",
+     "note": "Garage Health: OBD read, diagnostics, dashboard, CSV export, sync",
+     "link": "https://github.com/Greiye/garage-health"
+    }
+   ],
+   "history": [
+    {
+     "month": "2026-11",
+     "level": 2,
+     "claimed_level": null
+    }
+   ]
+  },
+  {
+   "id": "per-build-analysis",
+   "skill": "Per-build analysis",
+   "category": "technical",
+   "level": 2,
+   "claimed_level": null,
+   "estimate_1_10": null,
+   "status": "active",
+   "evidence": [
+    {
+     "date": "2026-11-08",
+     "type": "doc",
+     "provenance": "ai-directed",
+     "note": "64-part changelog, e2e tests, before/after screenshots",
+     "link": "https://github.com/Greiye/Artheria.ES.3D.Lore.Game/blob/main/CHANGELOG.md"
+    }
+   ],
+   "history": [
+    {
+     "month": "2026-11",
+     "level": 2,
+     "claimed_level": null
+    }
+   ]
+  },
+  {
+   "id": "token-sync",
+   "skill": "Phone and PC data sync with a scoped access token",
+   "category": "technical",
+   "level": 2,
+   "claimed_level": null,
+   "estimate_1_10": null,
+   "status": "active",
+   "evidence": [
+    {
+     "date": "2026-11-08",
+     "type": "repo",
+     "provenance": "ai-directed",
+     "note": "Private data repo + fine-grained token; confirmed sync PC to phone",
+     "link": "https://github.com/Greiye/garage-health"
+    }
+   ],
+   "history": [
+    {
+     "month": "2026-11",
+     "level": 2,
+     "claimed_level": null
+    }
+   ]
+  },
+  {
+   "id": "ai-hardening-tests",
+   "skill": "AI-driven back/bot testing for software hardening",
+   "category": "technical",
+   "level": null,
+   "claimed_level": null,
+   "estimate_1_10": null,
+   "status": "in-progress",
+   "evidence": [],
+   "history": [
+    {
+     "month": "2026-11",
+     "level": null,
+     "claimed_level": null
+    }
+   ]
+  },
+  {
+   "id": "codebase-reuse",
+   "skill": "Porting code from an AI-built repo into a current project",
+   "category": "technical",
+   "level": 1,
+   "claimed_level": null,
+   "estimate_1_10": null,
+   "status": "active",
+   "evidence": [
+    {
+     "date": "2026-12-01",
+     "type": "log",
+     "provenance": "self-reported",
+     "note": "Reused AI repo code in the Drone repo"
+    }
+   ],
+   "history": [
+    {
+     "month": "2026-12",
+     "level": 1,
+     "claimed_level": null
+    }
+   ]
+  },
+  {
+   "id": "github-profile-qr",
+   "skill": "GitHub profile redesign with QR codes",
+   "category": "technical",
+   "level": 2,
+   "claimed_level": null,
+   "estimate_1_10": null,
+   "status": "active",
+   "evidence": [
+    {
+     "date": "2026-11-30",
+     "type": "page",
+     "provenance": "self-reported",
+     "note": "Shipped profile redesign",
+     "link": "https://github.com/Greiye"
+    }
+   ],
+   "history": [
+    {
+     "month": "2026-12",
+     "level": 2,
+     "claimed_level": null
+    }
+   ]
+  },
+  {
+   "id": "google-maps-api",
+   "skill": "Google Maps API integration",
+   "category": "technical",
+   "level": 1,
+   "claimed_level": null,
+   "estimate_1_10": null,
+   "status": "in-progress",
+   "evidence": [
+    {
+     "date": "2026-11-30",
+     "type": "log",
+     "provenance": "self-reported",
+     "note": "Attempted, did not work"
+    }
+   ],
+   "history": [
+    {
+     "month": "2026-12",
+     "level": 1,
+     "claimed_level": null
+    }
+   ]
+  },
+  {
+   "id": "hand-edit-html",
+   "skill": "Hand-build or hand-edit without AI",
+   "category": "technical",
+   "level": 1,
+   "claimed_level": null,
+   "estimate_1_10": null,
+   "status": "in-progress",
+   "evidence": [
+    {
+     "date": "2026-11-20",
+     "type": "log",
+     "provenance": "hand-built",
+     "note": "Edited HTML by hand to save tokens"
+    }
+   ],
+   "history": [
+    {
+     "month": "2026-11",
+     "level": 1,
+     "claimed_level": null
+    }
+   ]
+  },
+  {
+   "id": "rag-evals",
+   "skill": "RAG system + eval harness",
+   "category": "technical",
+   "level": null,
+   "claimed_level": null,
+   "estimate_1_10": null,
+   "status": "planned",
+   "evidence": [],
+   "history": [
+    {
+     "month": "2026-12",
+     "level": null,
+     "claimed_level": null
+    }
+   ]
+  },
+  {
+   "id": "cicd-iac",
+   "skill": "CI/CD pipeline with infrastructure as code",
+   "category": "technical",
+   "level": null,
+   "claimed_level": null,
+   "estimate_1_10": null,
+   "status": "planned",
+   "evidence": [],
+   "history": [
+    {
+     "month": "2026-12",
+     "level": null,
+     "claimed_level": null
+    }
+   ]
+  },
+  {
+   "id": "debug-writeup",
+   "skill": "Debug logs and non-deterministic debugging writeup",
+   "category": "technical",
+   "level": null,
+   "claimed_level": null,
+   "estimate_1_10": null,
+   "status": "planned",
+   "evidence": [],
+   "history": [
+    {
+     "month": "2026-12",
+     "level": null,
+     "claimed_level": null
+    }
+   ]
+  },
+  {
+   "id": "hardware-diag",
+   "skill": "Hardware diagnostics and repair (auto, PC, FPV)",
+   "category": "technical",
+   "level": 1,
+   "claimed_level": null,
+   "estimate_1_10": null,
+   "status": "active",
+   "evidence": [
+    {
+     "date": "2026-12-13",
+     "type": "log",
+     "provenance": "self-reported",
+     "note": "Mustang V6 diagnostics, valve cover gasket, transmission swap, PC builds; needs dated photos"
+    }
+   ],
+   "history": [
+    {
+     "month": "2026-12",
+     "level": 1,
+     "claimed_level": null
+    }
+   ]
+  },
+  {
+   "id": "marketplace-deploy",
+   "skill": "Marketplace deployment",
+   "category": "technical",
+   "level": 1,
+   "claimed_level": null,
+   "estimate_1_10": null,
+   "status": "in-progress",
+   "evidence": [
+    {
+     "date": "2026-11-08",
+     "type": "page",
+     "provenance": "self-reported",
+     "note": "2 projects on itch.io, not yet verified",
+     "link": "https://greiye.itch.io/"
+    }
+   ],
+   "history": [
+    {
+     "month": "2026-11",
+     "level": 1,
+     "claimed_level": null
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,34 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "Skills inventory",
+ "type": "object",
+ "required": ["version", "updated", "skills"],
+ "properties": {
+  "version": {"type": "integer"},
+  "updated": {"type": "string", "format": "date"},
+  "visibility": {"type": "object", "properties": {"public": {"type": "array", "items": {"type": "string"}}, "private": {"type": "array", "items": {"type": "string"}}}},
+  "skills": {"type": "array", "items": {
+   "type": "object",
+   "required": ["id", "skill", "category", "status", "evidence", "history"],
+   "properties": {
+    "id": {"type": "string", "pattern": "^[a-z0-9-]+$"},
+    "skill": {"type": "string"},
+    "category": {"enum": ["technical", "mental", "fitness", "financial", "social"]},
+    "level": {"type": ["integer", "null"], "minimum": 1, "maximum": 5, "description": "Verified level per rubric.md; null = unrated"},
+    "claimed_level": {"type": ["integer", "null"], "minimum": 1, "maximum": 5},
+    "estimate_1_10": {"type": ["integer", "null"], "minimum": 1, "maximum": 10},
+    "status": {"enum": ["planned", "in-progress", "active"]},
+    "evidence": {"type": "array", "items": {
+     "type": "object", "required": ["date", "type", "provenance", "note"],
+     "properties": {
+      "date": {"type": "string", "format": "date"},
+      "type": {"enum": ["commit", "repo", "page", "screenshot", "video", "doc", "log", "cert", "measurement", "testimony"]},
+      "provenance": {"enum": ["hand-built", "ai-directed", "ai-generated", "self-reported", "third-party"]},
+      "link": {"type": "string", "format": "uri"},
+      "note": {"type": "string"}}}},
+    "history": {"type": "array", "items": {
+     "type": "object", "required": ["month"],
+     "properties": {"month": {"type": "string", "pattern": "^\\d{4}-\\d{2}$"}, "level": {"type": ["integer", "null"]}, "claimed_level": {"type": ["integer", "null"]}}}}
+   }}}
+ }
+}
