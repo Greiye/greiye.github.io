@@ -170,6 +170,20 @@
       "repository": "https://github.com/Greiye/DroneGame"
     },
     {
+      "name": "Way of the Monk (webcam fitness RPG)",
+      "description": "Walk in place to move through a 3D temple and throw real Muay Thai and boxing strikes at a dummy or sparring partner, with per-strike form checks from in-browser pose tracking; no video leaves the machine.",
+      "url": "https://greiye.github.io/Way-of-the-Monk/",
+      "keywords": [
+        "TypeScript",
+        "three.js",
+        "MediaPipe Pose Landmarker",
+        "Vite",
+        "Vitest",
+        "Playwright"
+      ],
+      "repository": "https://github.com/Greiye/Way-of-the-Monk"
+    },
+    {
       "name": "TTRPG Session Tool",
       "description": "Jackbox-style tabletop RPG tool: a laptop hosts the game on the TV and players join from their phones by QR code over local Wi-Fi, with a 3D isometric battle map, visual-novel NPC dialogue and per-viewer state filtering. Self-hosted, so there is no hosted demo.",
       "keywords": [
