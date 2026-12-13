@@ -13,7 +13,7 @@ Every level needs evidence. No evidence means unrated, whatever the estimate say
 - `level` is the verified level: the highest level whose evidence exists. `claimed_level` is your estimate (old 1-10 rating ÷ 2, rounded up). The gap between them is the to-do list.
 - Provenance on each evidence entry: `hand-built`, `ai-directed`, `ai-generated`, `self-reported`, `third-party`.
 - `self-reported` evidence caps a skill at level 1 until a link or file backs it.
-- Mental, fitness, financial and social skills follow the same ladder. Evidence there is a log, a measurement (mile time, lift, savings rate) or third-party feedback.
+- Mental, fitness and social skills follow the same ladder. Evidence there is a log, a measurement (mile time, lift) or third-party feedback.
 - Add one `history` entry per month when the level changes. That is what the growth chart reads.
 
 ## Mapping from the old 1-10 estimates
@@ -35,13 +35,11 @@ The same 1–5 ladder covers every area. A level needs evidence of the kinds bel
 |---|---|---|---|
 | Fitness | Dated benchmark retests (push-ups, pull-ups, bench/squat/deadlift, mile), workout log, training video or photo, sparring/competition record | Retest on video or app export, not memory | Competition result or coach/trainer sign-off |
 | Mental | No-AI quiz-app scores, timed focus blocks, katas, calibration quiz | No-AI timed test at a set bar | Exam/cert score, or you taught it |
-| Financial | Monthly savings rate, budget variance, bot edge over 200 trades, portfolio vs index | 3 months of exports, not estimates | Third-party record (lender, employer offer, audited result) |
 | Social | Support-log ratings, recorded demo, peer feedback, doc followed without help | Feedback from someone else | Reference, manager review, or mentoring someone |
 
 - Baselines from the Nov 11 inventories are logged as `self-reported` tests. Each retest with proof (video, app export, sign-off) replaces "self-reported" and moves the skill up.
 - Evidence types added: `competition`, `sign-off`.
 
 ## Privacy
-- Public by default: technical only.
-- Private by default: fitness, mental, financial, social. They stay in the project files and are never pushed.
-- Set `"public": true` on one skill to publish just that skill (e.g. Mile run or Focus). Financial amounts should stay private; publish only a percent or a level if at all.
+- Public: technical, mental, fitness and social. Financial skills and figures stay private and are never pushed.
+- Set `"public": true` on one skill to publish just that skill (e.g. Mile run or Focus).
