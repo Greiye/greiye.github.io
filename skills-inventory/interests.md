@@ -26,7 +26,9 @@ Source: Interest Map artifact (36 interests, 9 domains, 7 projects, priority tra
 | AI & software | RAG + evals, CI/CD + IaC, local AI art, minimal Anthropic API agent loops, Python + vanilla web | Core technical | technical.md |
 | Mechanics | 2002 Mustang V6 diagnostics, valve cover gasket, transmission swap, FPV goggles + head tracking, PC builds, Nellis Auction parts | Hardware troubleshooting, diagnostics (feeds Garage Health, Drone repo, IT support) | technical.md (not yet rated) |
 | Analytics | Roulette EV/bankroll, dividend investing, forex tooling, passive-income Play Store apps | Quant reasoning, financial skills, app monetization | technical.md |
-| Training | MMA / combat sports, fitness tracking vs. benchmarks | Physical | fitness.md |
+| Training | MMA / combat sports, fitness tracking vs. benchmarks, Bayesian curls (cable curl, behind-body) | Physical | fitness.md |
+| Security | Automotive security research (CAN bus, OBD-II, UDS, ISO-TP), on own vehicle or bench rig only | Embedded networks, security (builds on Garage Health OBD-II work) | technical.md (not yet rated) |
+| Cooking | Making desserts | Baking, recipe precision, home skills | not yet tracked |
 | Games | Modded Minecraft, D&D, Daggerheart, roguelikes, Valheim building, Vintage Story, Ren'Py isometric movement | Game design reference, systems thinking | mental.md (Systems thinking 5) |
 | Creative | Creative writing, drawing, painting, collaborative worldbuilding | Writing (docs, writeups), visual design | mental.md |
 | Local scene | Local artisan markets, maker culture / expos | Networking, social | not yet tracked |
@@ -38,3 +40,5 @@ Source: Interest Map artifact (36 interests, 9 domains, 7 projects, priority tra
 
 ## Changelog
 - v1 2026-12-13: Created from Interest Map artifact.
+- 2026-12-13: Added Bayesian curls (Training) and making desserts (new Cooking domain).
+- 2026-12-13: Added automotive security research (new Security domain).
