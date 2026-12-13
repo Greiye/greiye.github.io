@@ -1,6 +1,6 @@
 # Michael Go
 
-> Software Engineering student at Western Governors University (WGU), Las Vegas, Nevada. Technical lead and product owner for AI coding agents (Claude). Defines requirements, acceptance criteria and a prioritised backlog; sets architecture and interfaces; breaks work into scoped tasks for the agents; reviews and merges every change; and accepts builds only after testing on real devices. Ships web apps, 3D browser games and tools. Open to internships and junior developer roles.
+> Software Engineering student at Western Governors University (WGU), Las Vegas, Nevada. Experience directing AI coding agents (Claude) to build and ship software, doing the work a technical lead and product owner would do: writing requirements and acceptance criteria, setting scope and priorities, defining architecture and interfaces, breaking work into scoped tasks for the agents, reviewing and merging every change, keeping a decision log, and accepting a build only after testing it on real devices. Ships web apps, 3D browser games and tools. Open to internships and junior developer roles.
 
 ## Contact and profiles
 
@@ -12,17 +12,17 @@
 
 ## How I work
 
-- Role: technical lead and product owner. AI coding agents (Claude) write the code; I own what gets built and whether it is accepted.
-- Product owner: I write requirements and acceptance criteria, set scope, and keep a prioritised backlog.
-- Technical lead: I set architecture and interfaces, break work into scoped agent tasks, review and merge every change, and keep a decision log.
+- Experience directing AI coding agents (Claude): the agents write the code; I decide what gets built and whether it is accepted. This is the work a technical lead and product owner would do; I do not hold those job titles.
+- Product side: I write requirements and acceptance criteria, set scope, and keep a prioritised backlog.
+- Technical side: I define architecture and interfaces, break work into scoped agent tasks, review and merge every change, and keep a decision log.
 - Acceptance: a build is accepted only after I test it on real devices (browser, PC app, Android).
 - Every project below is public, with dated commits, and deployed with GitHub Actions or GitHub Pages.
 - I keep a dated skills log, including where I chose to build by hand instead of with AI.
 
 ## Skills
 
-- Technical leadership of AI coding agents (Claude)
-- Product ownership: requirements, acceptance criteria, backlog
+- Directing AI coding agents (Claude)
+- Requirements, acceptance criteria and backlog
 - Software architecture and interface design
 - Code review
 - JavaScript
