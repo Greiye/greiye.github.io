@@ -1,0 +1,8 @@
+{
+ "_note": "GitHub repo -> skills.json ids. Monthly commit counts become evidence for these skills. Edit freely.",
+ "Greiye/garage-health": ["token-sync", "dashboard-pipeline"],
+ "Greiye/Artheria.ES.3D.Lore.Game": ["decision-log", "per-build-analysis"],
+ "Greiye/DroneGame": ["codebase-reuse"],
+ "Greiye/Greiye": ["github-profile-qr"],
+ "Greiye/greiye.github.io": ["hand-edit-html"]
+}

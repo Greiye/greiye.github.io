@@ -1,0 +1,54 @@
+name: Skills cards and snapshots
+
+on:
+  push:
+    branches: [main]
+    paths: ["skills-inventory/**"]
+  schedule:
+    - cron: "0 9 1 * *"        # monthly: pull GitHub commits in as evidence
+    - cron: "0 10 1 1,4,7,10 *" # quarterly: snapshot tag
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: skills-cards
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Import GitHub commits as evidence (monthly or manual)
+        if: github.event_name == 'workflow_dispatch' || github.event.schedule == '0 9 1 * *'
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python -I skills-inventory/widget/import_github_commits.py --since "$(date -u -d '-35 days' +%F)"
+
+      - name: Rebuild skills card and gap report
+        run: |
+          python -I skills-inventory/widget/make_card.py
+          python -I skills-inventory/widget/gap_report.py skills-inventory/roles/systems-engineer.json skills-inventory/skills.json skills-inventory/roles/systems-engineer-gap.md
+
+      - name: Commit if anything changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add skills-inventory
+          if git diff --cached --quiet; then echo "No changes"; else git commit -m "Rebuild skills card and gap report [skip ci]" && git push; fi
+
+      - name: Quarterly snapshot tag
+        if: github.event.schedule == '0 10 1 1,4,7,10 *'
+        run: |
+          Q=$(( ($(date -u +%-m) - 1) / 3 + 1 ))
+          TAG="skills-$(date -u +%Y)-Q${Q}"
+          if git rev-parse "$TAG" >/dev/null 2>&1; then echo "$TAG exists"; else git tag -a "$TAG" -m "Skills snapshot $TAG" && git push origin "$TAG"; fi
+          echo "Compare: https://github.com/${GITHUB_REPOSITORY}/compare/${TAG}...main"

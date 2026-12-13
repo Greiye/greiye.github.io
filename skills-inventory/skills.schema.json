@@ -2,33 +2,255 @@
  "$schema": "https://json-schema.org/draft/2020-12/schema",
  "title": "Skills inventory",
  "type": "object",
- "required": ["version", "updated", "skills"],
+ "required": [
+  "version",
+  "updated",
+  "skills"
+ ],
  "properties": {
-  "version": {"type": "integer"},
-  "updated": {"type": "string", "format": "date"},
-  "visibility": {"type": "object", "properties": {"public": {"type": "array", "items": {"type": "string"}}, "private": {"type": "array", "items": {"type": "string"}}}},
-  "skills": {"type": "array", "items": {
+  "version": {
+   "type": "integer"
+  },
+  "updated": {
+   "type": "string",
+   "format": "date"
+  },
+  "visibility": {
    "type": "object",
-   "required": ["id", "skill", "category", "status", "evidence", "history"],
    "properties": {
-    "id": {"type": "string", "pattern": "^[a-z0-9-]+$"},
-    "skill": {"type": "string"},
-    "category": {"enum": ["technical", "mental", "fitness", "financial", "social"]},
-    "level": {"type": ["integer", "null"], "minimum": 1, "maximum": 5, "description": "Verified level per rubric.md; null = unrated"},
-    "claimed_level": {"type": ["integer", "null"], "minimum": 1, "maximum": 5},
-    "estimate_1_10": {"type": ["integer", "null"], "minimum": 1, "maximum": 10},
-    "status": {"enum": ["planned", "in-progress", "active"]},
-    "evidence": {"type": "array", "items": {
-     "type": "object", "required": ["date", "type", "provenance", "note"],
-     "properties": {
-      "date": {"type": "string", "format": "date"},
-      "type": {"enum": ["commit", "repo", "page", "screenshot", "video", "doc", "log", "cert", "measurement", "testimony"]},
-      "provenance": {"enum": ["hand-built", "ai-directed", "ai-generated", "self-reported", "third-party"]},
-      "link": {"type": "string", "format": "uri"},
-      "note": {"type": "string"}}}},
-    "history": {"type": "array", "items": {
-     "type": "object", "required": ["month"],
-     "properties": {"month": {"type": "string", "pattern": "^\\d{4}-\\d{2}$"}, "level": {"type": ["integer", "null"]}, "claimed_level": {"type": ["integer", "null"]}}}}
-   }}}
+    "public": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "private": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  "skills": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "id",
+     "skill",
+     "category",
+     "status",
+     "evidence",
+     "history"
+    ],
+    "properties": {
+     "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9-]+$"
+     },
+     "skill": {
+      "type": "string"
+     },
+     "category": {
+      "enum": [
+       "technical",
+       "mental",
+       "fitness",
+       "financial",
+       "social"
+      ]
+     },
+     "level": {
+      "type": [
+       "integer",
+       "null"
+      ],
+      "minimum": 1,
+      "maximum": 5,
+      "description": "Verified level per rubric.md; null = unrated"
+     },
+     "claimed_level": {
+      "type": [
+       "integer",
+       "null"
+      ],
+      "minimum": 1,
+      "maximum": 5
+     },
+     "estimate_1_10": {
+      "type": [
+       "integer",
+       "null"
+      ],
+      "minimum": 1,
+      "maximum": 10
+     },
+     "status": {
+      "enum": [
+       "planned",
+       "in-progress",
+       "active"
+      ]
+     },
+     "evidence": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "required": [
+        "date",
+        "type",
+        "provenance",
+        "note"
+       ],
+       "properties": {
+        "date": {
+         "type": "string",
+         "format": "date"
+        },
+        "type": {
+         "enum": [
+          "commit",
+          "repo",
+          "page",
+          "screenshot",
+          "video",
+          "doc",
+          "log",
+          "cert",
+          "measurement",
+          "testimony",
+          "test",
+          "competition",
+          "sign-off"
+         ]
+        },
+        "provenance": {
+         "enum": [
+          "hand-built",
+          "ai-directed",
+          "ai-generated",
+          "self-reported",
+          "third-party"
+         ]
+        },
+        "link": {
+         "type": "string",
+         "format": "uri"
+        },
+        "note": {
+         "type": "string"
+        },
+        "test_name": {
+         "type": "string",
+         "description": "For type=test: name of the test, kata, quiz, CTF or exercise"
+        },
+        "score": {
+         "type": "number"
+        },
+        "max_score": {
+         "type": "number"
+        },
+        "higher_is_better": {
+         "type": "boolean",
+         "default": true
+        },
+        "ai_allowed": {
+         "type": "boolean"
+        },
+        "timed_minutes": {
+         "type": [
+          "number",
+          "null"
+         ]
+        }
+       },
+       "allOf": [
+        {
+         "if": {
+          "properties": {
+           "type": {
+            "const": "test"
+           }
+          }
+         },
+         "then": {
+          "required": [
+           "test_name",
+           "score",
+           "ai_allowed"
+          ]
+         }
+        }
+       ]
+      }
+     },
+     "history": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "required": [
+        "month"
+       ],
+       "properties": {
+        "month": {
+         "type": "string",
+         "pattern": "^\\d{4}-\\d{2}$"
+        },
+        "level": {
+         "type": [
+          "integer",
+          "null"
+         ]
+        },
+        "claimed_level": {
+         "type": [
+          "integer",
+          "null"
+         ]
+        },
+        "test_score": {
+         "type": [
+          "number",
+          "null"
+         ],
+         "description": "Best no-AI test score that month, same test as the baseline"
+        }
+       }
+      }
+     },
+     "tests": {
+      "type": "array",
+      "description": "Suggested repeatable tests for this skill",
+      "items": {
+       "type": "object",
+       "required": [
+        "test_name",
+        "how"
+       ],
+       "properties": {
+        "test_name": {
+         "type": "string"
+        },
+        "how": {
+         "type": "string"
+        },
+        "unit": {
+         "type": "string"
+        },
+        "higher_is_better": {
+         "type": "boolean"
+        }
+       }
+      }
+     },
+     "public": {
+      "type": "boolean",
+      "default": false,
+      "description": "Per-skill override: publish this skill even if its category is private"
+     }
+    }
+   }
+  }
  }
 }
