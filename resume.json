@@ -2,9 +2,9 @@
   "$schema": "https://raw.githubusercontent.com/jsonresume/resume-schema/v1.0.0/schema.json",
   "basics": {
     "name": "Michael Go",
-    "label": "Software Engineering student · AI-directed app developer",
+    "label": "Technical lead & product owner for AI coding agents · Software Engineering student",
     "url": "https://greiye.github.io/",
-    "summary": "Builds and ships web apps, 3D browser games and tools by directing AI coding agents (Claude), then reviewing, testing and deploying the results. Open to internships and junior developer roles.",
+    "summary": "Technical lead and product owner for AI coding agents (Claude). Defines requirements, acceptance criteria and a prioritised backlog; sets architecture and interfaces; breaks work into scoped tasks for the agents; reviews and merges every change; and accepts builds only after testing on real devices. Ships web apps, 3D browser games and tools. Open to internships and junior developer roles.",
     "location": {
       "city": "Las Vegas",
       "region": "NV",
@@ -73,12 +73,17 @@
       ]
     },
     {
-      "name": "AI-directed development",
+      "name": "Technical lead and product owner for AI coding agents",
       "keywords": [
         "Claude",
-        "multi-LLM prototyping",
+        "requirements and acceptance criteria",
+        "backlog prioritisation",
+        "architecture and interface design",
+        "task breakdown for AI agents",
         "code review of AI changes",
-        "build planning and decision logs"
+        "decision logs",
+        "device testing and build acceptance",
+        "multi-LLM prototyping"
       ]
     }
   ],

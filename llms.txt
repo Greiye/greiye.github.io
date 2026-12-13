@@ -1,6 +1,6 @@
 # Michael Go
 
-> Software Engineering student at Western Governors University (WGU), Las Vegas, Nevada. Builds and ships web apps, 3D browser games and tools by directing AI coding agents (Claude), then reviewing, testing and deploying the results. Open to internships and junior developer roles.
+> Software Engineering student at Western Governors University (WGU), Las Vegas, Nevada. Technical lead and product owner for AI coding agents (Claude). Defines requirements, acceptance criteria and a prioritised backlog; sets architecture and interfaces; breaks work into scoped tasks for the agents; reviews and merges every change; and accepts builds only after testing on real devices. Ships web apps, 3D browser games and tools. Open to internships and junior developer roles.
 
 ## Contact and profiles
 
@@ -12,13 +12,19 @@
 
 ## How I work
 
-- I set scope and priorities, direct AI coding agents, review and merge every change, and test on real devices (browser, PC app, Android).
+- Role: technical lead and product owner. AI coding agents (Claude) write the code; I own what gets built and whether it is accepted.
+- Product owner: I write requirements and acceptance criteria, set scope, and keep a prioritised backlog.
+- Technical lead: I set architecture and interfaces, break work into scoped agent tasks, review and merge every change, and keep a decision log.
+- Acceptance: a build is accepted only after I test it on real devices (browser, PC app, Android).
 - Every project below is public, with dated commits, and deployed with GitHub Actions or GitHub Pages.
 - I keep a dated skills log, including where I chose to build by hand instead of with AI.
 
 ## Skills
 
-- AI-directed software development (Claude)
+- Technical leadership of AI coding agents (Claude)
+- Product ownership: requirements, acceptance criteria, backlog
+- Software architecture and interface design
+- Code review
 - JavaScript
 - TypeScript
 - HTML and CSS
