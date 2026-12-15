@@ -124,7 +124,7 @@ body.fx-scav .group h2 {
 }
 body.fx-scav .group h2 .group-toggle { color: inherit; }
 body.fx-scav .group h2 .count { color: #9a9a9a; }
-body.fx-scav .enter, body.fx-scav .social a { border-style: dashed; }
+body.fx-scav .enter, body.fx-scav .source, body.fx-scav .social a { border-style: dashed; }
 body.fx-scav h1 { transform: rotate(-.6deg); }
 
 /* ---------- settings side panel ---------- */

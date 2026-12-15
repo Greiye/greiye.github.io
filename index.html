@@ -234,6 +234,23 @@
       box-shadow: 4px 4px 0 var(--accent);
     }
     .enter:hover { transform: translate(-1px,-1px); }
+    .actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+    .source {
+      display: inline-block;
+      padding: 8px 20px;
+      border: 2px solid var(--ink); color: var(--ink); background: var(--bg);
+      text-decoration: none;
+      font-weight: 700; font-size: .85rem;
+      letter-spacing: .14em; text-transform: uppercase;
+      box-shadow: 4px 4px 0 var(--accent);
+    }
+    .source:hover { transform: translate(-1px,-1px); }
+    @media (max-width: 480px) {
+      .actions { gap: 10px; flex-wrap: nowrap; }
+      .actions .enter { padding: 10px 12px; }
+      .actions .source { padding: 8px 10px; }
+      .actions a { font-size: .74rem; letter-spacing: .08em; white-space: nowrap; }
+    }
 
     .theme-toggle {
       position: fixed; top: 14px; right: 14px; z-index: 10;
@@ -255,7 +272,7 @@
       :root:not([data-theme="light"]) .theme-toggle .sun { display: block; }
       :root:not([data-theme="light"]) .theme-toggle .moon { display: none; }
     }
-    body, .drawer, .enter, .theme-toggle { transition: background-color .3s ease, color .3s ease; }
+    body, .drawer, .enter, .source, .theme-toggle { transition: background-color .3s ease, color .3s ease; }
 
     footer { text-align: center; font-size: .8rem; color: var(--muted); }
     footer a { color: inherit; }
@@ -499,7 +516,10 @@
         <div class="drawer"><div><div class="drawer-inner">
           <div class="details"><p>An abbey-library reference site for the world of Artheria: places, peoples, characters, gods, creatures, history and a timeline, with tales on a 3D bookshelf and "Sources disagree" notes in the margins. The same content is published as a static JSON API.</p><ul class="tags"><li>Lore site</li><li>Static JSON API</li><li>No server</li></ul></div>
           <img src="qr/lore-compendium.svg" alt="QR code for Lore Compendium" loading="lazy">
-          <a class="enter" href="https://greiye.github.io/ArtheriaCompendium/#/stories">Enter project<span class="sr-only">: Lore Compendium</span></a>
+          <div class="actions">
+            <a class="enter" href="https://greiye.github.io/ArtheriaCompendium/#/stories">Enter project<span class="sr-only">: Lore Compendium</span></a>
+            <a class="source" href="https://github.com/Greiye/ArtheriaCompendium">Source code<span class="sr-only">: Lore Compendium</span></a>
+          </div>
         </div></div></div>
       </li>
       <li class="card has-video" style="--img:url('BonnEdited.webp'); --pos:center 60%;">
@@ -507,7 +527,10 @@
         <div class="drawer"><div><div class="drawer-inner">
           <div class="details"><p>Tales of Artheria: arrive by stagecoach at a storybook town beside the Ruined Library. Read and write lore, make characters and weapons, follow a missing-party mystery and delve the dungeon under the library.</p><ul class="tags"><li>3D</li><li>PC, phone & tablet</li><li>No install</li></ul></div>
           <img src="qr/3d-game-prototype.svg" alt="QR code for 3D Game Prototype" loading="lazy">
-          <a class="enter" href="https://greiye.github.io/Artheria.ES.3D.Lore.Game/">Enter project<span class="sr-only">: 3D Game Prototype</span></a>
+          <div class="actions">
+            <a class="enter" href="https://greiye.github.io/Artheria.ES.3D.Lore.Game/">Enter project<span class="sr-only">: 3D Game Prototype</span></a>
+            <a class="source" href="https://github.com/Greiye/Artheria.ES.3D.Lore.Game">Source code<span class="sr-only">: 3D Game Prototype</span></a>
+          </div>
         </div></div></div>
       </li>
     </ul>
@@ -521,7 +544,10 @@
         <div class="drawer"><div><div class="drawer-inner">
           <div class="details"><p>Vehicle maintenance tracker with a 3D health map. Every part is colour-coded by health from service intervals, age, measurements and live OBD alerts, with a full service log, receipts, photos and tire rotation history.</p><ul class="tags"><li>3D model</li><li>OBD over Bluetooth</li><li>Service log</li></ul></div>
           <img src="qr/garage-health.svg" alt="QR code for Car Maintenance App" loading="lazy">
-          <a class="enter" href="https://greiye.github.io/garage-health/">Enter project<span class="sr-only">: Car Maintenance App</span></a>
+          <div class="actions">
+            <a class="enter" href="https://greiye.github.io/garage-health/">Enter project<span class="sr-only">: Car Maintenance App</span></a>
+            <a class="source" href="https://github.com/Greiye/garage-health">Source code<span class="sr-only">: Car Maintenance App</span></a>
+          </div>
         </div></div></div>
       </li>
       <li class="card has-video">
@@ -529,7 +555,10 @@
         <div class="drawer"><div><div class="drawer-inner">
           <div class="details"><p>A meditation timer that vibrates your phone once per second, so you can keep time with your eyes closed. Open or countdown sessions, minute markers, a soft tick, and a fade-out over the last ten pulses.</p><ul class="tags"><li>Vibration API</li><li>Installable</li><li>Plain HTML/JS</li></ul></div>
           <img src="qr/meditation-pulse.svg" alt="QR code for Haptic Pulse Meditation" loading="lazy">
-          <a class="enter" href="https://greiye.github.io/meditation-pulse/">Enter project<span class="sr-only">: Haptic Pulse Meditation</span></a>
+          <div class="actions">
+            <a class="enter" href="https://greiye.github.io/meditation-pulse/">Enter project<span class="sr-only">: Haptic Pulse Meditation</span></a>
+            <a class="source" href="https://github.com/Greiye/meditation-pulse">Source code<span class="sr-only">: Haptic Pulse Meditation</span></a>
+          </div>
         </div></div></div>
       </li>
       <li class="card has-video">
@@ -537,7 +566,10 @@
         <div class="drawer"><div><div class="drawer-inner">
           <div class="details"><p>A notebook-styled study app for WGU C955 (Applied Probability and Statistics): randomly generated practice tests by topic, red-pen corrections, test history charts and a degree progress tracker.</p><ul class="tags"><li>Practice tests</li><li>Progress tracker</li><li>Single page</li></ul></div>
           <img src="qr/mike-study-app.svg" alt="QR code for Mike's Study App" loading="lazy">
-          <a class="enter" href="https://greiye.github.io/MikeStudyApp/">Enter project<span class="sr-only">: Mike&#39;s Study App</span></a>
+          <div class="actions">
+            <a class="enter" href="https://greiye.github.io/MikeStudyApp/">Enter project<span class="sr-only">: Mike&#39;s Study App</span></a>
+            <a class="source" href="https://github.com/Greiye/MikeStudyApp">Source code<span class="sr-only">: Mike&#39;s Study App</span></a>
+          </div>
         </div></div></div>
       </li>
       <li class="card has-video">
@@ -545,7 +577,10 @@
         <div class="drawer"><div><div class="drawer-inner">
           <div class="details"><p>Sky Drone: build RC bots from parts (frames, batteries, quad, wheels, boat or fixed-wing) and hunt terminator robots in a city arena, solo or in peer-to-peer multiplayer, with analog or thermal camera feeds.</p><ul class="tags"><li>Rapier physics</li><li>P2P multiplayer</li><li>Flight modes</li></ul></div>
           <img src="qr/drone-game.svg" alt="QR code for Drone Game" loading="lazy">
-          <a class="enter" href="https://greiye.github.io/DroneGame/">Enter project<span class="sr-only">: Drone Game</span></a>
+          <div class="actions">
+            <a class="enter" href="https://greiye.github.io/DroneGame/">Enter project<span class="sr-only">: Drone Game</span></a>
+            <a class="source" href="https://github.com/Greiye/DroneGame">Source code<span class="sr-only">: Drone Game</span></a>
+          </div>
         </div></div></div>
       </li>
       <li class="card">
@@ -560,7 +595,10 @@
         <div class="drawer"><div><div class="drawer-inner">
           <div class="details"><p>A webcam fitness RPG set in a mountain temple. Walk in place to move through the 3D world, throw real Muay Thai and boxing strikes at a dummy or a sparring partner, and get form checks on each one, like guard up, hip turnover and pivot. Pose tracking runs in the browser and no video leaves the machine.</p><ul class="tags"><li>MediaPipe pose</li><li>three.js</li><li>Vitest + Playwright</li></ul></div>
           <img src="qr/way-of-the-monk.svg" alt="QR code for Way of the Monk" loading="lazy">
-          <a class="enter" href="https://greiye.github.io/Way-of-the-Monk/">Enter project<span class="sr-only">: Way of the Monk</span></a>
+          <div class="actions">
+            <a class="enter" href="https://greiye.github.io/Way-of-the-Monk/">Enter project<span class="sr-only">: Way of the Monk</span></a>
+            <a class="source" href="https://github.com/Greiye/Way-of-the-Monk">Source code<span class="sr-only">: Way of the Monk</span></a>
+          </div>
         </div></div></div>
       </li>
     </ul>
@@ -576,7 +614,10 @@
         <div class="drawer"><div><div class="drawer-inner">
           <div class="details"><p>A playable frame-armor prototype for the Artheria games: build a medieval mech from 60 armor parts over 18 zones, with layered protection, armor that breaks and must be repaired, and slow, heavy, directional sword combat against AI frames. Desktop and phone.</p><ul class="tags"><li>three.js</li><li>Armor simulation</li><li>AI opponents</li></ul></div>
           <img src="qr/medieval-mech-module.svg" alt="QR code for Medieval Mech Module" loading="lazy">
-          <a class="enter" href="https://greiye.github.io/Medieval-Mech-Module/">Enter project<span class="sr-only">: Medieval Mech Module</span></a>
+          <div class="actions">
+            <a class="enter" href="https://greiye.github.io/Medieval-Mech-Module/">Enter project<span class="sr-only">: Medieval Mech Module</span></a>
+            <a class="source" href="https://github.com/Greiye/Medieval-Mech-Module">Source code<span class="sr-only">: Medieval Mech Module</span></a>
+          </div>
         </div></div></div>
       </li>
       <li class="card">
