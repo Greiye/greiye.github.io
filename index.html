@@ -400,13 +400,13 @@
       "@type": "SoftwareApplication",
       "name": "Garage Health (car maintenance app)",
       "url": "https://greiye.github.io/garage-health/",
-      "description": "Vehicle maintenance tracker with a 3D health map, service log, and live OBD-II data over Bluetooth or Web Serial; runs in the browser, as a PC app and on Android.",
+      "description": "Vehicle maintenance tracker with a 3D health map, service log, and live OBD-II data over Bluetooth or Web Serial; runs in the browser, as a PC app and on Android. Shipped through a tested CI/CD pipeline: unit tests, a Terraform-managed Docker staging container with smoke tests, GitHub Pages production deploys, release tags and a rollback workflow.",
       "applicationCategory": "WebApplication",
       "operatingSystem": "Web browser",
       "author": {
        "@id": "https://greiye.github.io/#me"
       },
-      "keywords": "JavaScript, three.js, Vite, Capacitor (Android), IndexedDB (Dexie), OBD-II / ELM327, PWA",
+      "keywords": "JavaScript, three.js, Vite, Capacitor (Android), IndexedDB (Dexie), OBD-II / ELM327, PWA, Vitest, Docker, Terraform, GitHub Actions",
       "isBasedOn": "https://github.com/Greiye/garage-health"
      }
     },
@@ -477,6 +477,40 @@
       "keywords": "TypeScript, three.js, MediaPipe Pose Landmarker, Vite, Vitest, Playwright",
       "isBasedOn": "https://github.com/Greiye/Way-of-the-Monk"
      }
+    },
+    {
+     "@type": "ListItem",
+     "position": 8,
+     "item": {
+      "@type": "SoftwareApplication",
+      "name": "Haven",
+      "url": "https://greiye.github.io/Haven/",
+      "description": "First-person walk through a procedurally generated medieval valley: a walled market town, forest and pond, with terrain, buildings, trees, materials, sky and sound all generated in code and rendered live with WebGL2.",
+      "applicationCategory": "GameApplication",
+      "operatingSystem": "Web browser",
+      "author": {
+       "@id": "https://greiye.github.io/#me"
+      },
+      "keywords": "JavaScript, three.js (WebGL2), GLSL shaders, procedural generation, esbuild, PWA / service worker",
+      "isBasedOn": "https://github.com/Greiye/Haven"
+     }
+    },
+    {
+     "@type": "ListItem",
+     "position": 9,
+     "item": {
+      "@type": "SoftwareApplication",
+      "name": "Prediction Journal",
+      "url": "https://greiye.github.io/prediction-journal/",
+      "description": "Personal forecasting journal: predictions kept as Markdown files with YAML frontmatter, shown as swim-lane timelines with decision forks, blind backtests of past turning points, and a calibration chart of confidence against outcomes.",
+      "applicationCategory": "WebApplication",
+      "operatingSystem": "Web browser",
+      "author": {
+       "@id": "https://greiye.github.io/#me"
+      },
+      "keywords": "JavaScript, Markdown, YAML frontmatter, GitHub Actions, GitHub Pages",
+      "isBasedOn": "https://github.com/Greiye/prediction-journal"
+     }
     }
    ]
   }
@@ -542,7 +576,7 @@
       <li class="card has-video">
         <button class="toggle" aria-expanded="false"><video class="bg" src="media/garage.webm" poster="media/garage.webp" autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video>Car Maintenance App<span class="chev"></span></button>
         <div class="drawer"><div><div class="drawer-inner">
-          <div class="details"><p>Vehicle maintenance tracker with a 3D health map. Every part is colour-coded by health from service intervals, age, measurements and live OBD alerts, with a full service log, receipts, photos and tire rotation history.</p><ul class="tags"><li>3D model</li><li>OBD over Bluetooth</li><li>Service log</li></ul></div>
+          <div class="details"><p>Vehicle maintenance tracker with a 3D health map. Every part is colour-coded by health from service intervals, age, measurements and live OBD alerts, with a full service log, receipts, photos and a 150+ point inspection.</p><p>Every change ships through a tested CI/CD pipeline: 52 unit tests with a coverage floor, a Docker staging container started by Terraform and smoke-tested, then the same build deployed to GitHub Pages, tagged, and rolled back in one click if needed.</p><ul class="tags"><li>3D model</li><li>OBD over Bluetooth</li><li>Terraform + Docker CI/CD</li></ul></div>
           <img src="qr/garage-health.svg" alt="QR code for Car Maintenance App" loading="lazy">
           <div class="actions">
             <a class="enter" href="https://greiye.github.io/garage-health/">Enter project<span class="sr-only">: Car Maintenance App</span></a>
@@ -601,11 +635,40 @@
           </div>
         </div></div></div>
       </li>
+      <li class="card">
+        <button class="toggle" aria-expanded="false">AI Text Storybook RPG<span class="chev"></span></button>
+        <div class="drawer"><div><div class="drawer-inner">
+          <div class="details"><p>A local-first AI text RPG engine that plays books as interactive stories, on Claude, Gemini, OpenAI, OpenRouter or a local model. Its memory layer is retrieval-augmented: each turn it ranks past memories by relevance, importance and recency, merges NPC aliases, and writes chapter summaries, so long games stay consistent.</p><p>Retrieval and narration are measured with hand-labeled evals. Recall@5 is 0.72 for the production ranker and 0.94 with a BM25 hybrid, and an LLM-as-judge grades generated turns for faithfulness and relevance against labeled faults. CI fails the build if any score drops below its floor.</p><ul class="tags"><li>RAG + recall@k evals</li><li>LLM-as-judge</li><li>Python + CI</li></ul></div>
+          <div class="wip"><span class="badge">Runs locally</span><p>No QR code: it runs on your own PC with your own API key.</p><p>The source is private. A code walkthrough is available on request.</p></div>
+        </div></div></div>
+      </li>
+      <li class="card">
+        <button class="toggle" aria-expanded="false">Haven<span class="chev"></span></button>
+        <div class="drawer"><div><div class="drawer-inner">
+          <div class="details"><p>A first-person walk through a medieval valley that is generated entirely in code: no downloaded models or textures. A walled market town of about 150 timber-framed houses, an oak and pine forest under snowy peaks, and a reflecting pond, with up to 700,000 GPU-instanced grass blades, a day-night sky and townsfolk walking the roads. Adaptive resolution keeps it smooth on phones, and a built-in profiler measures GPU time for each render pass.</p><ul class="tags"><li>WebGL2 + shaders</li><li>Procedural world</li><li>Works offline</li></ul></div>
+          <img src="qr/haven.svg" alt="QR code for Haven" loading="lazy">
+          <div class="actions">
+            <a class="enter" href="https://greiye.github.io/Haven/">Enter project<span class="sr-only">: Haven</span></a>
+            <a class="source" href="https://github.com/Greiye/Haven">Source code<span class="sr-only">: Haven</span></a>
+          </div>
+        </div></div></div>
+      </li>
+      <li class="card">
+        <button class="toggle" aria-expanded="false">Prediction Journal<span class="chev"></span></button>
+        <div class="drawer"><div><div class="drawer-inner">
+          <div class="details"><p>A forecasting journal for testing my own judgment. Each prediction is a Markdown file with YAML frontmatter, drawn as a swim-lane timeline (World, Circle, Me, What if) with decision forks. Backtests replay a past turning point blind, using only evidence from before a cutoff date, and a calibration chart compares stated confidence with what happened. Private entries never leave the local vault.</p><ul class="tags"><li>Markdown + YAML</li><li>Calibration chart</li><li>GitHub Actions</li></ul></div>
+          <img src="qr/prediction-journal.svg" alt="QR code for Prediction Journal" loading="lazy">
+          <div class="actions">
+            <a class="enter" href="https://greiye.github.io/prediction-journal/">Enter project<span class="sr-only">: Prediction Journal</span></a>
+            <a class="source" href="https://github.com/Greiye/prediction-journal">Source code<span class="sr-only">: Prediction Journal</span></a>
+          </div>
+        </div></div></div>
+      </li>
     </ul>
   </section>
 
   <section class="group" aria-labelledby="g-proto">
-    <h2 id="g-proto"><button class="group-toggle" type="button" aria-expanded="false" aria-controls="b-proto">Prototypes <span class="count">(10)</span><span class="chev"></span></button></h2>
+    <h2 id="g-proto"><button class="group-toggle" type="button" aria-expanded="false" aria-controls="b-proto">Prototypes <span class="count">(9)</span><span class="chev"></span></button></h2>
     <div class="group-body" id="b-proto" hidden>
     <p class="desc">Work in progress. Links and QR codes are added once each one goes live.</p>
     <ul class="links">
@@ -629,12 +692,6 @@
             <a class="enter" href="https://greiye.github.io/BuildingModule/">Enter project<span class="sr-only">: Building Module</span></a>
             <a class="source" href="https://github.com/Greiye/BuildingModule">Source code<span class="sr-only">: Building Module</span></a>
           </div>
-        </div></div></div>
-      </li>
-      <li class="card">
-        <button class="toggle" aria-expanded="false">AI Text Storybook RPG<span class="chev"></span></button>
-        <div class="drawer"><div><div class="drawer-inner">
-          <div class="wip"><span class="badge">Prototype</span><p>No QR code yet.</p><p>Work in progress.</p></div>
         </div></div></div>
       </li>
       <li class="card">
