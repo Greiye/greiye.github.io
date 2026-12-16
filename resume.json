@@ -150,28 +150,33 @@
     },
     {
       "name": "Mike's Study App",
-      "description": "Study app for WGU C955 statistics: generated practice tests, corrections, history charts and a degree progress tracker.",
+      "description": "Study app for WGU courses: generated C955 statistics sets, D335 Python (141 questions, 25 coding drills) and C949 data structures (167 questions, 25 drills) with in-browser Python drills, spaced review, corrections, history charts and a degree progress tracker. CI checks every answer and drill solution in Python.",
       "url": "https://greiye.github.io/MikeStudyApp/",
       "keywords": [
         "HTML",
         "CSS",
         "JavaScript",
-        "localStorage"
+        "Pyodide",
+        "localStorage",
+        "Python",
+        "GitHub Actions"
       ],
       "repository": "https://github.com/Greiye/MikeStudyApp"
     },
     {
-      "name": "Sky Drone (drone game)",
-      "description": "Build RC bots from parts and hunt robots in a 3D arena, solo or peer-to-peer multiplayer, with physics-based flight modes.",
-      "url": "https://greiye.github.io/DroneGame/",
+      "name": "Iron Sparrow (drone game)",
+      "description": "Drone combat game in a seeded megacity: build drones from parts, fight behavior-tree cover AI with magazine-fed crossbows, and hack machines in a simplified pen test. 181 unit tests and deterministic replay tests gate every GitHub Pages deploy.",
+      "url": "https://greiye.github.io/IronSparrow-DroneGame/",
       "keywords": [
         "JavaScript",
         "three.js",
         "Rapier physics",
         "PeerJS (WebRTC)",
-        "Vite"
+        "Vite",
+        "node:test",
+        "GitHub Actions"
       ],
-      "repository": "https://github.com/Greiye/DroneGame"
+      "repository": "https://github.com/Greiye/IronSparrow-DroneGame"
     },
     {
       "name": "Way of the Monk (webcam fitness RPG)",
@@ -252,6 +257,18 @@
         "node:test"
       ],
       "repository": "https://github.com/Greiye/BuildingModule"
+    },
+    {
+      "name": "Character Designer",
+      "description": "Layered create-your-character module for my games: renderer-agnostic TypeScript core with JSON import and export, a layered 2D renderer, a Three.js renderer with placeholder parts, and tabletop-style personality roll tables. Vitest tests, typecheck and builds in CI; packaged as an npm library.",
+      "keywords": [
+        "TypeScript",
+        "Vite",
+        "Vitest",
+        "three.js",
+        "GitHub Actions"
+      ],
+      "repository": "https://github.com/Greiye/character-designer"
     }
   ],
   "meta": {

@@ -413,7 +413,7 @@
     'Car Maintenance App': 'from: 2001 Mustang dash',
     'Haptic Pulse Meditation': 'ripped out of: broken pager',
     "Mike's Study App": 'from: school calculator',
-    'Drone Game': 'parts: crashed quad',
+    'Iron Sparrow': 'parts: crashed quad',
   };
   let fontLoaded = false;
   function labels() {
