@@ -434,13 +434,13 @@
       "@type": "SoftwareApplication",
       "name": "Mike's Study App",
       "url": "https://greiye.github.io/MikeStudyApp/",
-      "description": "Study app for WGU C955 statistics: generated practice tests, corrections, history charts and a degree progress tracker.",
+      "description": "Study app for WGU courses: generated C955 statistics sets, D335 Python and C949 data structures banks with in-browser Python drills, spaced review, corrections, history charts and a degree progress tracker.",
       "applicationCategory": "WebApplication",
       "operatingSystem": "Web browser",
       "author": {
        "@id": "https://greiye.github.io/#me"
       },
-      "keywords": "HTML, CSS, JavaScript, localStorage",
+      "keywords": "HTML, CSS, JavaScript, Pyodide, localStorage, Python (CI checks)",
       "isBasedOn": "https://github.com/Greiye/MikeStudyApp"
      }
     },
@@ -449,16 +449,16 @@
      "position": 6,
      "item": {
       "@type": "SoftwareApplication",
-      "name": "Sky Drone (drone game)",
-      "url": "https://greiye.github.io/DroneGame/",
-      "description": "Build RC bots from parts and hunt robots in a 3D arena, solo or peer-to-peer multiplayer, with physics-based flight modes.",
-      "applicationCategory": "WebApplication",
+      "name": "Iron Sparrow (drone game)",
+      "url": "https://greiye.github.io/IronSparrow-DroneGame/",
+      "description": "Drone combat game in a seeded megacity: build drones from parts, fight cover-using machine AI with magazine-fed crossbows, and hack machines; unit and deterministic replay tests gate every deploy.",
+      "applicationCategory": "GameApplication",
       "operatingSystem": "Web browser",
       "author": {
        "@id": "https://greiye.github.io/#me"
       },
-      "keywords": "JavaScript, three.js, Rapier physics, PeerJS (WebRTC), Vite",
-      "isBasedOn": "https://github.com/Greiye/DroneGame"
+      "keywords": "JavaScript, three.js, Rapier physics, PeerJS (WebRTC), Vite, node:test, GitHub Actions",
+      "isBasedOn": "https://github.com/Greiye/IronSparrow-DroneGame"
      }
     },
     {
@@ -598,7 +598,7 @@
       <li class="card has-video">
         <button class="toggle" aria-expanded="false"><video class="bg light" src="media/study.webm" poster="media/study.webp" autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video>Mike's Study App<span class="chev"></span></button>
         <div class="drawer"><div><div class="drawer-inner">
-          <div class="details"><p>A notebook-styled study app for WGU C955 (Applied Probability and Statistics): randomly generated practice tests by topic, red-pen corrections, test history charts and a degree progress tracker.</p><ul class="tags"><li>Practice tests</li><li>Progress tracker</li><li>Single page</li></ul></div>
+          <div class="details"><p>A notebook-styled study app for my WGU courses. C955 statistics sets are generated fresh each time. D335 Python has 141 practice questions and 25 coding drills, and C949 Data Structures and Algorithms has 167 questions and 25 drills, filterable by WGU competency. The drills run real Python in the browser and must match the expected output exactly.</p><p>Missed questions come back on a spaced-review schedule (same day, then 1, 3, 7 and 16 days). Red-pen corrections, test history charts and a degree progress tracker round it out, and CI runs every answer and drill solution through Python to prove it's right.</p><ul class="tags"><li>Spaced review</li><li>Python in the browser (Pyodide)</li><li>Answer-checking CI</li></ul></div>
           <img src="qr/mike-study-app.svg" alt="QR code for Mike's Study App" loading="lazy">
           <div class="actions">
             <a class="enter" href="https://greiye.github.io/MikeStudyApp/">Enter project<span class="sr-only">: Mike&#39;s Study App</span></a>
@@ -606,14 +606,14 @@
           </div>
         </div></div></div>
       </li>
-      <li class="card has-video">
-        <button class="toggle" aria-expanded="false"><video class="bg" src="media/drone.webm" poster="media/drone.webp" autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video>Drone Game<span class="chev"></span></button>
+      <li class="card">
+        <button class="toggle" aria-expanded="false">Iron Sparrow<span class="chev"></span></button>
         <div class="drawer"><div><div class="drawer-inner">
-          <div class="details"><p>Sky Drone: build RC bots from parts (frames, batteries, quad, wheels, boat or fixed-wing) and hunt terminator robots in a city arena, solo or in peer-to-peer multiplayer, with analog or thermal camera feeds.</p><ul class="tags"><li>Rapier physics</li><li>P2P multiplayer</li><li>Flight modes</li></ul></div>
-          <img src="qr/drone-game.svg" alt="QR code for Drone Game" loading="lazy">
+          <div class="details"><p>A drone combat game in a fallen megacity. Build your drone in the Bot Builder from frames, batteries, cameras, locomotion and tools, then fly it against machines that fight from cover, flank and fall back to repair. No guns: every weapon is a magazine-fed crossbow. The city is generated from a seed, and a hack deck lets you scan, exploit and turn machines in a simplified pen test.</p><p>181 unit tests and deterministic replay tests (seeded fights and a sub dive, re-simulated and compared with stored snapshots) run in CI, and the GitHub Pages deploy only goes out when they pass.</p><ul class="tags"><li>three.js + Rapier physics</li><li>Behavior-tree AI</li><li>Replay-gated deploys</li></ul></div>
+          <img src="qr/iron-sparrow.svg" alt="QR code for Iron Sparrow" loading="lazy">
           <div class="actions">
-            <a class="enter" href="https://greiye.github.io/DroneGame/">Enter project<span class="sr-only">: Drone Game</span></a>
-            <a class="source" href="https://github.com/Greiye/DroneGame">Source code<span class="sr-only">: Drone Game</span></a>
+            <a class="enter" href="https://greiye.github.io/IronSparrow-DroneGame/">Enter project<span class="sr-only">: Iron Sparrow</span></a>
+            <a class="source" href="https://github.com/Greiye/IronSparrow-DroneGame">Source code<span class="sr-only">: Iron Sparrow</span></a>
           </div>
         </div></div></div>
       </li>
@@ -668,7 +668,7 @@
   </section>
 
   <section class="group" aria-labelledby="g-proto">
-    <h2 id="g-proto"><button class="group-toggle" type="button" aria-expanded="false" aria-controls="b-proto">Prototypes <span class="count">(9)</span><span class="chev"></span></button></h2>
+    <h2 id="g-proto"><button class="group-toggle" type="button" aria-expanded="false" aria-controls="b-proto">Prototypes <span class="count">(10)</span><span class="chev"></span></button></h2>
     <div class="group-body" id="b-proto" hidden>
     <p class="desc">Work in progress. Links and QR codes are added once each one goes live.</p>
     <ul class="links">
@@ -692,6 +692,13 @@
             <a class="enter" href="https://greiye.github.io/BuildingModule/">Enter project<span class="sr-only">: Building Module</span></a>
             <a class="source" href="https://github.com/Greiye/BuildingModule">Source code<span class="sr-only">: Building Module</span></a>
           </div>
+        </div></div></div>
+      </li>
+      <li class="card">
+        <button class="toggle" aria-expanded="false">Character Designer<span class="chev"></span></button>
+        <div class="drawer"><div><div class="drawer-inner">
+          <div class="details"><p>A "create your character" module for my games: tabs for hair, face, outfit and body, swappable parts, color tints, randomize and JSON import and export. The TypeScript core knows nothing about pixels or meshes, so the same saved character drives a layered 2D view today and a Three.js view with placeholder parts for later 3D use. Personality roll tables (d6 to d20, tabletop style) give each character a demeanor, drive, quirk, flaw, bond and accent.</p><ul class="tags"><li>Renderer-agnostic TypeScript</li><li>Vitest + CI</li><li>npm library</li></ul></div>
+          <div class="wip"><span class="badge">Module</span><p>No QR code yet: it plugs into my other games.</p><p>Runs locally with npm run dev.</p><a class="more" href="https://github.com/Greiye/character-designer">View source on GitHub</a></div>
         </div></div></div>
       </li>
       <li class="card">
