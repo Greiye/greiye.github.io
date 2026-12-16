@@ -195,6 +195,19 @@
         "Playwright"
       ],
       "repository": "https://github.com/Greiye/TTRPG-Session-Tool"
+    },
+    {
+      "name": "Building Module",
+      "description": "Engine-agnostic building system shared by my games: blocks, walls and rooms, snapping pieces and terrain on one structural-integrity graph with collapse, a pawn builder, first-person walker and seeded interior generator.",
+      "url": "https://greiye.github.io/BuildingModule/",
+      "keywords": [
+        "JavaScript",
+        "three.js",
+        "Structural integrity simulation",
+        "esbuild",
+        "node:test"
+      ],
+      "repository": "https://github.com/Greiye/BuildingModule"
     }
   ],
   "meta": {
