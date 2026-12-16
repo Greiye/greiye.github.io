@@ -118,7 +118,7 @@
     },
     {
       "name": "Garage Health (car maintenance app)",
-      "description": "Vehicle maintenance tracker with a 3D health map, service log, and live OBD-II data over Bluetooth or Web Serial; runs in the browser, as a PC app and on Android.",
+      "description": "Vehicle maintenance tracker with a 3D health map, service log, and live OBD-II data over Bluetooth or Web Serial; runs in the browser, as a PC app and on Android. Shipped through a tested CI/CD pipeline: 52 unit tests with a coverage floor, a Terraform-managed Docker staging container with smoke tests, GitHub Pages production deploys, release tags and a rollback workflow.",
       "url": "https://greiye.github.io/garage-health/",
       "keywords": [
         "JavaScript",
@@ -127,7 +127,11 @@
         "Capacitor (Android)",
         "IndexedDB (Dexie)",
         "OBD-II / ELM327",
-        "PWA"
+        "PWA",
+        "Vitest",
+        "Docker",
+        "Terraform",
+        "GitHub Actions"
       ],
       "repository": "https://github.com/Greiye/garage-health"
     },
@@ -184,6 +188,32 @@
       "repository": "https://github.com/Greiye/Way-of-the-Monk"
     },
     {
+      "name": "Haven (procedural 3D valley)",
+      "description": "First-person walk through a medieval valley generated entirely in code (no downloaded models or textures): a walled market town, forest and pond, up to 700,000 GPU-instanced grass blades, adaptive resolution and a per-pass GPU profiler; installable and works offline.",
+      "url": "https://greiye.github.io/Haven/",
+      "keywords": [
+        "JavaScript",
+        "three.js (WebGL2)",
+        "GLSL shaders",
+        "esbuild",
+        "PWA / service worker"
+      ],
+      "repository": "https://github.com/Greiye/Haven"
+    },
+    {
+      "name": "Prediction Journal",
+      "description": "Personal forecasting journal: predictions are Markdown files with YAML frontmatter, shown as swim-lane timelines with decision forks, blind backtests of past turning points, and a calibration chart of confidence against outcomes.",
+      "url": "https://greiye.github.io/prediction-journal/",
+      "keywords": [
+        "JavaScript",
+        "Markdown",
+        "YAML frontmatter",
+        "GitHub Actions",
+        "GitHub Pages"
+      ],
+      "repository": "https://github.com/Greiye/prediction-journal"
+    },
+    {
       "name": "TTRPG Session Tool",
       "description": "Jackbox-style tabletop RPG tool: a laptop hosts the game on the TV and players join from their phones by QR code over local Wi-Fi, with a 3D isometric battle map, visual-novel NPC dialogue and per-viewer state filtering. Self-hosted, so there is no hosted demo.",
       "keywords": [
@@ -195,6 +225,20 @@
         "Playwright"
       ],
       "repository": "https://github.com/Greiye/TTRPG-Session-Tool"
+    },
+    {
+      "name": "AI Text Storybook RPG (MLLM-Texttale)",
+      "description": "Local-first AI text RPG engine that plays books as interactive stories on Claude, Gemini, OpenAI, OpenRouter or a local model. Retrieval-augmented memory measured with hand-labeled evals (recall@5 0.72 for the production ranker, 0.94 with a BM25 hybrid) and an LLM-as-judge for faithfulness and relevance; CI fails the build when any score drops below its floor. Runs locally; source is private.",
+      "keywords": [
+        "Python 3.12",
+        "FastAPI",
+        "pytest",
+        "RAG evaluation (recall@k, MRR)",
+        "LLM-as-judge",
+        "Svelte 5",
+        "TypeScript",
+        "GitHub Actions"
+      ]
     },
     {
       "name": "Building Module",
@@ -212,6 +256,6 @@
   ],
   "meta": {
     "canonical": "https://greiye.github.io/resume.json",
-    "lastModified": "2026-12-02"
+    "lastModified": "2026-12-16"
   }
 }
