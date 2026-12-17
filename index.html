@@ -104,6 +104,12 @@
       line-height: 1.5;
     }
     .links { list-style: none; margin: 0; padding: 0 var(--shadow) 0 0; display: grid; gap: 18px; }
+    /* desktop: wider page, project cards in 3 columns */
+    @media (min-width: 1024px) {
+      main { max-width: 1240px; }
+      .links { grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: start; gap: 22px; }
+      .group p.desc { max-width: 60em; }
+    }
 
     /* ---------- project card ---------- */
     .card {
@@ -119,7 +125,7 @@
       justify-content: center;
       width: 100%;
       min-height: clamp(64px, 16vw, 84px);
-      padding: 14px 20px;
+      padding: 14px 44px;
       border: 0;
       cursor: pointer;
       color: #fff;
@@ -382,7 +388,7 @@
      "item": {
       "@type": "SoftwareApplication",
       "name": "Tales of Artheria (3D game prototype)",
-      "url": "https://greiye.github.io/Artheria.ES.3D.Lore.Game/",
+      "url": "https://greiye.github.io/Artheria-Game/",
       "description": "Browser 3D lore game with a storybook town, character and weapon makers, a dungeon, and mobile support.",
       "applicationCategory": "WebApplication",
       "operatingSystem": "Web browser",
@@ -390,7 +396,7 @@
        "@id": "https://greiye.github.io/#me"
       },
       "keywords": "TypeScript, three.js, Vite, Vitest, Playwright, WebRTC (Trystero), MediaPipe",
-      "isBasedOn": "https://github.com/Greiye/Artheria.ES.3D.Lore.Game"
+      "isBasedOn": "https://github.com/Greiye/Artheria-Game"
      }
     },
     {
@@ -562,8 +568,69 @@
           <div class="details"><p>Tales of Artheria: arrive by stagecoach at a storybook town beside the Ruined Library. Read and write lore, make characters and weapons, follow a missing-party mystery and delve the dungeon under the library.</p><ul class="tags"><li>3D</li><li>PC, phone & tablet</li><li>No install</li></ul></div>
           <img src="qr/3d-game-prototype.svg" alt="QR code for 3D Game Prototype" loading="lazy">
           <div class="actions">
-            <a class="enter" href="https://greiye.github.io/Artheria.ES.3D.Lore.Game/">Enter project<span class="sr-only">: 3D Game Prototype</span></a>
-            <a class="source" href="https://github.com/Greiye/Artheria.ES.3D.Lore.Game">Source code<span class="sr-only">: 3D Game Prototype</span></a>
+            <a class="enter" href="https://greiye.github.io/Artheria-Game/">Enter project<span class="sr-only">: 3D Game Prototype</span></a>
+            <a class="source" href="https://github.com/Greiye/Artheria-Game">Source code<span class="sr-only">: 3D Game Prototype</span></a>
+          </div>
+        </div></div></div>
+      </li>
+      <li class="card">
+        <button class="toggle" aria-expanded="false">Hold the Gate of Eylon<span class="chev"></span></button>
+        <div class="drawer"><div><div class="drawer-inner">
+          <div class="details"><p>A tower defense game from the Artheria lore: the goblin raid on Eylon. Ten waves alternate day and night, four defenders drawn from the lore (Elvari archers, pendulum repeaters, Umbral sentries and gas-mortars) each have one upgrade, and the one-eared warlord leads the last wave. A single HTML file on a plain canvas, played with mouse or touch.</p><ul class="tags"><li>Canvas game</li><li>No build step</li><li>Touch controls</li></ul></div>
+          <img src="qr/m-tower-defense.svg" alt="QR code for Hold the Gate of Eylon" loading="lazy">
+          <div class="actions">
+            <a class="enter" href="https://greiye.github.io/M-Tower-Defense/">Enter project<span class="sr-only">: Hold the Gate of Eylon</span></a>
+            <a class="source" href="https://github.com/Greiye/M-Tower-Defense">Source code<span class="sr-only">: Hold the Gate of Eylon</span></a>
+          </div>
+        </div></div></div>
+      </li>
+      <li class="card">
+        <button class="toggle" aria-expanded="false">Candor: Siege of Newharf<span class="chev"></span></button>
+        <div class="drawer"><div><div class="drawer-inner">
+          <div class="details"><p>Over-the-shoulder archery and parkour wave survival in the browser. Draw and loose a bow with slow motion while airborne, and wall-run, ledge-grab and slide across the rooftops of Newharf while goblins, bombers and orc brutes pour through the gates. Rapier physics, three.js bloom and ambient occlusion, desktop and touch controls.</p><ul class="tags"><li>three.js</li><li>Rapier physics</li><li>Playwright CI</li></ul></div>
+          <div class="wip"><span class="badge">Game</span><p>Runs from any static web server.</p></div>
+          <div class="actions">
+            <a class="source" href="https://github.com/Greiye/Candor-Siege">Source code<span class="sr-only">: Candor: Siege of Newharf</span></a>
+          </div>
+        </div></div></div>
+      </li>
+      <li class="card">
+        <button class="toggle" aria-expanded="false">Artheria Lore Repo<span class="chev"></span></button>
+        <div class="drawer"><div><div class="drawer-inner">
+          <div class="details"><p>The canon for the world of Artheria: the master lore file, chronology, peoples, places, gods, creatures and stories that my friends and I built over years of tabletop play. Every Artheria game and tool reads from it, and a GitHub Action rebuilds the Lore Compendium when it changes.</p><ul class="tags"><li>Markdown canon</li><li>Source of truth</li><li>GitHub Actions</li></ul></div>
+          <div class="wip"><span class="badge">Lore</span><p>Read it on the Lore Compendium site.</p></div>
+          <div class="actions">
+            <a class="source" href="https://github.com/Greiye/Artheria-Lore-Repo-2027">Source code<span class="sr-only">: Artheria Lore Repo</span></a>
+          </div>
+        </div></div></div>
+      </li>
+      <li class="card">
+        <button class="toggle" aria-expanded="false">Artheria Map<span class="chev"></span></button>
+        <div class="drawer"><div><div class="drawer-inner">
+          <div class="details"><p>A world map for Artheria built from a Fantasy Map Generator export. The terrain morphs from a flat map into a globe as you zoom out, with layers for biomes, states, cultures and religions, weather from per-cell climate, seeded town plans, multi-storey interiors and travel encounter rolls for the DM.</p><ul class="tags"><li>three.js</li><li>Procedural towns</li><li>Weather simulation</li></ul></div>
+          <div class="wip"><span class="badge">Map</span><p>The live map is a private Claude artifact.</p></div>
+          <div class="actions">
+            <a class="source" href="https://github.com/Greiye/artheria-map">Source code<span class="sr-only">: Artheria Map</span></a>
+          </div>
+        </div></div></div>
+      </li>
+      <li class="card">
+        <button class="toggle" aria-expanded="false">Artheria Town 3D<span class="chev"></span></button>
+        <div class="drawer"><div><div class="drawer-inner">
+          <div class="details"><p>A stylized 3D view of one town for the Artheria map and a future game. It reads the same parameters the map generator uses for its town links, or a Watabou export, and builds streets, districts, walls and docks, with a pixel-art mode and a night theme.</p><ul class="tags"><li>three.js</li><li>Procedural generation</li><li>node:test</li></ul></div>
+          <div class="wip"><span class="badge">Prototype</span><p>Runs from any static web server.</p></div>
+          <div class="actions">
+            <a class="source" href="https://github.com/Greiye/Artheria-Town3D">Source code<span class="sr-only">: Artheria Town 3D</span></a>
+          </div>
+        </div></div></div>
+      </li>
+      <li class="card">
+        <button class="toggle" aria-expanded="false">Artheria Relation Chart<span class="chev"></span></button>
+        <div class="drawer"><div><div class="drawer-inner">
+          <div class="details"><p>An interactive force-directed graph of the world of Artheria and the software built around it: characters, places, factions, creatures, items, lore books, games, modules and repos. Click a node for its summary and links; search, filter by kind and drag to rearrange.</p><ul class="tags"><li>Node-link graph</li><li>Single HTML file</li><li>Search and filter</li></ul></div>
+          <div class="wip"><span class="badge">Chart</span><p>A single HTML file; open it in a browser.</p></div>
+          <div class="actions">
+            <a class="source" href="https://github.com/Greiye/Projects-Relational-Chart">Source code<span class="sr-only">: Artheria Relation Chart</span></a>
           </div>
         </div></div></div>
       </li>
@@ -664,13 +731,53 @@
           </div>
         </div></div></div>
       </li>
+      <li class="card">
+        <button class="toggle" aria-expanded="false">Biweekly Spending Dashboard<span class="chev"></span></button>
+        <div class="drawer"><div><div class="drawer-inner">
+          <div class="details"><p>A React dashboard that splits bank and card spending into two-week pay periods: income, fixed outflows, spending by category and what is left, with drill-down, in-place re-categorizing, account filters and a year-to-date view. The repo ships synthetic sample data, and real data stays in a gitignored local file.</p><ul class="tags"><li>React + Vite</li><li>Vitest</li><li>Privacy by design</li></ul></div>
+          <div class="wip"><span class="badge">App</span><p>Runs locally with npm run dev.</p></div>
+          <div class="actions">
+            <a class="source" href="https://github.com/Greiye/Payperiod-Dashboard">Source code<span class="sr-only">: Biweekly Spending Dashboard</span></a>
+          </div>
+        </div></div></div>
+      </li>
+      <li class="card">
+        <button class="toggle" aria-expanded="false">Personal Calendar<span class="chev"></span></button>
+        <div class="drawer"><div><div class="drawer-inner">
+          <div class="details"><p>A client-only calendar on the Google Calendar and Google Tasks APIs, with OAuth in the browser and no backend. Month, week and day views, recurring events, read-only calendars, dated tasks on the calendar with a tasks panel, keyboard shortcuts and a study-notebook theme.</p><ul class="tags"><li>React + TypeScript</li><li>Google APIs</li><li>OAuth in the browser</li></ul></div>
+          <div class="wip"><span class="badge">App</span><p>Needs your own Google sign-in; runs locally.</p></div>
+          <div class="actions">
+            <a class="source" href="https://github.com/Greiye/MikeyCalendar">Source code<span class="sr-only">: Personal Calendar</span></a>
+          </div>
+        </div></div></div>
+      </li>
+      <li class="card">
+        <button class="toggle" aria-expanded="false">sysmon-c<span class="chev"></span></button>
+        <div class="drawer"><div><div class="drawer-inner">
+          <div class="details"><p>A small Linux system monitor daemon in C11. It samples CPU, memory, load and uptime from /proc, logs each sample as text or JSON Lines, and serves the latest one on a Unix socket. It runs under systemd with Type=notify, a watchdog and a hardened sandbox, uses no dynamic allocation, and has 40+ unit tests plus an end-to-end test.</p><ul class="tags"><li>C11</li><li>systemd</li><li>Unit + e2e tests</li></ul></div>
+          <div class="wip"><span class="badge">Linux daemon</span><p>Builds with make or CMake on Linux.</p></div>
+          <div class="actions">
+            <a class="source" href="https://github.com/Greiye/C-System-Monitor-Daemon">Source code<span class="sr-only">: sysmon-c</span></a>
+          </div>
+        </div></div></div>
+      </li>
+      <li class="card">
+        <button class="toggle" aria-expanded="false">Skills Inventory<span class="chev"></span></button>
+        <div class="drawer"><div><div class="drawer-inner">
+          <div class="details"><p>Evidence-backed skill levels on a 1–5 rubric, where a level only counts with dated proof. A GitHub Action rebuilds the skills card and role gap report after the tests pass, imports commit evidence monthly and tags a snapshot each quarter. It feeds the Skills CV page.</p><ul class="tags"><li>JSON Schema</li><li>pytest</li><li>GitHub Actions</li></ul></div>
+          <div class="wip"><span class="badge">Data</span><p>Shown on the <a href="skills-cv/">Skills CV</a> page.</p></div>
+          <div class="actions">
+            <a class="source" href="https://github.com/Greiye/skills">Source code<span class="sr-only">: Skills Inventory</span></a>
+          </div>
+        </div></div></div>
+      </li>
     </ul>
   </section>
 
   <section class="group" aria-labelledby="g-proto">
-    <h2 id="g-proto"><button class="group-toggle" type="button" aria-expanded="false" aria-controls="b-proto">Prototypes <span class="count">(10)</span><span class="chev"></span></button></h2>
+    <h2 id="g-proto"><button class="group-toggle" type="button" aria-expanded="false" aria-controls="b-proto">Prototypes <span class="count">(5)</span><span class="chev"></span></button></h2>
     <div class="group-body" id="b-proto" hidden>
-    <p class="desc">Work in progress. Links and QR codes are added once each one goes live.</p>
+    <p class="desc">Work in progress: reusable modules and early builds.</p>
     <ul class="links">
       <li class="card">
         <button class="toggle" aria-expanded="false">Medieval Mech Module<span class="chev"></span></button>
@@ -679,7 +786,6 @@
           <img src="qr/medieval-mech-module.svg" alt="QR code for Medieval Mech Module" loading="lazy">
           <div class="actions">
             <a class="enter" href="https://greiye.github.io/Medieval-Mech-Module/">Enter project<span class="sr-only">: Medieval Mech Module</span></a>
-            <a class="source" href="https://github.com/Greiye/Medieval-Mech-Module">Source code<span class="sr-only">: Medieval Mech Module</span></a>
           </div>
         </div></div></div>
       </li>
@@ -702,45 +808,23 @@
         </div></div></div>
       </li>
       <li class="card">
-        <button class="toggle" aria-expanded="false">Enemy Intelligent AI Prototype<span class="chev"></span></button>
+        <button class="toggle" aria-expanded="false">Parkour Movement<span class="chev"></span></button>
         <div class="drawer"><div><div class="drawer-inner">
-          <div class="wip"><span class="badge">Prototype</span><p>No QR code yet.</p><p>Work in progress.</p></div>
+          <div class="details"><p>A reusable Godot 4.3 (C#) parkour module. One agility rating from 1 to 20 sets move speed, air control and maneuver timing, and unlocks vault, mantle, landing roll, wall kicks and air dashes as the rating rises. Ships with a demo scene and tests.</p><ul class="tags"><li>Godot 4.3</li><li>C#</li><li>Reusable module</li></ul></div>
+          <div class="wip"><span class="badge">Module</span><p>Open the project in Godot 4.3.</p></div>
+          <div class="actions">
+            <a class="source" href="https://github.com/Greiye/Parkour-Movement">Source code<span class="sr-only">: Parkour Movement</span></a>
+          </div>
         </div></div></div>
       </li>
       <li class="card">
-        <button class="toggle" aria-expanded="false">Web Browser 3D Limitations App<span class="chev"></span></button>
+        <button class="toggle" aria-expanded="false">Table Stakes Roulette<span class="chev"></span></button>
         <div class="drawer"><div><div class="drawer-inner">
-          <div class="wip"><span class="badge">Prototype</span><p>No QR code yet.</p><p>Work in progress.</p></div>
-        </div></div></div>
-      </li>
-      <li class="card">
-        <button class="toggle" aria-expanded="false">Fitness Tracking App<span class="chev"></span></button>
-        <div class="drawer"><div><div class="drawer-inner">
-          <div class="wip"><span class="badge">Prototype</span><p>No QR code yet.</p><p>Work in progress.</p></div>
-        </div></div></div>
-      </li>
-      <li class="card">
-        <button class="toggle" aria-expanded="false">Skills Gaining and Recording App<span class="chev"></span></button>
-        <div class="drawer"><div><div class="drawer-inner">
-          <div class="wip"><span class="badge">Prototype</span><p>No QR code yet.</p><p>Work in progress.</p></div>
-        </div></div></div>
-      </li>
-      <li class="card">
-        <button class="toggle" aria-expanded="false">Healthy Food Nodes App<span class="chev"></span></button>
-        <div class="drawer"><div><div class="drawer-inner">
-          <div class="wip"><span class="badge">Prototype</span><p>No QR code yet.</p><p>Work in progress.</p></div>
-        </div></div></div>
-      </li>
-      <li class="card">
-        <button class="toggle" aria-expanded="false">Personal Calendar Todo API App<span class="chev"></span></button>
-        <div class="drawer"><div><div class="drawer-inner">
-          <div class="wip"><span class="badge">Prototype</span><p>No QR code yet.</p><p>Work in progress.</p></div>
-        </div></div></div>
-      </li>
-      <li class="card">
-        <button class="toggle" aria-expanded="false">Art Gallery App<span class="chev"></span></button>
-        <div class="drawer"><div><div class="drawer-inner">
-          <div class="wip"><span class="badge">Prototype</span><p>No QR code yet.</p><p>Work in progress.</p></div>
+          <div class="details"><p>A drop-in European roulette game as a React module that fills its parent container, for my game launcher. The engine is separate from the UI and takes a seeded RNG for replays, and its tests check that every bet type has the house edge of −1/37. Releases are cut by tag.</p><ul class="tags"><li>React library</li><li>node:test</li><li>Tagged releases</li></ul></div>
+          <div class="wip"><span class="badge">Module</span><p>Installs from GitHub with npm.</p></div>
+          <div class="actions">
+            <a class="source" href="https://github.com/Greiye/Gamble">Source code<span class="sr-only">: Table Stakes Roulette</span></a>
+          </div>
         </div></div></div>
       </li>
     </ul>
@@ -748,7 +832,7 @@
   </section>
 
   <section class="group" aria-labelledby="g-concept">
-    <h2 id="g-concept"><button class="group-toggle" type="button" aria-expanded="false" aria-controls="b-concept">Concepts <span class="count">(3)</span><span class="chev"></span></button></h2>
+    <h2 id="g-concept"><button class="group-toggle" type="button" aria-expanded="false" aria-controls="b-concept">Concepts <span class="count">(1)</span><span class="chev"></span></button></h2>
     <div class="group-body" id="b-concept" hidden>
     <p class="desc">Design documents for ideas still on paper.</p>
     <ul class="links">
@@ -757,20 +841,6 @@
         <div class="drawer"><div><div class="drawer-inner">
           <div class="details"><p>A frame armor module for Tales of Artheria: a pilotable mech built from about 60 parts over 16 body zones. Hits pass through layered armor, parts break and must be repaired at the smithy, with no instant healing. Opponents are AI-controlled frames.</p><ul class="tags"><li>Design doc</li><li>Layered armor</li><li>Repair loop</li></ul></div>
           <div class="wip"><span class="badge">Concept</span><p>No QR code yet.</p><p>Work in progress.</p><a class="more" href="https://github.com/Greiye/artheria.es.3d.lore.game/tree/docs/mech-armor-design">View design branch</a></div>
-        </div></div></div>
-      </li>
-            <li class="card">
-        <button class="toggle" aria-expanded="false">Skwad Commander<span class="chev"></span></button>
-        <div class="drawer"><div><div class="drawer-inner">
-          <div class="details"><p>A game where players command friends in real-time strategy scenarios. A friend takes the role of a commander. Their only units are their friends. </p><ul class="tags"><li>Multiplayer</li><li>RealTimeStrategy</li><li>Skills Test</li></ul></div>
-          <div class="wip"><span class="badge">Concept</span><p>No QR code yet.</p><p>Work in progress.</p></div>
-        </div></div></div>
-      </li>
-      <li class="card">
-        <button class="toggle" aria-expanded="false">Philosopher App<span class="chev"></span></button>
-        <div class="drawer"><div><div class="drawer-inner">
-          <div class="details"><p>A node graph for philosophy. Log past actions taken under the influence of a philosophy, link each to the ideas behind it, and record the outcomes, so the graph shows which ideas led where in practice.</p><ul class="tags"><li>Node graph</li><li>Action log</li><li>Outcome tracking</li></ul></div>
-          <div class="wip"><span class="badge">Concept</span><p>No QR code yet.</p><p>Work in progress.</p></div>
         </div></div></div>
       </li>
     </ul>

@@ -104,7 +104,7 @@
     {
       "name": "Tales of Artheria (3D game prototype)",
       "description": "Browser 3D lore game with a storybook town, character and weapon makers, a dungeon, and mobile support.",
-      "url": "https://greiye.github.io/Artheria.ES.3D.Lore.Game/",
+      "url": "https://greiye.github.io/Artheria-Game/",
       "keywords": [
         "TypeScript",
         "three.js",
@@ -114,7 +114,7 @@
         "WebRTC (Trystero)",
         "MediaPipe"
       ],
-      "repository": "https://github.com/Greiye/Artheria.ES.3D.Lore.Game"
+      "repository": "https://github.com/Greiye/Artheria-Game"
     },
     {
       "name": "Garage Health (car maintenance app)",
@@ -269,6 +269,120 @@
         "GitHub Actions"
       ],
       "repository": "https://github.com/Greiye/character-designer"
+    },
+    {
+      "name": "Hold the Gate of Eylon",
+      "description": "Tower defense game from the Artheria lore: ten day/night waves, four lore-based defenders with upgrades.",
+      "url": "https://greiye.github.io/M-Tower-Defense/",
+      "keywords": [
+        "JavaScript",
+        "Canvas"
+      ],
+      "repository": "https://github.com/Greiye/M-Tower-Defense"
+    },
+    {
+      "name": "Candor: Siege of Newharf",
+      "description": "Third-person archery and parkour wave survival in the browser.",
+      "keywords": [
+        "three.js",
+        "Rapier physics",
+        "Playwright"
+      ],
+      "repository": "https://github.com/Greiye/Candor-Siege"
+    },
+    {
+      "name": "Artheria Lore Repo",
+      "description": "Markdown canon for the world of Artheria, read by every Artheria game and tool.",
+      "keywords": [
+        "Markdown",
+        "GitHub Actions"
+      ],
+      "repository": "https://github.com/Greiye/Artheria-Lore-Repo-2027"
+    },
+    {
+      "name": "Artheria Map",
+      "description": "World map with flat-to-globe terrain, layers, weather, seeded towns and interiors.",
+      "keywords": [
+        "three.js",
+        "Procedural generation"
+      ],
+      "repository": "https://github.com/Greiye/artheria-map"
+    },
+    {
+      "name": "Artheria Town 3D",
+      "description": "Stylized 3D town generator from map-generator or Watabou parameters.",
+      "keywords": [
+        "three.js",
+        "node:test"
+      ],
+      "repository": "https://github.com/Greiye/Artheria-Town3D"
+    },
+    {
+      "name": "Artheria Relation Chart",
+      "description": "Force-directed graph of the world of Artheria and its software projects.",
+      "keywords": [
+        "JavaScript",
+        "Data visualization"
+      ],
+      "repository": "https://github.com/Greiye/Projects-Relational-Chart"
+    },
+    {
+      "name": "Biweekly Spending Dashboard",
+      "description": "React dashboard splitting spending into two-week pay periods, with synthetic sample data.",
+      "keywords": [
+        "React",
+        "Vite",
+        "Vitest"
+      ],
+      "repository": "https://github.com/Greiye/Payperiod-Dashboard"
+    },
+    {
+      "name": "Personal Calendar",
+      "description": "Client-only calendar on the Google Calendar and Tasks APIs with browser OAuth.",
+      "keywords": [
+        "React",
+        "TypeScript",
+        "Google APIs"
+      ],
+      "repository": "https://github.com/Greiye/MikeyCalendar"
+    },
+    {
+      "name": "sysmon-c",
+      "description": "Linux system monitor daemon in C11 under systemd with a watchdog and hardened sandbox.",
+      "keywords": [
+        "C11",
+        "systemd",
+        "Unit testing"
+      ],
+      "repository": "https://github.com/Greiye/C-System-Monitor-Daemon"
+    },
+    {
+      "name": "Skills Inventory",
+      "description": "Evidence-backed skill levels with schema validation, tests and automated rebuilds.",
+      "keywords": [
+        "JSON Schema",
+        "pytest",
+        "GitHub Actions"
+      ],
+      "repository": "https://github.com/Greiye/skills"
+    },
+    {
+      "name": "Parkour Movement",
+      "description": "Reusable Godot 4.3 C# parkour module driven by one agility rating.",
+      "keywords": [
+        "Godot",
+        "C#"
+      ],
+      "repository": "https://github.com/Greiye/Parkour-Movement"
+    },
+    {
+      "name": "Table Stakes Roulette",
+      "description": "Drop-in React roulette module with a tested, seedable engine.",
+      "keywords": [
+        "React",
+        "node:test"
+      ],
+      "repository": "https://github.com/Greiye/Gamble"
     }
   ],
   "meta": {
