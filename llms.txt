@@ -57,20 +57,20 @@
 - TTRPG Session Tool: Jackbox-style tabletop RPG tool. A laptop hosts the game and shows the table on the TV; players join from their phones by QR code over local Wi-Fi. 3D isometric battle map with line of sight and cover, visual-novel NPC dialogue, saved characters, and per-viewer state filtering so DM secrets never reach phones. Runs on the host's laptop, so there is no hosted demo. Stack: Node.js, Express, Socket.IO, three.js, esbuild, Playwright. Source: https://github.com/Greiye/TTRPG-Session-Tool
 - AI Text Storybook RPG (MLLM-Texttale): Local-first AI text RPG engine that plays books as interactive stories on Claude, Gemini, OpenAI, OpenRouter or a local model. Retrieval-augmented memory (relevance, importance and recency scoring, NPC alias resolution, chapter summaries) measured with hand-labeled evals: recall@5 0.72 for the production ranker, 0.94 with a BM25 hybrid, plus an LLM-as-judge for faithfulness and relevance. CI fails the build when any eval score drops below its floor. Runs on the player's own PC; source is private, walkthrough on request. Stack: Python 3.12, FastAPI, pytest, Svelte 5, TypeScript, Vite, GitHub Actions.
 
-## More projects (source on GitHub)
+## More projects
 
 - [Hold the Gate of Eylon](https://greiye.github.io/M-Tower-Defense/): tower defense game from the Artheria lore; single HTML file, canvas, mouse or touch. Source: https://github.com/Greiye/M-Tower-Defense
-- Candor: Siege of Newharf: over-the-shoulder archery and parkour wave survival in Artheria. Stack: three.js, Rapier physics, Playwright CI. Source: https://github.com/Greiye/Candor-Siege
-- Artheria Lore Repo: the Markdown canon every Artheria game and tool reads from; an Action rebuilds the Lore Compendium on change. Source: https://github.com/Greiye/Artheria-Lore-Repo-2027
-- Artheria Map: world map from a Fantasy Map Generator export, flat-to-globe terrain, layers, weather, seeded towns and interiors. Stack: three.js. Source: https://github.com/Greiye/artheria-map
-- Artheria Town 3D: stylized 3D town generator from map-generator or Watabou parameters, with pixel-art mode. Stack: three.js, node:test. Source: https://github.com/Greiye/Artheria-Town3D
-- Artheria Relation Chart: force-directed graph of the world and the projects built around it. Source: https://github.com/Greiye/Projects-Relational-Chart
-- Biweekly Spending Dashboard: React dashboard splitting spending into two-week pay periods; ships synthetic data only. Stack: React, Vite, Vitest. Source: https://github.com/Greiye/Payperiod-Dashboard
-- Personal Calendar: client-only calendar on the Google Calendar and Tasks APIs with browser OAuth. Stack: React, TypeScript, Vite. Source: https://github.com/Greiye/MikeyCalendar
-- sysmon-c: Linux system monitor daemon in C11 under systemd (Type=notify, watchdog, hardened sandbox), 40+ unit tests plus an end-to-end test. Source: https://github.com/Greiye/C-System-Monitor-Daemon
-- Skills Inventory: evidence-backed skill levels with JSON Schema, pytest and a GitHub Action that rebuilds the skills card. Source: https://github.com/Greiye/skills
-- Parkour Movement: reusable Godot 4.3 C# parkour module driven by one agility rating. Source: https://github.com/Greiye/Parkour-Movement
-- Table Stakes Roulette: drop-in React roulette module with a tested engine (house edge −1/37 for every bet). Source: https://github.com/Greiye/Gamble
+- [Candor](https://greiye.github.io/Candor-Siege/): Siege of Newharf: over-the-shoulder archery and parkour wave survival in Artheria. Stack: three.js, Rapier physics, Playwright CI. Source: https://github.com/Greiye/Candor-Siege
+- [Artheria Lore Repo](https://greiye.github.io/Artheria-Lore-Repo-2027/): the Markdown canon every Artheria game and tool reads from; an Action rebuilds the Lore Compendium on change. Source: https://github.com/Greiye/Artheria-Lore-Repo-2027
+- [Artheria Map](https://greiye.github.io/artheria-map/): world map from a Fantasy Map Generator export, flat-to-globe terrain, layers, weather, seeded towns and interiors. Stack: three.js. Source: https://github.com/Greiye/artheria-map
+- [Artheria Town 3D](https://greiye.github.io/Artheria-Town3D/): stylized 3D town generator from map-generator or Watabou parameters, with pixel-art mode. Stack: three.js, node:test. Source: https://github.com/Greiye/Artheria-Town3D
+- [Artheria Relation Chart](https://greiye.github.io/Projects-Relational-Chart/): force-directed graph of the world and the projects built around it. Source: https://github.com/Greiye/Projects-Relational-Chart
+- [Biweekly Spending Dashboard](https://greiye.github.io/Payperiod-Dashboard/): React dashboard splitting spending into two-week pay periods; ships synthetic data only. Stack: React, Vite, Vitest. Source: https://github.com/Greiye/Payperiod-Dashboard
+- [Personal Calendar](https://greiye.github.io/MikeyCalendar/): client-only calendar on the Google Calendar and Tasks APIs with browser OAuth. Stack: React, TypeScript, Vite. Source: https://github.com/Greiye/MikeyCalendar
+- [sysmon-c](https://greiye.github.io/C-System-Monitor-Daemon/): Linux system monitor daemon in C11 under systemd (Type=notify, watchdog, hardened sandbox), 40+ unit tests plus an end-to-end test. Source: https://github.com/Greiye/C-System-Monitor-Daemon
+- [Skills Inventory](https://greiye.github.io/skills/): evidence-backed skill levels with JSON Schema, pytest and a GitHub Action that rebuilds the skills card. Source: https://github.com/Greiye/skills
+- [Parkour Movement](https://greiye.github.io/Parkour-Movement/): reusable Godot 4.3 C# parkour module driven by one agility rating. Source: https://github.com/Greiye/Parkour-Movement
+- [Table Stakes Roulette](https://greiye.github.io/Gamble/): drop-in React roulette module with a tested engine (house edge −1/37 for every bet). Source: https://github.com/Greiye/Gamble
 
 ## Prototypes and concepts (work in progress)
 

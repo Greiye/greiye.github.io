@@ -283,6 +283,7 @@
     {
       "name": "Candor: Siege of Newharf",
       "description": "Third-person archery and parkour wave survival in the browser.",
+      "url": "https://greiye.github.io/Candor-Siege/",
       "keywords": [
         "three.js",
         "Rapier physics",
@@ -293,6 +294,7 @@
     {
       "name": "Artheria Lore Repo",
       "description": "Markdown canon for the world of Artheria, read by every Artheria game and tool.",
+      "url": "https://greiye.github.io/Artheria-Lore-Repo-2027/",
       "keywords": [
         "Markdown",
         "GitHub Actions"
@@ -302,6 +304,7 @@
     {
       "name": "Artheria Map",
       "description": "World map with flat-to-globe terrain, layers, weather, seeded towns and interiors.",
+      "url": "https://greiye.github.io/artheria-map/",
       "keywords": [
         "three.js",
         "Procedural generation"
@@ -311,6 +314,7 @@
     {
       "name": "Artheria Town 3D",
       "description": "Stylized 3D town generator from map-generator or Watabou parameters.",
+      "url": "https://greiye.github.io/Artheria-Town3D/",
       "keywords": [
         "three.js",
         "node:test"
@@ -320,6 +324,7 @@
     {
       "name": "Artheria Relation Chart",
       "description": "Force-directed graph of the world of Artheria and its software projects.",
+      "url": "https://greiye.github.io/Projects-Relational-Chart/",
       "keywords": [
         "JavaScript",
         "Data visualization"
@@ -329,6 +334,7 @@
     {
       "name": "Biweekly Spending Dashboard",
       "description": "React dashboard splitting spending into two-week pay periods, with synthetic sample data.",
+      "url": "https://greiye.github.io/Payperiod-Dashboard/",
       "keywords": [
         "React",
         "Vite",
@@ -339,6 +345,7 @@
     {
       "name": "Personal Calendar",
       "description": "Client-only calendar on the Google Calendar and Tasks APIs with browser OAuth.",
+      "url": "https://greiye.github.io/MikeyCalendar/",
       "keywords": [
         "React",
         "TypeScript",
@@ -349,6 +356,7 @@
     {
       "name": "sysmon-c",
       "description": "Linux system monitor daemon in C11 under systemd with a watchdog and hardened sandbox.",
+      "url": "https://greiye.github.io/C-System-Monitor-Daemon/",
       "keywords": [
         "C11",
         "systemd",
@@ -359,6 +367,7 @@
     {
       "name": "Skills Inventory",
       "description": "Evidence-backed skill levels with schema validation, tests and automated rebuilds.",
+      "url": "https://greiye.github.io/skills/",
       "keywords": [
         "JSON Schema",
         "pytest",
@@ -369,6 +378,7 @@
     {
       "name": "Parkour Movement",
       "description": "Reusable Godot 4.3 C# parkour module driven by one agility rating.",
+      "url": "https://greiye.github.io/Parkour-Movement/",
       "keywords": [
         "Godot",
         "C#"
@@ -378,6 +388,7 @@
     {
       "name": "Table Stakes Roulette",
       "description": "Drop-in React roulette module with a tested, seedable engine.",
+      "url": "https://greiye.github.io/Gamble/",
       "keywords": [
         "React",
         "node:test"
