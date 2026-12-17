@@ -247,7 +247,7 @@
     },
     {
       "name": "Building Module",
-      "description": "Engine-agnostic building system shared by my games: blocks, walls and rooms, snapping pieces and terrain on one structural-integrity graph with collapse, a pawn builder, first-person walker and seeded interior generator.",
+      "description": "Engine-agnostic building system shared by my games: blocks, walls and rooms, snapping pieces and terrain on one structural-integrity graph with collapse, a pawn builder, first-person walker and seeded interior generator. Exports buildings as files that Iron Sparrow places in its generated city districts.",
       "url": "https://greiye.github.io/BuildingModule/",
       "keywords": [
         "JavaScript",
