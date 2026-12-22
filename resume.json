@@ -261,6 +261,7 @@
     {
       "name": "Character Designer",
       "description": "Layered create-your-character module for my games: renderer-agnostic TypeScript core with JSON import and export, a layered 2D renderer, a Three.js renderer with placeholder parts, and tabletop-style personality roll tables. Vitest tests, typecheck and builds in CI; packaged as an npm library.",
+      "url": "https://greiye.github.io/character-designer/",
       "keywords": [
         "TypeScript",
         "Vite",
@@ -394,6 +395,17 @@
         "node:test"
       ],
       "repository": "https://github.com/Greiye/Gamble"
+    },
+    {
+      "name": "Language Learning Module",
+      "description": "Japanese learning disguised as an Artheria RPG: comprehension dodges, production ripostes, a fading script scaffold and spaced repetition.",
+      "url": "https://greiye.github.io/Module-Language-Learning/",
+      "keywords": [
+        "JavaScript",
+        "three.js",
+        "Spaced repetition"
+      ],
+      "repository": "https://github.com/Greiye/Module-Language-Learning"
     }
   ],
   "meta": {

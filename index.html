@@ -554,7 +554,7 @@
       <li class="card has-video" style="--img:url('BonnEdited.webp'); --pos:center 20%;">
         <button class="toggle" aria-expanded="false"><video class="bg" src="media/compendium.webm" poster="media/compendium.webp" autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video>Lore Compendium<span class="chev"></span></button>
         <div class="drawer"><div><div class="drawer-inner">
-          <div class="details"><p>An abbey-library reference site for the world of Artheria: places, peoples, characters, gods, creatures, history and a timeline, with tales on a 3D bookshelf and "Sources disagree" notes in the margins. The same content is published as a static JSON API.</p><ul class="tags"><li>Lore site</li><li>Static JSON API</li><li>No server</li></ul></div>
+          <div class="details"><p>An abbey-library reference site for the world of Artheria: places, peoples, characters, gods, creatures, history and a timeline, with tales on a 3D bookshelf and "Sources disagree" notes in the margins. Its world map now has a traveler you steer along the roads and into towns, and a portal into Iron Sparrow. The same content is published as a static JSON API.</p><ul class="tags"><li>Lore site</li><li>Static JSON API</li><li>No server</li></ul></div>
           <img src="qr/lore-compendium.svg" alt="QR code for Lore Compendium" loading="lazy">
           <div class="actions">
             <a class="enter" href="https://greiye.github.io/ArtheriaCompendium/#/stories">Enter project<span class="sr-only">: Lore Compendium</span></a>
@@ -648,7 +648,7 @@
       <li class="card has-video">
         <button class="toggle" aria-expanded="false"><video class="bg" src="media/garage.webm" poster="media/garage.webp" autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video>Car Maintenance App<span class="chev"></span></button>
         <div class="drawer"><div><div class="drawer-inner">
-          <div class="details"><p>Vehicle maintenance tracker with a 3D health map. Every part is colour-coded by health from service intervals, age, measurements and live OBD alerts, with a full service log, receipts, photos and a 150+ point inspection.</p><p>Every change ships through a tested CI/CD pipeline: 52 unit tests with a coverage floor, a Docker staging container started by Terraform and smoke-tested, then the same build deployed to GitHub Pages, tagged, and rolled back in one click if needed.</p><ul class="tags"><li>3D model</li><li>OBD over Bluetooth</li><li>Terraform + Docker CI/CD</li></ul></div>
+          <div class="details"><p>Vehicle maintenance tracker with a 3D health map. Every part is colour-coded by health from service intervals, age, measurements and live OBD alerts, with a full service log, receipts, photos and a 150+ point inspection. OBD polling runs in a native background thread for gap-free recording, with per-test trends and factory specs for vacuum, compression and leak-down tests.</p><p>Every change ships through a tested CI/CD pipeline: 52 unit tests with a coverage floor, a Docker staging container started by Terraform and smoke-tested, then the same build deployed to GitHub Pages, tagged, and rolled back in one click if needed.</p><ul class="tags"><li>3D model</li><li>OBD over Bluetooth</li><li>Terraform + Docker CI/CD</li></ul></div>
           <img src="qr/garage-health.svg" alt="QR code for Car Maintenance App" loading="lazy">
           <div class="actions">
             <a class="enter" href="https://greiye.github.io/garage-health/">Enter project<span class="sr-only">: Car Maintenance App</span></a>
@@ -784,7 +784,7 @@
   </section>
 
   <section class="group" aria-labelledby="g-proto">
-    <h2 id="g-proto"><button class="group-toggle" type="button" aria-expanded="false" aria-controls="b-proto">Prototypes <span class="count">(5)</span><span class="chev"></span></button></h2>
+    <h2 id="g-proto"><button class="group-toggle" type="button" aria-expanded="false" aria-controls="b-proto">Prototypes <span class="count">(6)</span><span class="chev"></span></button></h2>
     <div class="group-body" id="b-proto" hidden>
     <p class="desc">Work in progress: reusable modules and early builds.</p>
     <ul class="links">
@@ -801,7 +801,7 @@
       <li class="card has-video">
         <button class="toggle" aria-expanded="false"><video class="bg" src="media/building.webm" poster="media/building.webp" autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video>Building Module<span class="chev"></span></button>
         <div class="drawer"><div><div class="drawer-inner">
-          <div class="details"><p>One reusable building system for all my games. Grid blocks with carving and eight materials, wall-and-room drawing with decorations, snapping beams, floors and roofs, and terrain sculpting all share one structural-integrity graph, so removing a support makes whatever depends on it collapse. Includes a worker that builds jobs in support order, a first-person walker, and a seeded interior generator for game levels. Finished buildings export as building files that Iron Sparrow places at random in its generated city districts.</p><ul class="tags"><li>three.js</li><li>Structural integrity</li><li>Engine-agnostic core</li><li>Exports to Iron Sparrow</li></ul></div>
+          <div class="details"><p>One reusable building system for all my games. Grid blocks with carving and eight materials, wall-and-room drawing with decorations, snapping beams, floors and roofs, and terrain sculpting all share one structural-integrity graph, so removing a support makes whatever depends on it collapse. Includes a worker that builds jobs in support order, a first-person walker, a seeded interior generator for game levels, electrical systems (wires, generators, batteries, solar, switches, breakers, lights and doors) and hanging vines. Finished buildings export as building files that Iron Sparrow places at random in its generated city districts.</p><ul class="tags"><li>three.js</li><li>Structural integrity</li><li>Engine-agnostic core</li><li>Exports to Iron Sparrow</li></ul></div>
           <img src="qr/building-module.svg" alt="QR code for Building Module" loading="lazy">
           <div class="actions">
             <a class="enter" href="https://greiye.github.io/BuildingModule/">Enter project<span class="sr-only">: Building Module</span></a>
@@ -812,8 +812,23 @@
       <li class="card">
         <button class="toggle" aria-expanded="false">Character Designer<span class="chev"></span></button>
         <div class="drawer"><div><div class="drawer-inner">
-          <div class="details"><p>A "create your character" module for my games: tabs for hair, face, outfit and body, swappable parts, color tints, randomize and JSON import and export. The TypeScript core knows nothing about pixels or meshes, so the same saved character drives a layered 2D view today and a Three.js view with placeholder parts for later 3D use. Personality roll tables (d6 to d20, tabletop style) give each character a demeanor, drive, quirk, flaw, bond and accent.</p><ul class="tags"><li>Renderer-agnostic TypeScript</li><li>Vitest + CI</li><li>npm library</li></ul></div>
-          <div class="wip"><span class="badge">Module</span><p>No QR code yet: it plugs into my other games.</p><p>Runs locally with npm run dev.</p><a class="more" href="https://github.com/Greiye/character-designer">View source on GitHub</a></div>
+          <div class="details"><p>A "create your character" module for my games: tabs for hair, face, outfit and body, swappable parts, color tints, randomize and JSON import and export. The TypeScript core knows nothing about pixels or meshes, so the same saved character drives a layered 2D view and a low-poly 3D view. Faces are drawn as decals with ten expressions that swap at runtime, plus face paint, point-buy stats and accessory attach points for hats, glasses, earrings and necklaces. Personality roll tables (d6 to d20, tabletop style) give each character a demeanor, drive, quirk, flaw, bond and accent.</p><ul class="tags"><li>Renderer-agnostic TypeScript</li><li>Vitest + CI</li><li>npm library</li></ul></div>
+          <img src="qr/character-designer.svg" alt="QR code for Character Designer" loading="lazy">
+          <div class="actions">
+            <a class="enter" href="https://greiye.github.io/character-designer/">Enter project<span class="sr-only">: Character Designer</span></a>
+            <a class="source" href="https://github.com/Greiye/character-designer">Source code<span class="sr-only">: Character Designer</span></a>
+          </div>
+        </div></div></div>
+      </li>
+      <li class="card">
+        <button class="toggle" aria-expanded="false">Language Learning Module<span class="chev"></span></button>
+        <div class="drawer"><div><div class="drawer-inner">
+          <div class="details"><p>Learn Japanese by fighting through Artheria: comprehensible input, output, feedback and spaced repetition, disguised as an RPG. In an HD-2D tavern, a haunted training dummy calls directions in Japanese and you dodge to prove you understood, then riposte by answering in Japanese. The kanji, kana and romaji scaffold fades as you master each word, and a notebook tracks mastery.</p><ul class="tags"><li>three.js</li><li>Spaced repetition</li><li>Mouse + touch</li></ul></div>
+          <img src="qr/module-language-learning.svg" alt="QR code for Language Learning Module" loading="lazy">
+          <div class="actions">
+            <a class="enter" href="https://greiye.github.io/Module-Language-Learning/">Enter project<span class="sr-only">: Language Learning Module</span></a>
+            <a class="source" href="https://github.com/Greiye/Module-Language-Learning">Source code<span class="sr-only">: Language Learning Module</span></a>
+          </div>
         </div></div></div>
       </li>
       <li class="card">
