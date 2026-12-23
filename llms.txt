@@ -67,9 +67,9 @@
 - [Artheria Relation Chart](https://greiye.github.io/Projects-Relational-Chart/): force-directed graph of the world and the projects built around it. Source: https://github.com/Greiye/Projects-Relational-Chart
 - [Biweekly Spending Dashboard](https://greiye.github.io/Payperiod-Dashboard/): React dashboard splitting spending into two-week pay periods; ships synthetic data only. Stack: React, Vite, Vitest. Source: https://github.com/Greiye/Payperiod-Dashboard
 - [Personal Calendar](https://greiye.github.io/MikeyCalendar/): client-only calendar on the Google Calendar and Tasks APIs with browser OAuth. Stack: React, TypeScript, Vite. Source: https://github.com/Greiye/MikeyCalendar
-- [sysmon-c](https://greiye.github.io/C-System-Monitor-Daemon/): Linux system monitor daemon in C11 under systemd (Type=notify, watchdog, hardened sandbox), 40+ unit tests plus an end-to-end test. Source: https://github.com/Greiye/C-System-Monitor-Daemon
+- [sysmon-c](https://greiye.github.io/C-System-Monitor-Daemon/): Linux system monitor daemon in C11 under systemd (Type=notify, watchdog, hardened sandbox), 40+ unit tests, an end-to-end test, fuzzed parsers, hardened build and .deb packaging. Source: https://github.com/Greiye/C-System-Monitor-Daemon
 - [Skills Inventory](https://greiye.github.io/skills/): evidence-backed skill levels with JSON Schema, pytest and a GitHub Action that rebuilds the skills card. Source: https://github.com/Greiye/skills
-- [Parkour Movement](https://greiye.github.io/Parkour-Movement/): reusable Godot 4.3 C# parkour module driven by one agility rating. Source: https://github.com/Greiye/Parkour-Movement
+- [Parkour Movement](https://greiye.github.io/Parkour-Movement/): reusable Godot 4 C# parkour module; one agility rating unlocks 30+ moves (vaults, ledge grabs, wall runs, flips, bar swings, zip lines), with stamina, ragdoll and gamepad support. Source: https://github.com/Greiye/Parkour-Movement
 - [Table Stakes Roulette](https://greiye.github.io/Gamble/): drop-in React roulette module with a tested engine (house edge −1/37 for every bet). Source: https://github.com/Greiye/Gamble
 
 ## Prototypes and concepts (work in progress)
