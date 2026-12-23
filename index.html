@@ -70,6 +70,12 @@
       padding: clamp(32px, 8vw, 64px) 16px 64px;
     }
     .tagline { text-align: center; color: var(--muted); font-size: .95rem; line-height: 1.5; margin: calc(-1 * clamp(12px, 4vw, 28px)) auto clamp(24px, 6vw, 36px); max-width: 30em; }
+    .stats { list-style: none; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; padding: 0; margin: calc(-1 * clamp(10px, 3vw, 22px)) auto clamp(24px, 6vw, 36px); }
+    .stats li { display: flex; flex-direction: column; align-items: center; min-width: 92px; padding: 8px 14px; border: 2px solid var(--ink); background: var(--bg); box-shadow: 3px 3px 0 var(--accent); }
+    .stats b { font: 800 1.35rem/1.1 "Playfair Display", Georgia, serif; }
+    .stats span { font-size: .68rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+    .stats a { color: inherit; text-decoration: none; display: contents; }
+    @media (max-width: 480px) { .stats { gap: 8px; } .stats li { min-width: 0; padding: 7px 9px; } .stats span { font-size: .6rem; letter-spacing: .08em; } }
     .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
     h1 {
       font-family: "Playfair Display", Georgia, serif;
@@ -532,6 +538,11 @@
 <main>
   <h1>Michael Go<br>Software Projects</h1>
   <p class="tagline">Software Engineering student at WGU · Experienced in directing AI coding agents · Las Vegas, NV</p>
+  <ul class="stats" id="stats" data-private="11" aria-label="GitHub stats">
+    <li><a href="https://github.com/Greiye?tab=repositories"><b id="st-total">45</b><span>GitHub repos</span></a></li>
+    <li><a href="https://github.com/Greiye?tab=repositories&amp;type=public"><b id="st-public">34</b><span>Public</span></a></li>
+    <li><b id="st-cards">28</b><span>Projects here</span></li>
+  </ul>
   <picture>
     <source srcset="qr/home-anim.webp" type="image/webp" media="(prefers-reduced-motion: no-preference)">
     <img class="page-qr" src="qr/home.png" width="980" height="980" alt="QR code for greiye.github.io, drawn as a pixel portrait of Michael Go">
@@ -928,6 +939,20 @@
         el.append(a);
       })
       .catch(fallback);
+  })();
+
+  // Repo stats: public count is live from the GitHub API; private repos can't be counted without a login.
+  (() => {
+    const box = document.getElementById('stats');
+    document.getElementById('st-cards').textContent = document.querySelectorAll('.card').length;
+    fetch('https://api.github.com/users/Greiye')
+      .then(r => r.ok ? r.json() : Promise.reject())
+      .then(u => {
+        if (typeof u.public_repos !== 'number') return;
+        document.getElementById('st-public').textContent = u.public_repos;
+        document.getElementById('st-total').textContent = u.public_repos + Number(box.dataset.private || 0);
+      })
+      .catch(() => {});
   })();
 
   // Accordion: one project open at a time.

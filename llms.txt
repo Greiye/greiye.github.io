@@ -9,6 +9,7 @@
 - GitHub: https://github.com/Greiye
 - LinkedIn: https://www.linkedin.com/in/michael-go-82a95a113/
 - Machine-readable resume: https://greiye.github.io/resume.json
+- GitHub: 45 repositories (34 public, 11 private) as of Dec 23, 2026
 
 ## How I work
 
