@@ -233,7 +233,7 @@
     },
     {
       "name": "AI Text Storybook RPG (MLLM-Texttale)",
-      "description": "Local-first AI text RPG engine that plays books as interactive stories on Claude, Gemini, OpenAI, OpenRouter or a local model. Retrieval-augmented memory measured with hand-labeled evals (recall@5 0.72 for the production ranker, 0.94 with a BM25 hybrid) and an LLM-as-judge for faithfulness and relevance; CI fails the build when any score drops below its floor. Runs locally; source is private.",
+      "description": "Local-first AI text RPG engine that plays books as interactive stories on Claude, Gemini, OpenAI, OpenRouter or a local model. Retrieval-augmented memory measured with hand-labeled evals (recall@5 0.94 for the production ranker, up from 0.72, on 25 labeled cases; 1.00 with optional local bge-small embeddings, and 0.87 to 1.00 on 38 held-out cases) and an LLM-as-judge for faithfulness and relevance; CI fails the build when any score drops below its floor. Runs locally; source is private.",
       "keywords": [
         "Python 3.12",
         "FastAPI",
