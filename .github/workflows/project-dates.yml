@@ -1,0 +1,38 @@
+name: Project dates
+
+# Bakes each public repo's last-pushed date into project-dates.json so the
+# homepage can show "last edited" even when the visitor's GitHub API quota is used up.
+on:
+  schedule:
+    - cron: "17 8 * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [".github/workflows/project-dates.yml"]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: project-dates
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch repo dates
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh api 'users/Greiye/repos?per_page=100&type=owner' \
+            --jq '{repos: (map({key: .name, value: {pushed: .pushed_at, created: .created_at}}) | from_entries)}' \
+            > project-dates.json
+          test -s project-dates.json
+      - name: Commit if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add project-dates.json
+          git diff --cached --quiet || (git commit -m "Update project dates" && git push)

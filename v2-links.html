@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Michael Go</title>
+  <meta name="description" content="Projects by Michael Go">
+  <link rel="icon" href="MGoLogo.png">
+  <script>
+    try { var t = localStorage.getItem('theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;700&family=Playfair+Display:wght@800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #ffffff;
+      --ink: #1d1d1f;
+      --muted: #555;
+      --btn: #4a7e4a;        /* fallback button colour */
+      --accent: #242424;     /* side border colour */
+      --panel: #f4f6fb;
+      --shadow: 8px;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) { --bg:#121214; --ink:#f2f2f2; --muted:#b5b5b5; --panel:#1d1f26; }
+    }
+    :root[data-theme="dark"] { --bg:#121214; --ink:#f2f2f2; --muted:#b5b5b5; --panel:#1d1f26; }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Open Sans", system-ui, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    /* translucent photo background (fixed layer; works on iOS unlike background-attachment:fixed) */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      background: url('background.webp') center 30% / cover no-repeat;
+      opacity: var(--bg-opacity, 0.22);
+      pointer-events: none;
+    }
+    :root { --bg-opacity: 0.22; }
+    @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg-opacity: 0.1; } }
+    :root[data-theme="dark"] { --bg-opacity: 0.1; }
+    body { position: relative; isolation: isolate; min-height: 100vh; }
+    main {
+      width: 100%;
+      max-width: 560px;
+      margin: 0 auto;
+      padding: clamp(32px, 8vw, 64px) 16px 64px;
+    }
+    h1 {
+      font-family: "Playfair Display", Georgia, serif;
+      font-weight: 800;
+      font-size: clamp(2.2rem, 8vw, 3rem);
+      text-align: center;
+      margin: 0 0 clamp(24px, 6vw, 40px);
+      letter-spacing: -0.01em;
+    }
+
+    /* ---------- groups ---------- */
+    .group { margin-bottom: 40px; }
+    .group h2 {
+      font-size: 0.8rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      margin: 0 0 6px;
+    }
+    .group p.desc {
+      margin: 0 0 18px;
+      color: var(--muted);
+      font-size: 0.95rem;
+      line-height: 1.5;
+    }
+    .links { list-style: none; margin: 0; padding: 0 var(--shadow) 0 0; display: grid; gap: 18px; }
+
+    /* ---------- project card ---------- */
+    .card {
+      box-shadow: var(--shadow) var(--shadow) 0 var(--accent);   /* yellow side border */
+      transition: transform .2s ease, box-shadow .2s ease;
+    }
+    .card:hover { transform: translate(-2px,-2px); box-shadow: calc(var(--shadow) + 2px) calc(var(--shadow) + 2px) 0 var(--accent); }
+
+    .toggle {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      min-height: clamp(64px, 16vw, 84px);
+      padding: 14px 20px;
+      border: 0;
+      cursor: pointer;
+      color: #fff;
+      font: 700 clamp(0.85rem, 3.6vw, 1rem)/1.35 "Open Sans", sans-serif;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      text-align: center;
+      background-color: var(--btn);
+      background-image:
+        linear-gradient(rgba(20,28,60,.55), rgba(20,28,60,.55)),
+        var(--img, none);
+      background-size: cover;
+      background-position: var(--pos, center);
+      text-shadow: 0 1px 3px rgba(0,0,0,.45);
+    }
+    .toggle:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+    .toggle .chev {
+      position: absolute; right: 18px; top: 50%;
+      width: 10px; height: 10px;
+      border-right: 2px solid #fff; border-bottom: 2px solid #fff;
+      transform: translateY(-70%) rotate(45deg);
+      transition: transform .3s ease;
+    }
+    .toggle[aria-expanded="true"] .chev { transform: translateY(-30%) rotate(-135deg); }
+
+    /* expanding drawer (animates height via grid rows) */
+    .drawer {
+      display: grid;
+      grid-template-rows: 0fr;
+      background: var(--panel);
+      transition: grid-template-rows .4s ease;
+    }
+    .drawer > div { overflow: hidden; }
+    .card.open .drawer { grid-template-rows: 1fr; }
+    .drawer-inner {
+      display: flex; flex-direction: column; align-items: center; gap: 14px;
+      padding: 22px 16px 24px;
+      opacity: 0; transform: translateY(-8px);
+      transition: opacity .3s ease, transform .3s ease;
+    }
+    .card.open .drawer-inner { opacity: 1; transform: none; transition-delay: .12s; }
+    .drawer img {
+      width: clamp(140px, 45vw, 190px); height: auto; aspect-ratio: 1;
+      background: #fff; padding: 6px;
+    }
+    .enter {
+      display: inline-block;
+      padding: 10px 22px;
+      background: var(--ink); color: var(--bg);
+      text-decoration: none;
+      font-weight: 700; font-size: .85rem;
+      letter-spacing: .14em; text-transform: uppercase;
+      box-shadow: 4px 4px 0 var(--accent);
+    }
+    .enter:hover { transform: translate(-1px,-1px); }
+
+    .theme-toggle {
+      position: fixed; top: 14px; right: 14px; z-index: 10;
+      width: 44px; height: 44px;
+      display: grid; place-items: center;
+      border: 2px solid var(--ink); border-radius: 50%;
+      background: var(--bg); color: var(--ink);
+      cursor: pointer;
+      box-shadow: 3px 3px 0 var(--accent);
+      transition: transform .2s ease;
+    }
+    .theme-toggle:hover { transform: rotate(-15deg); }
+    .theme-toggle:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+    .theme-toggle svg { width: 20px; height: 20px; }
+    .theme-toggle .sun { display: none; }
+    :root[data-theme="dark"] .theme-toggle .sun { display: block; }
+    :root[data-theme="dark"] .theme-toggle .moon { display: none; }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) .theme-toggle .sun { display: block; }
+      :root:not([data-theme="light"]) .theme-toggle .moon { display: none; }
+    }
+    body, .drawer, .enter, .theme-toggle { transition: background-color .3s ease, color .3s ease; }
+
+    footer { text-align: center; font-size: .8rem; color: var(--muted); }
+    footer a { color: inherit; }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+<button class="theme-toggle" type="button" aria-label="Toggle night mode" title="Toggle night mode">
+  <svg class="moon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+  <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><path d="M12 1.5v2.5M12 20v2.5M1.5 12H4M20 12h2.5M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M4.6 19.4l1.8-1.8M17.6 6.4l1.8-1.8"/></svg>
+</button>
+<main>
+  <h1>Michael Go<br>Software Projects</h1>
+  <section class="group" aria-labelledby="g-artheria">
+    <h2 id="g-artheria">Artheria Projects</h2>
+    <p class="desc">An original fantasy world I'm building with friends. <br> its stories and lore, and a 3D game set inside it.</p>
+    <ul class="links">
+      <li class="card" style="--img:url('BonnEdited.jpg'); --pos:center 20%;">
+        <button class="toggle" aria-expanded="false">Lore Compendium<span class="chev"></span></button>
+        <div class="drawer"><div><div class="drawer-inner">
+          <img src="qr/lore-compendium.svg" alt="QR code for Lore Compendium" loading="lazy">
+          <a class="enter" href="https://greiye.github.io/ArtheriaCompendium/#/stories">Enter project</a>
+        </div></div></div>
+      </li>
+      <li class="card" style="--img:url('BonnEdited.jpg'); --pos:center 60%;">
+        <button class="toggle" aria-expanded="false">3D Game Prototype<span class="chev"></span></button>
+        <div class="drawer"><div><div class="drawer-inner">
+          <img src="qr/3d-game-prototype.svg" alt="QR code for 3D Game Prototype" loading="lazy">
+          <a class="enter" href="https://greiye.github.io/Artheria.ES.3D.Lore.Game/">Enter project</a>
+        </div></div></div>
+      </li>
+    </ul>
+  </section>
+
+  <section class="group" aria-labelledby="g-other">
+    <h2 id="g-other">Other Projects</h2>
+    <ul class="links">
+      <li class="card">
+        <button class="toggle" aria-expanded="false">Car Maintenance App<span class="chev"></span></button>
+        <div class="drawer"><div><div class="drawer-inner">
+          <img src="qr/garage-health.svg" alt="QR code for Car Maintenance App" loading="lazy">
+          <a class="enter" href="https://github.com/Greiye/garage-health">Enter project</a>
+        </div></div></div>
+      </li>
+      <li class="card">
+        <button class="toggle" aria-expanded="false">Haptic Pulse Meditation<span class="chev"></span></button>
+        <div class="drawer"><div><div class="drawer-inner">
+          <img src="qr/meditation-pulse.svg" alt="QR code for Haptic Pulse Meditation" loading="lazy">
+          <a class="enter" href="https://greiye.github.io/meditation-pulse/">Enter project</a>
+        </div></div></div>
+      </li>
+    </ul>
+  </section>
+
+  <footer><a href="skills-cv/">Skills CV</a> · <a href="portfolio.html">Old portfolio</a></footer>
+</main>
+
+<script>
+  // Night mode toggle (defaults to system setting, remembers choice).
+  const root = document.documentElement;
+  const toggle = document.querySelector('.theme-toggle');
+  const isDark = () => root.dataset.theme
+    ? root.dataset.theme === 'dark'
+    : matchMedia('(prefers-color-scheme: dark)').matches;
+  const syncLabel = () => toggle.setAttribute('aria-pressed', String(isDark()));
+  syncLabel();
+  toggle.addEventListener('click', () => {
+    const next = isDark() ? 'light' : 'dark';
+    root.dataset.theme = next;
+    try { localStorage.setItem('theme', next); } catch (e) {}
+    syncLabel();
+  });
+
+  // Accordion: one project open at a time.
+  document.querySelectorAll('.toggle').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const card = btn.closest('.card');
+      const opening = !card.classList.contains('open');
+      document.querySelectorAll('.card.open').forEach(c => {
+        c.classList.remove('open');
+        c.querySelector('.toggle').setAttribute('aria-expanded', 'false');
+      });
+      if (opening) {
+        card.classList.add('open');
+        btn.setAttribute('aria-expanded', 'true');
+      }
+    });
+  });
+</script>
+</body>
+</html>

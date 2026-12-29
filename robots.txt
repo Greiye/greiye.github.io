@@ -2,6 +2,8 @@
 User-agent: *
 Allow: /
 Disallow: /portfolio.html
+Disallow: /v2-links.html
+Disallow: /v3-cards.html
 
 User-agent: GPTBot
 Allow: /

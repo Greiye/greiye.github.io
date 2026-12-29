@@ -1,0 +1,14 @@
+{
+  "name": "skyriminspiredgithub",
+  "version": "1.0.0",
+  "description": "Michael Go is a Software Engineering student at Western Governors University in Las Vegas, Nevada, seeking internship and junior software engineering opportunities.",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "type": "commonjs",
+  "dependencies": {
+    "playwright": "^1.66.1"
+  }
+}
