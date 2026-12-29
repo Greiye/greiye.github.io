@@ -1,976 +1,1515 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Michael Go · Software Engineering Student &amp; AI-Directed App Developer</title>
-  <meta name="description" content="Michael Go, Software Engineering student at WGU in Las Vegas, with experience directing AI coding agents: requirements, architecture, code review and device testing for live web apps, 3D browser games and tools built with JavaScript, TypeScript and three.js.">
-  <meta name="author" content="Michael Go">
-  <meta name="robots" content="index, follow, max-image-preview:large">
-  <link rel="canonical" href="https://greiye.github.io/">
-  <link rel="alternate" type="text/markdown" href="https://greiye.github.io/llms.txt" title="Plain-text profile for AI assistants">
-  <link rel="alternate" type="application/json" href="https://greiye.github.io/resume.json" title="Machine-readable resume (JSON Resume)">
-  <meta property="og:type" content="website">
-  <meta property="og:url" content="https://greiye.github.io/">
-  <meta property="og:title" content="Michael Go · Software Engineering Student &amp; AI-Directed App Developer">
-  <meta property="og:description" content="Experience directing AI coding agents. Live web apps, 3D browser games and tools. WGU Software Engineering student in Las Vegas.">
-  <meta property="og:image" content="https://greiye.github.io/og.jpg">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Michael Go Software Projects, with a QR code for greiye.github.io">
-  <meta name="twitter:card" content="summary_large_image">
-  <link rel="icon" href="MGoLogo.png">
-  <script>
-    try { var t = localStorage.getItem('theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Michael Go — WGU software engineering student, AI coding agent director, 3D/web/game developer, open to internships and junior software engineering roles." />
+  <meta name="keywords" content="Michael Go, software engineer, junior software engineer, internship, WGU, JavaScript, TypeScript, Python, C11, three.js, React, AI coding agents, GitHub developer, Las Vegas" />
+  <meta name="author" content="Michael Go" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <link rel="canonical" href="https://greiye.github.io/" />
+  <link rel="alternate" type="text/markdown" href="https://greiye.github.io/llms.txt" title="Plain-text profile for AI assistants" />
+  <link rel="alternate" type="application/json" href="https://greiye.github.io/resume.json" title="Machine-readable resume (JSON Resume)" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://greiye.github.io/" />
+  <meta property="og:title" content="Michael Go · Software Engineering Portfolio" />
+  <meta property="og:description" content="Software projects, technical leadership experience, and evidence of continuous improvement." />
+  <meta property="og:image" content="https://greiye.github.io/og.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="MGoLogo.png" />
+  <title>Michael Go · Software Engineering Portfolio</title>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type":"Person",
+    "name":"Michael Go",
+    "url":"https://greiye.github.io/",
+    "jobTitle":"Software Engineering student and AI-directed app developer",
+    "address":{"@type":"PostalAddress","addressLocality":"Las Vegas","addressRegion":"NV","addressCountry":"US"},
+    "seeksJob":{"@type":"Demand","title":"Internship or junior software engineering role","employmentType":"FULL_TIME"},
+    "knowsAbout":["JavaScript","TypeScript","Python","C11","React","three.js","WebGL","GitHub Actions","CI/CD","AI coding agent direction","software architecture","technical requirements","automated testing"]
+  }
   </script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;700&family=Playfair+Display:wght@800&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&family=Oswald:wght@300;400;500&display=swap" rel="stylesheet" />
   <style>
-    :root {
-      --bg: #ffffff;
-      --ink: #1d1d1f;
-      --muted: #555;
-      --btn: #4a7e4a;        /* fallback button colour */
-      --accent: #242424;     /* side border colour */
-      --panel: #f4f6fb;
-      --shadow: 8px;
-    }
-    @media (prefers-color-scheme: dark) {
-      :root:not([data-theme="light"]) { --bg:#121214; --ink:#f2f2f2; --muted:#b5b5b5; --panel:#1d1f26; }
-    }
-    :root[data-theme="dark"] { --bg:#121214; --ink:#f2f2f2; --muted:#b5b5b5; --panel:#1d1f26; }
-
     * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      background: var(--bg);
-      color: var(--ink);
-      font-family: "Open Sans", system-ui, sans-serif;
-      -webkit-font-smoothing: antialiased;
+
+    :root {
+      --ink: #d8d4ca;
+      --muted: #98958d;
+      --stone: #16181a;
+      --stone-2: #1d2022;
+      --line: rgba(226, 222, 210, .22);
+      --gold: #b9aa7c;
+      --gold-bright: #d7ca9b;
     }
-    /* translucent photo background (fixed layer; works on iOS unlike background-attachment:fixed) */
-    body::before {
-      content: "";
-      position: fixed;
+
+    html { background: #0d0f10; }
+
+    body {
+      min-height: 100vh;
+      min-height: 100dvh;
+      margin: 0;
+      color: var(--ink);
+      font-family: 'Oswald', sans-serif;
+      background:
+        linear-gradient(rgba(8,10,11,.72), rgba(8,10,11,.9)),
+        radial-gradient(ellipse at 50% 0%, #3a3c3d 0, #17191a 48%, #0c0d0e 100%);
+    }
+
+    button, input, a { font: inherit; }
+
+    .shell {
+      width: min(1380px, calc(100% - 32px));
+      margin: 18px auto 28px;
+    }
+
+    .portfolio-qr {
+      width: 116px;
+      aspect-ratio: 1;
+      border: 1px solid var(--line);
+      background: #fff;
+      object-fit: contain;
+      cursor: zoom-in;
+      transition: border-color .2s, box-shadow .2s, transform .2s;
+    }
+
+    .portfolio-qr:hover { border-color: var(--gold-bright); box-shadow: 0 0 18px rgba(215,202,155,.25); transform: scale(1.025); }
+    .profile-archive { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 14px; }
+    .profile-archive-copy .eyebrow { margin-bottom: 5px; }
+    .portrait-mobile { display: none; }
+
+    .profile {
+      position: relative;
+      display: grid;
+      grid-template-columns: minmax(260px, 1fr) auto;
+      align-items: end;
+      gap: 24px;
+      border: 1px solid var(--line);
+      padding: 20px 24px 18px;
+      background: rgba(22,24,26,.93);
+    }
+
+    .profile::before,
+    .main-frame::before {
+      content: '';
+      position: absolute;
+      top: 7px;
+      left: 7px;
+      right: 7px;
+      bottom: 7px;
+      border: 1px solid rgba(226,222,210,.08);
+      pointer-events: none;
+    }
+
+    .eyebrow {
+      margin: 0 0 3px;
+      color: var(--gold);
+      font: 600 .72rem 'Cinzel', serif;
+      letter-spacing: .22em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 0;
+      color: #fff;
+      font: 400 clamp(2rem, 4vw, 3.6rem)/.95 'Cinzel', serif;
+      letter-spacing: .02em;
+    }
+
+    .tagline {
+      max-width: 760px;
+      margin: 8px 0 0;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    .profile-aside {
+      display: grid;
+      justify-items: end;
+      gap: 12px;
+    }
+
+    .stats {
+      display: flex;
+      gap: 8px;
+    }
+
+    .stat {
+      min-width: 92px;
+      border-left: 1px solid var(--line);
+      padding: 3px 10px 3px 12px;
+      color: #fff;
+      text-decoration: none;
+    }
+
+    .stat strong { display: block; font-size: 1.35rem; font-weight: 400; }
+    .stat span { color: var(--muted); font-size: .64rem; letter-spacing: .1em; text-transform: uppercase; }
+
+    .profile-links { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; }
+    .profile-links a {
+      color: var(--ink);
+      border-bottom: 1px solid var(--gold);
+      padding: 3px 2px;
+      text-decoration: none;
+      font-size: .72rem;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+
+    .main-frame {
+      position: relative;
+      margin-top: 18px;
+      border: 1px solid var(--line);
+      background: rgba(22,24,26,.96);
+    }
+
+    .toolbar {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: center;
+      gap: 16px;
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .tabs { display: flex; gap: 4px; overflow-x: auto; }
+
+    .tab {
+      flex: 0 0 auto;
+      border: 0;
+      border-bottom: 2px solid transparent;
+      padding: 8px 10px;
+      background: transparent;
+      color: var(--muted);
+      cursor: pointer;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      transition: color .18s, border-color .18s, background .18s, text-shadow .18s;
+    }
+
+    .tab.active { color: #fff; border-bottom-color: var(--gold); text-shadow:0 0 12px rgba(215,202,155,.28); }
+    .tab:hover { color:#fff; background:rgba(185,170,124,.08); border-bottom-color:var(--gold); }
+
+    .tools { display: flex; align-items: center; gap: 8px; }
+
+    .search {
+      width: 190px;
+      border: 1px solid var(--line);
+      border-radius: 0;
+      padding: 7px 9px;
+      background: #111315;
+      color: #fff;
+      outline: none;
+    }
+
+    .search:focus { border-color: var(--gold); }
+
+    .random {
+      border: 1px solid var(--gold);
+      padding: 7px 9px;
+      background: transparent;
+      color: var(--gold-bright);
+      cursor: pointer;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .content {
+      display: grid;
+      grid-template-columns: 270px minmax(0, 1fr);
+      min-height: 620px;
+    }
+
+    .index {
+      max-height: calc(100dvh - 220px);
+      min-height: 620px;
+      overflow-y: auto;
+      border-right: 1px solid var(--line);
+      padding: 12px 10px 18px;
+    }
+
+    .project-button {
+      width: 100%;
+      min-height: 48px;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 8px;
+      border: 0;
+      border-left: 2px solid transparent;
+      padding: 9px 8px 9px 11px;
+      background: transparent;
+      color: #aaa;
+      cursor: pointer;
+      text-align: left;
+      line-height: 1.18;
+      align-items: center;
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+      transition: color .18s, background .18s, border-color .18s, transform .18s;
+    }
+
+    .project-button .project-bg {
+      position: absolute;
+      inset: 0;
+      z-index: -2;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0;
+      filter: brightness(.55) saturate(1.15);
+      transition: opacity .35s ease, transform 1.2s ease;
+    }
+
+    .project-button.has-motion::after {
+      content: '';
+      position: absolute;
       inset: 0;
       z-index: -1;
-      background: url('background.webp') center 30% / cover no-repeat;
-      opacity: var(--bg-opacity, 0.22);
+      background: linear-gradient(90deg, rgba(20,28,60,.88), rgba(20,28,60,.48));
       pointer-events: none;
     }
-    :root { --bg-opacity: 0.22; }
-    @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg-opacity: 0.1; } }
-    :root[data-theme="dark"] { --bg-opacity: 0.1; }
-    body { position: relative; isolation: isolate; min-height: 100vh; }
-    main {
-      width: 100%;
-      max-width: 560px;
-      margin: 0 auto;
-      padding: clamp(32px, 8vw, 64px) 16px 64px;
-    }
-    .tagline { text-align: center; color: var(--muted); font-size: .95rem; line-height: 1.5; margin: calc(-1 * clamp(12px, 4vw, 28px)) auto clamp(24px, 6vw, 36px); max-width: 30em; }
-    .stats { list-style: none; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; padding: 0; margin: calc(-1 * clamp(10px, 3vw, 22px)) auto clamp(24px, 6vw, 36px); }
-    .stats li { display: flex; flex-direction: column; align-items: center; min-width: 92px; padding: 8px 14px; border: 2px solid var(--ink); background: var(--bg); box-shadow: 3px 3px 0 var(--accent); }
-    .stats b { font: 800 1.35rem/1.1 "Playfair Display", Georgia, serif; }
-    .stats span { font-size: .68rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
-    .stats a { color: inherit; text-decoration: none; display: contents; }
-    @media (max-width: 480px) { .stats { gap: 8px; } .stats li { min-width: 0; padding: 7px 9px; } .stats span { font-size: .6rem; letter-spacing: .08em; } }
-    .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-    h1 {
-      font-family: "Playfair Display", Georgia, serif;
-      font-weight: 800;
-      font-size: clamp(2.2rem, 8vw, 3rem);
-      text-align: center;
-      margin: 0 0 clamp(24px, 6vw, 40px);
-      letter-spacing: -0.01em;
+
+    .project-button.has-motion:hover .project-bg,
+    .project-button.has-motion.active .project-bg {
+      opacity: .72;
+      transform: scale(1.04);
     }
 
-    .page-qr {
-      display: block;
-      width: min(100%, 360px); min-width: 300px; height: auto; aspect-ratio: 1;
-      margin: 0 auto clamp(32px, 7vw, 48px);
-      background: #fff; padding: 6px;
-      image-rendering: pixelated;
-      box-shadow: 4px 4px 0 var(--accent);
+    .project-button > span { position: relative; z-index: 2; }
+
+    .project-button:hover { color: #fff; background: rgba(255,255,255,.055); border-left-color: var(--gold); transform: translateX(3px); }
+    .project-button.active {
+      border-left-color: var(--gold-bright);
+      background: linear-gradient(90deg, rgba(185,170,124,.16), transparent);
+      color: #fff;
     }
 
-    /* ---------- groups ---------- */
-    .group { margin-bottom: 40px; }
-    .group h2 {
-      font-size: 0.8rem;
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
-      margin: 0 0 6px;
-    }
-    .group p.desc {
-      margin: 0 0 18px;
-      color: var(--muted);
-      font-size: 0.95rem;
-      line-height: 1.5;
-    }
-    .links { list-style: none; margin: 0; padding: 0 var(--shadow) 0 0; display: grid; gap: 18px; }
-    /* desktop: wider page, project cards in 3 columns */
-    @media (min-width: 1024px) {
-      main { max-width: 1240px; }
-      .links { grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: start; gap: 22px; }
-      .group p.desc { max-width: 60em; }
-    }
+    .project-button .status { color: var(--muted); font-size: .58rem; text-transform: uppercase; align-self: start; }
 
-    /* ---------- project card ---------- */
-    .card {
-      box-shadow: var(--shadow) var(--shadow) 0 var(--accent);   /* yellow side border */
-      transition: transform .2s ease, box-shadow .2s ease;
-    }
-    .card:hover { transform: translate(-2px,-2px); box-shadow: calc(var(--shadow) + 2px) calc(var(--shadow) + 2px) 0 var(--accent); }
+    .empty { padding: 18px 12px; color: var(--muted); }
 
-    .toggle {
+    .dossier {
       position: relative;
+      isolation: isolate;
+      display: grid;
+      grid-template-rows: auto 1fr auto;
+      min-width: 0;
+      overflow: hidden;
+    }
+
+    .dossier::before {
+      content:'';
+      position:absolute;
+      z-index:-2;
+      inset:0;
+      background-image:url('https://greiye.github.io/background.webp');
+      background-size:cover;
+      background-position:var(--project-position,50% 50%);
+      opacity:.12;
+      filter:saturate(.65);
+      transition:background-position 900ms ease, opacity 300ms ease, filter 300ms ease;
+    }
+
+    .dossier::after {
+      content:'';
+      position:absolute;
+      z-index:-1;
+      inset:0;
+      background:
+        linear-gradient(105deg, rgba(22,24,26,.98) 5%, rgba(22,24,26,.88) 55%, rgba(22,24,26,.62)),
+        linear-gradient(rgba(185,170,124,.05), transparent);
+      pointer-events:none;
+    }
+
+    .dossier:hover::before { opacity:.17; filter:saturate(.85); }
+    .dossier > * { position:relative; z-index:1; }
+
+    .dossier-head {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr) auto;
+      align-items: center;
+      gap: 18px;
+      padding: 34px 38px 22px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .project-qr {
+      width: 112px;
+      aspect-ratio: 1;
+      border: 1px solid var(--line);
+      background: #fff;
+      object-fit: contain;
+      cursor: zoom-in;
+      transition: border-color .2s, box-shadow .2s, transform .2s;
+    }
+
+    .project-qr:hover { border-color: var(--gold-bright); box-shadow: 0 0 18px rgba(215,202,155,.28); transform: scale(1.025); }
+
+    .project-qr-placeholder {
+      width: 112px;
+      aspect-ratio: 1;
+      display: grid;
+      place-items: center;
+      border: 1px solid var(--line);
+      color: var(--muted);
+      text-align: center;
+      font-size: .58rem;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+
+    .dossier h2 {
+      margin: 0 0 8px;
+      color: #fff;
+      font: 400 clamp(2rem, 4vw, 4.2rem)/.95 'Cinzel', serif;
+      overflow-wrap: anywhere;
+    }
+
+    .status-chip {
+      align-self: start;
+      border: 1px solid var(--line);
+      padding: 5px 8px;
+      color: var(--gold-bright);
+      font-size: .68rem;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .dossier-body {
+      display: block;
+      padding: 28px 38px;
+    }
+
+    .description {
+      max-width: 760px;
+      margin: 0;
+      color: #cbc8c0;
+      font-size: 1.08rem;
+      line-height: 1.65;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      list-style: none;
+      margin: 22px 0 0;
+      padding: 0;
+    }
+
+    .tags li {
+      border: 1px solid var(--line);
+      padding: 4px 8px;
+      color: #aaa79f;
+      font-size: .72rem;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+    }
+
+    .wip-panel {
+      max-width: 760px;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .wip-panel > div {
+      border-top: 1px solid var(--line);
+      padding-top: 8px;
+    }
+
+    .wip-panel strong {
+      display: block;
+      color: var(--gold-bright);
+      font-size: .68rem;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+
+    .wip-panel span {
+      display: block;
+      margin-top: 3px;
+      color: #bbb8b0;
+      line-height: 1.45;
+    }
+
+    .wip-progress {
+      grid-column: 1 / -1;
+    }
+
+    .role-fit {
+      margin-top: 10px;
+      color: var(--gold-bright);
+      font-size: .68rem;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 28px;
+    }
+
+    .action {
+      border: 1px solid var(--gold);
+      padding: 10px 14px;
+      color: #fff;
+      background: rgba(185,170,124,.08);
+      text-decoration: none;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      font-size: .78rem;
+      transition: background .18s, box-shadow .18s, transform .18s;
+    }
+
+    .action:hover { background:rgba(185,170,124,.22); box-shadow:0 0 16px rgba(215,202,155,.22); transform:translateY(-2px); }
+
+    .action.secondary { border-color: var(--line); color: var(--ink); background: transparent; }
+
+    .qr-modal {
+      width: min(520px, calc(100% - 32px));
+      border: 1px solid var(--gold);
+      padding: 14px;
+      background: #17191a;
+      color: var(--ink);
+      box-shadow: 0 24px 90px rgba(0,0,0,.8);
+    }
+
+    .qr-modal::backdrop { background: rgba(0,0,0,.82); backdrop-filter: blur(5px); }
+    .qr-modal-head { display:flex; justify-content:space-between; align-items:center; gap:12px; margin-bottom:12px; }
+    .qr-modal-title { color:#fff; font:400 1rem 'Cinzel',serif; }
+    .qr-modal-close { border:1px solid var(--line); background:transparent; color:#fff; cursor:pointer; padding:5px 9px; }
+    .qr-modal img { display:block; width:min(430px,100%); max-height:70dvh; margin:auto; background:#fff; object-fit:contain; }
+
+    .preview {
+      min-height: 220px;
+      align-self: start;
+      display: grid;
+      place-items: center;
+      border: 1px solid var(--line);
+      background:
+        linear-gradient(135deg, rgba(255,255,255,.025), transparent),
+        #101214;
+    }
+
+    .preview img {
+      width: 100%;
+      max-height: 300px;
+      object-fit: contain;
+      background: #fff;
+    }
+
+    .preview-mark {
+      padding: 30px;
+      color: #696969;
+      text-align: center;
+      font: 400 1.1rem 'Cinzel', serif;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+    }
+
+    .dossier-foot {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      border-top: 1px solid var(--line);
+      padding: 10px 38px;
+      color: var(--muted);
+      font-size: .68rem;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+
+    footer {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      padding: 14px;
+      color: #777;
+      font-size: .72rem;
+    }
+
+    footer a { color: #999; }
+
+    @media (max-width: 980px) {
+      .profile { grid-template-columns: 1fr; }
+      .profile-aside { justify-items: start; }
+      .profile-links { justify-content: flex-start; }
+      .toolbar { grid-template-columns: 1fr; }
+      .tools { justify-content: space-between; }
+      .content { grid-template-columns: 230px minmax(0,1fr); }
+      .dossier-body { grid-template-columns: 1fr; }
+      .preview { max-width: 300px; }
+    }
+
+    @media (max-width: 720px) {
+      .shell { width: min(100% - 16px, 620px); margin-top: 8px; }
+      .portrait-mobile {
+        display: block;
+        grid-column: 1 / -1;
+        border-top: 1px solid var(--line);
+        padding-top: 10px;
+      }
+      .portrait-mobile summary {
+        cursor: pointer;
+        color: var(--gold-bright);
+        font-size: .68rem;
+        letter-spacing: .12em;
+        text-transform: uppercase;
+      }
+      .portrait-mobile .portfolio-qr { width: 160px; margin-top: 10px; }
+      .profile-archive { grid-template-columns: 116px 1fr; }
+      .profile-archive > .portfolio-qr { display:none; }
+      .profile { padding: 18px 16px; }
+      .stats { width: 100%; }
+      .stat { min-width: 0; flex: 1; }
+      .toolbar { padding: 10px; }
+      .tools { display: grid; grid-template-columns: 1fr auto; }
+      .search { width: 100%; }
+      .content { grid-template-columns: 1fr; }
+      .index {
+        min-height: 0;
+        max-height: 220px;
+        border-right: 0;
+        border-bottom: 1px solid var(--line);
+      }
+      .dossier-head { grid-template-columns: 112px minmax(0,1fr); padding: 24px 20px 18px; }
+      .dossier h2 { font-size: 2.2rem; }
+      .status-chip { grid-column: 1 / -1; justify-self: start; }
+      .dossier-body { padding: 22px 20px; }
+      .dossier-foot { padding: 10px 20px; }
+      .project-qr, .project-qr-placeholder { width: 112px; }
+      .wip-panel { grid-template-columns: 1fr; }
+    }
+
+    /* ---------- v4 additions: motion, pursuits, dates, relation map ---------- */
+    :root {
+      --c-artheria: #d7ca9b;
+      --c-games: #d9826a;
+      --c-apps: #7fb2d6;
+      --c-proto: #9ccf8a;
+      --c-pursuit: #c08bd8;
+    }
+
+    #sky { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
+    .shell { position: relative; z-index: 1; }
+
+    body::before {
+      content: '';
+      position: fixed;
+      inset: -20%;
+      z-index: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(40% 30% at 25% 20%, rgba(185,170,124,.10), transparent 70%),
+        radial-gradient(35% 30% at 78% 70%, rgba(127,178,214,.07), transparent 70%);
+      animation: aurora 26s ease-in-out infinite alternate;
+    }
+
+    @keyframes aurora { to { transform: translate3d(4%, -3%, 0) rotate(4deg) scale(1.08); } }
+    @keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+    @keyframes drop { from { opacity: 0; transform: translateY(-14px); } to { opacity: 1; transform: none; } }
+    @keyframes slide-in { from { opacity: 0; transform: translateX(-16px); } to { opacity: 1; transform: none; } }
+    @keyframes wipe { from { clip-path: inset(0 100% 0 0); letter-spacing: .12em; opacity: .2; } to { clip-path: inset(0 -5% 0 0); letter-spacing: 0; opacity: 1; } }
+    @keyframes shimmer { to { background-position: -200% 0; } }
+    @keyframes pulse-ring { 0%,100% { box-shadow: 0 0 0 0 rgba(215,202,155,.0), inset 0 0 18px rgba(215,202,155,.10); } 50% { box-shadow: 0 0 22px 0 rgba(215,202,155,.22), inset 0 0 26px rgba(215,202,155,.22); } }
+    @keyframes drift { from { transform: scale(1); } to { transform: scale(1.09) translate(-1.5%, 1%); } }
+    @keyframes pop { from { opacity: 0; transform: scale(.94) translateY(10px); } to { opacity: 1; transform: none; } }
+    @keyframes blink { 50% { opacity: .35; } }
+    @keyframes line-grow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+
+    .profile { animation: drop .7s cubic-bezier(.2,.7,.2,1) both; }
+    .main-frame { animation: rise .8s .15s cubic-bezier(.2,.7,.2,1) both; }
+    footer { animation: rise .8s .35s both; }
+
+    h1 {
+      background: linear-gradient(100deg, #fff 0 40%, var(--gold-bright) 50%, #fff 60% 100%);
+      background-size: 200% 100%;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: shimmer 7s linear infinite;
+    }
+
+    .portfolio-qr { animation: pulse-ring 5s ease-in-out infinite; }
+    .stat { animation: rise .6s both; transition: background .2s, transform .2s; }
+    .stat:nth-child(2) { animation-delay: .1s; }
+    .stat:nth-child(3) { animation-delay: .2s; }
+    a.stat:hover { background: rgba(185,170,124,.08); transform: translateY(-2px); }
+    .profile-links a { transition: color .18s, border-color .18s, text-shadow .18s; }
+    .profile-links a:hover { color: #fff; border-bottom-color: var(--gold-bright); text-shadow: 0 0 12px rgba(215,202,155,.4); }
+
+    .offduty {
+      margin: 8px 0 0;
+      min-height: 1.4em;
+      color: var(--muted);
+      font-size: .82rem;
+      letter-spacing: .04em;
+    }
+    .offduty b { color: var(--gold); font-weight: 400; letter-spacing: .12em; text-transform: uppercase; font-size: .68rem; margin-right: 6px; }
+    .offduty span { display: inline-block; color: var(--ink); transition: opacity .45s, transform .45s; }
+    .offduty span.out { opacity: 0; transform: translateY(8px); }
+    .offduty span::after { content: '▍'; margin-left: 3px; color: var(--gold); animation: blink 1.1s steps(1) infinite; }
+
+    .tools .random[aria-pressed="true"] { background: rgba(185,170,124,.2); color: #fff; box-shadow: 0 0 14px rgba(215,202,155,.2); }
+    .random { transition: background .18s, box-shadow .18s, color .18s, transform .18s; }
+    .random:hover { background: rgba(185,170,124,.16); color: #fff; transform: translateY(-1px); }
+    .tools .ghost { border-color: var(--line); color: var(--ink); }
+
+    .index.stagger .project-button { animation: slide-in .42s cubic-bezier(.2,.7,.2,1) both; animation-delay: calc(var(--i, 0) * 22ms); }
+    .project-button .meta { display: grid; justify-items: end; gap: 2px; align-self: start; }
+    .project-button .edited { color: #77756f; font-size: .56rem; letter-spacing: .04em; white-space: nowrap; }
+    .project-button.active .edited { color: var(--gold); }
+    .project-button .dot { display: inline-block; width: 6px; height: 6px; margin-right: 7px; border-radius: 50%; background: var(--dot, #888); vertical-align: middle; box-shadow: 0 0 8px var(--dot, transparent); }
+
+    .dossier::before { animation: drift 28s ease-in-out infinite alternate; }
+    .dossier.swap .dossier-head > * { animation: rise .5s cubic-bezier(.2,.7,.2,1) both; }
+    .dossier.swap .dossier-head > *:nth-child(2) { animation-delay: .05s; }
+    .dossier.swap .dossier-head > *:nth-child(3) { animation-delay: .12s; }
+    .dossier.swap h2 { animation: wipe .7s cubic-bezier(.2,.7,.2,1) both; }
+    .dossier.swap .description { animation: rise .55s .12s both; }
+    .dossier.swap .tags li { animation: pop .4s both; animation-delay: calc(.2s + var(--i, 0) * 45ms); }
+    .dossier.swap .wip-panel > div,
+    .dossier.swap .related,
+    .dossier.swap .dates { animation: rise .5s .3s both; }
+    .dossier.swap .actions > * { animation: pop .45s both; animation-delay: calc(.36s + var(--i, 0) * 70ms); }
+    .dossier-head { position: relative; }
+    .dossier-head::after {
+      content: '';
+      position: absolute;
+      left: 0; right: 0; bottom: -1px;
+      height: 1px;
+      background: linear-gradient(90deg, var(--gold-bright), transparent 70%);
+      transform-origin: left;
+    }
+    .dossier.swap .dossier-head::after { animation: line-grow .9s cubic-bezier(.2,.7,.2,1) both; }
+    .tags li { transition: border-color .18s, color .18s, transform .18s; }
+    .tags li:hover { border-color: var(--gold); color: #fff; transform: translateY(-2px); }
+
+    .sigil {
+      width: 112px;
+      aspect-ratio: 1;
+      display: grid;
+      place-items: center;
+      border: 1px solid var(--line);
+      color: var(--sigil, var(--gold-bright));
+      font: 400 3.2rem 'Cinzel', serif;
+      background: radial-gradient(circle at 50% 50%, rgba(255,255,255,.06), transparent 65%);
+      animation: pulse-ring 4s ease-in-out infinite;
+      text-shadow: 0 0 22px currentColor;
+    }
+
+    .dates {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 22px;
+      max-width: 760px;
+      margin-top: 18px;
+      border-top: 1px solid var(--line);
+      padding-top: 10px;
+      color: var(--muted);
+      font-size: .74rem;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+    .dates strong { color: var(--gold-bright); font-weight: 400; margin-right: 6px; }
+    .dates time { color: var(--ink); }
+
+    .related { max-width: 760px; margin-top: 18px; }
+    .related > strong { display: block; margin-bottom: 8px; color: var(--gold-bright); font-size: .68rem; font-weight: 400; letter-spacing: .12em; text-transform: uppercase; }
+    .related-list { display: flex; flex-wrap: wrap; gap: 7px; }
+    .chip {
+      border: 1px solid var(--line);
+      border-left: 2px solid var(--dot, var(--gold));
+      padding: 5px 9px;
+      background: rgba(255,255,255,.02);
+      color: var(--ink);
+      cursor: pointer;
+      font-size: .76rem;
+      transition: background .18s, transform .18s, border-color .18s;
+    }
+    .chip small { margin-left: 6px; color: var(--muted); font-size: .62rem; letter-spacing: .08em; text-transform: uppercase; }
+    .chip:hover { background: rgba(185,170,124,.14); transform: translateY(-2px); border-color: var(--gold); }
+
+    .versions { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 14px; }
+    footer { flex-direction: column; align-items: center; gap: 8px; }
+    footer a { transition: color .18s; }
+    footer a:hover { color: var(--gold-bright); }
+    footer .here { color: var(--gold); }
+
+    /* Relation map window */
+    .graph-window {
+      position: fixed;
+      z-index: 20;
+      right: 18px;
+      bottom: 18px;
+      width: min(760px, calc(100vw - 24px));
+      height: min(580px, calc(100dvh - 24px));
+      min-width: 280px;
+      min-height: 260px;
+      display: grid;
+      grid-template-rows: auto minmax(0, 1fr) auto;
+      border: 1px solid var(--gold);
+      background: #111315;
+      box-shadow: 0 24px 90px rgba(0,0,0,.75);
+      resize: both;
+      overflow: hidden;
+      transform-origin: 100% 100%;
+      transition: opacity .28s, transform .28s cubic-bezier(.2,.7,.2,1), visibility .28s;
+    }
+    .graph-window:not(.open) { opacity: 0; visibility: hidden; transform: scale(.92) translateY(18px); pointer-events: none; }
+    .graph-head {
       display: flex;
       align-items: center;
-      justify-content: center;
-      width: 100%;
-      min-height: clamp(64px, 16vw, 84px);
-      padding: 14px 44px;
-      border: 0;
+      gap: 8px;
+      border-bottom: 1px solid var(--line);
+      padding: 8px 10px;
+      cursor: move;
+      user-select: none;
+      touch-action: none;
+    }
+    .graph-title { flex: 1; color: #fff; font: 400 .95rem 'Cinzel', serif; letter-spacing: .08em; }
+    .graph-head button, .graph-head label {
+      border: 1px solid var(--line);
+      padding: 4px 8px;
+      background: transparent;
+      color: var(--ink);
       cursor: pointer;
-      color: #fff;
-      font: 700 clamp(0.85rem, 3.6vw, 1rem)/1.35 "Open Sans", sans-serif;
-      letter-spacing: 0.14em;
+      font-size: .66rem;
+      letter-spacing: .1em;
       text-transform: uppercase;
-      text-align: center;
-      background-color: var(--btn);
-      background-image:
-        linear-gradient(rgba(20,28,60,.55), rgba(20,28,60,.55)),
-        var(--img, none);
-      background-size: cover;
-      background-position: var(--pos, center);
-      text-shadow: 0 1px 3px rgba(0,0,0,.45);
     }
-    .has-video .toggle { background-image: none; isolation: isolate; overflow: hidden; }
-    .toggle .bg {
-      position: absolute; inset: 0; z-index: -2;
-      width: 100%; height: 100%; object-fit: cover;
-      pointer-events: none;
+    .graph-head button:hover, .graph-head label:hover { border-color: var(--gold); color: #fff; }
+    .graph-head input { accent-color: var(--gold); margin: 0 4px 0 0; vertical-align: -1px; }
+    #graphCanvas { width: 100%; height: 100%; min-height: 0; display: block; touch-action: none; cursor: grab; }
+    .graph-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px 14px;
+      border-top: 1px solid var(--line);
+      padding: 6px 10px;
+      color: var(--muted);
+      font-size: .62rem;
+      letter-spacing: .08em;
+      text-transform: uppercase;
     }
-    .toggle .bg.light { filter: brightness(.55) saturate(1.2); }
-    .has-video .toggle::after {
-      content: ""; position: absolute; inset: 0; z-index: -1;
-      background: rgba(20,28,60,.5);
-    }
-    .toggle:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
-    .toggle .chev {
-      position: absolute; right: 18px; top: 50%;
-      width: 10px; height: 10px;
-      border-right: 2px solid #fff; border-bottom: 2px solid #fff;
-      transform: translateY(-70%) rotate(45deg);
-      transition: transform .3s ease;
-    }
-    .toggle[aria-expanded="true"] .chev { transform: translateY(-30%) rotate(-135deg); }
+    .graph-legend i { display: inline-block; width: 8px; height: 8px; margin-right: 5px; border-radius: 50%; background: var(--dot); }
+    .graph-legend .hint { margin-left: auto; }
 
-    /* expanding drawer (animates height via grid rows) */
-    .drawer {
-      display: grid;
-      grid-template-rows: 0fr;
-      background: var(--panel);
-      transition: grid-template-rows .4s ease;
+    .toolbar { grid-template-columns: minmax(0, 1fr) auto; }
+    .tabs { min-width: 0; scrollbar-width: thin; }
+    @media (max-width: 980px) { .toolbar { grid-template-columns: minmax(0, 1fr); } }
+    @media (max-width: 720px) {
+      .profile-archive { grid-template-columns: minmax(0, 1fr); }
+      .tools { display: flex; flex-wrap: wrap; }
+      .tools .search { flex: 1 1 100%; }
+      .tools .random { flex: 1 1 auto; min-width: 0; padding: 7px 6px; font-size: .78rem; letter-spacing: .04em; }
+      .graph-window { left: 6px !important; right: 6px; top: auto !important; bottom: 6px; width: auto; height: min(70dvh, 560px); resize: none; }
+      .graph-legend .hint { display: none; }
+      .sigil { font-size: 2.6rem; }
     }
-    .drawer > div { overflow: hidden; }
-    .card.open .drawer { grid-template-rows: 1fr; }
-    .drawer-inner {
-      display: flex; flex-direction: column; align-items: center; gap: 14px;
-      padding: 22px 16px 24px;
-      opacity: 0; transform: translateY(-8px);
-      transition: opacity .3s ease, transform .3s ease;
-    }
-    .card.open .drawer-inner { opacity: 1; transform: none; transition-delay: .12s; }
-    .drawer img {
-      display: block;
-      width: 100%; height: auto; aspect-ratio: 1;
-      object-fit: fill;
-      background: #fff; padding: 6px;
-      image-rendering: pixelated;
-    }
-    @media (min-width: 1024px) {
-      .drawer img { width: min(100%, 420px); }
-    }
-    .details { width: 100%; text-align: left; }
-    .details p { margin: 0 0 10px; font-size: .95rem; line-height: 1.55; }
-    .tags { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
-    .tags li {
-      font-size: .7rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase;
-      padding: 4px 9px; border: 1.5px solid var(--ink); border-radius: 999px;
-    }
-    .wip { text-align: center; }
-    .wip .badge {
-      display: inline-block; margin-bottom: 10px;
-      font-size: .7rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase;
-      padding: 4px 10px; background: var(--ink); color: var(--bg);
-    }
-    .wip p { margin: 0; font-size: 1rem; line-height: 1.5; }
-    .wip p + p { color: var(--muted); font-size: .9rem; }
-    .group-toggle {
-      all: unset; cursor: pointer;
-      display: inline-flex; align-items: center; gap: 10px;
-      font: inherit; letter-spacing: inherit; text-transform: inherit;
-    }
-    .group-toggle:focus-visible { outline: 3px solid var(--ink); outline-offset: 4px; }
-    .group-toggle .count { color: var(--muted); }
-    .group-toggle .chev {
-      width: 7px; height: 7px;
-      border-right: 2px solid currentColor; border-bottom: 2px solid currentColor;
-      transform: translateY(-2px) rotate(45deg);
-      transition: transform .3s ease;
-    }
-    .group-toggle[aria-expanded="true"] .chev { transform: translateY(1px) rotate(-135deg); }
-    .group-body { margin-top: 6px; }
-    .about { text-align: center; }
-    .about .desc { margin-bottom: 14px; }
-    .social { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
-    .social a {
-      display: inline-block; padding: 8px 16px;
-      border: 2px solid var(--ink); color: var(--ink); background: var(--bg);
-      font-weight: 700; font-size: .8rem; letter-spacing: .1em; text-transform: uppercase; text-decoration: none;
-      box-shadow: 3px 3px 0 var(--accent);
-    }
-    .social a:hover { transform: translate(-1px,-1px); }
-    .group-body[hidden] { display: none; }
-    .wip .more { display: inline-block; margin-top: 12px; color: var(--ink); font-weight: 700; font-size: .9rem; }
-    .enter {
-      display: inline-block;
-      padding: 10px 22px;
-      background: var(--ink); color: var(--bg);
-      text-decoration: none;
-      font-weight: 700; font-size: .85rem;
-      letter-spacing: .14em; text-transform: uppercase;
-      box-shadow: 4px 4px 0 var(--accent);
-    }
-    .enter:hover { transform: translate(-1px,-1px); }
-    .actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
-    .source {
-      display: inline-block;
-      padding: 8px 20px;
-      border: 2px solid var(--ink); color: var(--ink); background: var(--bg);
-      text-decoration: none;
-      font-weight: 700; font-size: .85rem;
-      letter-spacing: .14em; text-transform: uppercase;
-      box-shadow: 4px 4px 0 var(--accent);
-    }
-    .source:hover { transform: translate(-1px,-1px); }
-    @media (max-width: 480px) {
-      .actions { gap: 10px; flex-wrap: nowrap; }
-      .actions .enter { padding: 10px 12px; }
-      .actions .source { padding: 8px 10px; }
-      .actions a { font-size: .74rem; letter-spacing: .08em; white-space: nowrap; }
-    }
-
-    .theme-toggle {
-      position: fixed; top: 14px; right: 14px; z-index: 10;
-      width: 44px; height: 44px;
-      display: grid; place-items: center;
-      border: 2px solid var(--ink); border-radius: 50%;
-      background: var(--bg); color: var(--ink);
-      cursor: pointer;
-      box-shadow: 3px 3px 0 var(--accent);
-      transition: transform .2s ease;
-    }
-    .theme-toggle:hover { transform: rotate(-15deg); }
-    .theme-toggle:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
-    .theme-toggle svg { width: 20px; height: 20px; }
-    .theme-toggle .sun { display: none; }
-    :root[data-theme="dark"] .theme-toggle .sun { display: block; }
-    :root[data-theme="dark"] .theme-toggle .moon { display: none; }
-    @media (prefers-color-scheme: dark) {
-      :root:not([data-theme="light"]) .theme-toggle .sun { display: block; }
-      :root:not([data-theme="light"]) .theme-toggle .moon { display: none; }
-    }
-    body, .drawer, .enter, .source, .theme-toggle { transition: background-color .3s ease, color .3s ease; }
-
-    footer { text-align: center; font-size: .8rem; color: var(--muted); }
-    footer a { color: inherit; }
-    footer .updated { display: block; margin-top: 6px; }
 
     @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after { transition: none !important; }
+      *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; animation-delay: 0s !important; transition-duration: .01ms !important; }
     }
   </style>
-  <link rel="stylesheet" href="broken.css">
-  <script type="application/ld+json">
-{
- "@context": "https://schema.org",
- "@graph": [
-  {
-   "@type": "WebSite",
-   "@id": "https://greiye.github.io/#site",
-   "url": "https://greiye.github.io/",
-   "name": "Michael Go · Software Projects",
-   "publisher": {
-    "@id": "https://greiye.github.io/#me"
-   }
-  },
-  {
-   "@type": "ProfilePage",
-   "@id": "https://greiye.github.io/#page",
-   "url": "https://greiye.github.io/",
-   "name": "Michael Go · Software Engineering student and AI-directed app developer",
-   "isPartOf": {
-    "@id": "https://greiye.github.io/#site"
-   },
-   "mainEntity": {
-    "@id": "https://greiye.github.io/#me"
-   },
-   "dateModified": "2026-12-02"
-  },
-  {
-   "@type": "Person",
-   "@id": "https://greiye.github.io/#me",
-   "name": "Michael Go",
-   "alternateName": "Mike",
-   "url": "https://greiye.github.io/",
-   "image": "https://greiye.github.io/og.jpg",
-   "jobTitle": "Software Engineering student and AI-directed app developer",
-   "description": "Software Engineering student at Western Governors University (WGU) in Las Vegas, Nevada. Experience directing AI coding agents (Claude) to build and ship software, doing the work a technical lead and product owner would do: writing requirements and acceptance criteria, setting scope and priorities, defining architecture and interfaces, breaking work into scoped tasks for the agents, reviewing and merging every change, keeping a decision log, and accepting a build only after testing it on real devices. Ships web apps, 3D browser games and tools.",
-   "address": {
-    "@type": "PostalAddress",
-    "addressLocality": "Las Vegas",
-    "addressRegion": "NV",
-    "addressCountry": "US"
-   },
-   "affiliation": {
-    "@type": "CollegeOrUniversity",
-    "name": "Western Governors University",
-    "url": "https://www.wgu.edu/"
-   },
-   "knowsAbout": [
-    "Directing AI coding agents (Claude)",
-    "Requirements, acceptance criteria and backlog",
-    "Software architecture and interface design",
-    "Code review",
-    "JavaScript",
-    "TypeScript",
-    "HTML and CSS",
-    "three.js / WebGL 3D",
-    "Vite",
-    "Progressive web apps",
-    "Android apps with Capacitor",
-    "WebRTC peer-to-peer multiplayer",
-    "Game physics (Rapier)",
-    "Web Bluetooth / Web Serial (OBD-II)",
-    "Static site and JSON API generation (Node.js)",
-    "Automated testing (Vitest, Playwright)",
-    "GitHub Actions and GitHub Pages deployment",
-    "Git and pull-request workflow"
-   ],
-   "sameAs": [
-    "https://github.com/Greiye",
-    "https://www.linkedin.com/in/michael-go-82a95a113/",
-    "https://greiye.github.io/skills-cv/"
-   ]
-  },
-  {
-   "@type": "ItemList",
-   "name": "Live software projects by Michael Go",
-   "itemListElement": [
-    {
-     "@type": "ListItem",
-     "position": 1,
-     "item": {
-      "@type": "SoftwareApplication",
-      "name": "Lore Compendium",
-      "url": "https://greiye.github.io/ArtheriaCompendium/#/stories",
-      "description": "Reference site and static JSON API for the fantasy world of Artheria, generated from a Markdown lore repository.",
-      "applicationCategory": "WebApplication",
-      "operatingSystem": "Web browser",
-      "author": {
-       "@id": "https://greiye.github.io/#me"
-      },
-      "keywords": "Node.js, Markdown (marked), three.js, Static JSON API, GitHub Pages",
-      "isBasedOn": "https://github.com/Greiye/ArtheriaCompendium"
-     }
-    },
-    {
-     "@type": "ListItem",
-     "position": 2,
-     "item": {
-      "@type": "SoftwareApplication",
-      "name": "Tales of Artheria (3D game prototype)",
-      "url": "https://greiye.github.io/Artheria-Game/",
-      "description": "Browser 3D lore game with a storybook town, character and weapon makers, a dungeon, and mobile support.",
-      "applicationCategory": "WebApplication",
-      "operatingSystem": "Web browser",
-      "author": {
-       "@id": "https://greiye.github.io/#me"
-      },
-      "keywords": "TypeScript, three.js, Vite, Vitest, Playwright, WebRTC (Trystero), MediaPipe",
-      "isBasedOn": "https://github.com/Greiye/Artheria-Game"
-     }
-    },
-    {
-     "@type": "ListItem",
-     "position": 3,
-     "item": {
-      "@type": "SoftwareApplication",
-      "name": "Garage Health (car maintenance app)",
-      "url": "https://greiye.github.io/garage-health/",
-      "description": "Vehicle maintenance tracker with a 3D health map, service log, and live OBD-II data over Bluetooth or Web Serial; runs in the browser, as a PC app and on Android. Shipped through a tested CI/CD pipeline: unit tests, a Terraform-managed Docker staging container with smoke tests, GitHub Pages production deploys, release tags and a rollback workflow.",
-      "applicationCategory": "WebApplication",
-      "operatingSystem": "Web browser",
-      "author": {
-       "@id": "https://greiye.github.io/#me"
-      },
-      "keywords": "JavaScript, three.js, Vite, Capacitor (Android), IndexedDB (Dexie), OBD-II / ELM327, PWA, Vitest, Docker, Terraform, GitHub Actions",
-      "isBasedOn": "https://github.com/Greiye/garage-health"
-     }
-    },
-    {
-     "@type": "ListItem",
-     "position": 4,
-     "item": {
-      "@type": "SoftwareApplication",
-      "name": "Haptic Pulse Meditation",
-      "url": "https://greiye.github.io/meditation-pulse/",
-      "description": "Meditation timer that vibrates the phone once per second so time can be kept with eyes closed.",
-      "applicationCategory": "WebApplication",
-      "operatingSystem": "Web browser",
-      "author": {
-       "@id": "https://greiye.github.io/#me"
-      },
-      "keywords": "HTML, CSS, JavaScript, Vibration API, PWA / service worker",
-      "isBasedOn": "https://github.com/Greiye/meditation-pulse"
-     }
-    },
-    {
-     "@type": "ListItem",
-     "position": 5,
-     "item": {
-      "@type": "SoftwareApplication",
-      "name": "Mike's Study App",
-      "url": "https://greiye.github.io/MikeStudyApp/",
-      "description": "Study app for WGU courses: generated C955 statistics sets, D335 Python and C949 data structures banks with in-browser Python drills, spaced review, corrections, history charts and a degree progress tracker.",
-      "applicationCategory": "WebApplication",
-      "operatingSystem": "Web browser",
-      "author": {
-       "@id": "https://greiye.github.io/#me"
-      },
-      "keywords": "HTML, CSS, JavaScript, Pyodide, localStorage, Python (CI checks)",
-      "isBasedOn": "https://github.com/Greiye/MikeStudyApp"
-     }
-    },
-    {
-     "@type": "ListItem",
-     "position": 6,
-     "item": {
-      "@type": "SoftwareApplication",
-      "name": "Iron Sparrow (drone game)",
-      "url": "https://greiye.github.io/IronSparrow-DroneGame/",
-      "description": "Drone combat game in a seeded megacity: build drones from parts, fight cover-using machine AI with magazine-fed crossbows, and hack machines; unit and deterministic replay tests gate every deploy.",
-      "applicationCategory": "GameApplication",
-      "operatingSystem": "Web browser",
-      "author": {
-       "@id": "https://greiye.github.io/#me"
-      },
-      "keywords": "JavaScript, three.js, Rapier physics, PeerJS (WebRTC), Vite, node:test, GitHub Actions",
-      "isBasedOn": "https://github.com/Greiye/IronSparrow-DroneGame"
-     }
-    },
-    {
-     "@type": "ListItem",
-     "position": 7,
-     "item": {
-      "@type": "SoftwareApplication",
-      "name": "Way of the Monk",
-      "url": "https://greiye.github.io/Way-of-the-Monk/",
-      "description": "Webcam fitness RPG: walk in place to move through a 3D temple and throw real Muay Thai and boxing strikes, with per-strike form checks from in-browser pose tracking.",
-      "applicationCategory": "GameApplication",
-      "operatingSystem": "Web browser",
-      "author": {
-       "@id": "https://greiye.github.io/#me"
-      },
-      "keywords": "TypeScript, three.js, MediaPipe Pose Landmarker, Vite, Vitest, Playwright",
-      "isBasedOn": "https://github.com/Greiye/Way-of-the-Monk"
-     }
-    },
-    {
-     "@type": "ListItem",
-     "position": 8,
-     "item": {
-      "@type": "SoftwareApplication",
-      "name": "Haven",
-      "url": "https://greiye.github.io/Haven/",
-      "description": "First-person walk through a procedurally generated medieval valley: a walled market town, forest and pond, with terrain, buildings, trees, materials, sky and sound all generated in code and rendered live with WebGL2.",
-      "applicationCategory": "GameApplication",
-      "operatingSystem": "Web browser",
-      "author": {
-       "@id": "https://greiye.github.io/#me"
-      },
-      "keywords": "JavaScript, three.js (WebGL2), GLSL shaders, procedural generation, esbuild, PWA / service worker",
-      "isBasedOn": "https://github.com/Greiye/Haven"
-     }
-    },
-    {
-     "@type": "ListItem",
-     "position": 9,
-     "item": {
-      "@type": "SoftwareApplication",
-      "name": "Prediction Journal",
-      "url": "https://greiye.github.io/prediction-journal/",
-      "description": "Personal forecasting journal: predictions kept as Markdown files with YAML frontmatter, shown as swim-lane timelines with decision forks, blind backtests of past turning points, and a calibration chart of confidence against outcomes.",
-      "applicationCategory": "WebApplication",
-      "operatingSystem": "Web browser",
-      "author": {
-       "@id": "https://greiye.github.io/#me"
-      },
-      "keywords": "JavaScript, Markdown, YAML frontmatter, GitHub Actions, GitHub Pages",
-      "isBasedOn": "https://github.com/Greiye/prediction-journal"
-     }
-    }
-   ]
-  }
- ]
-}
-  </script>
 </head>
 <body>
-<button class="theme-toggle" type="button" aria-label="Toggle night mode" title="Toggle night mode">
-  <svg class="moon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
-  <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><path d="M12 1.5v2.5M12 20v2.5M1.5 12H4M20 12h2.5M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M4.6 19.4l1.8-1.8M17.6 6.4l1.8-1.8"/></svg>
-</button>
-<main>
-  <h1>Michael Go<br>Software Projects</h1>
-  <p class="tagline">Software Engineering student at WGU · Experienced in directing AI coding agents · Las Vegas, NV</p>
-  <ul class="stats" id="stats" data-private="11" aria-label="GitHub stats">
-    <li><a href="https://github.com/Greiye?tab=repositories"><b id="st-total">45</b><span>GitHub repos</span></a></li>
-    <li><a href="https://github.com/Greiye?tab=repositories&amp;type=public"><b id="st-public">34</b><span>Public</span></a></li>
-    <li><b id="st-cards">28</b><span>Projects here</span></li>
-  </ul>
-  <picture>
-    <source srcset="qr/home-anim.webp" type="image/webp" media="(prefers-reduced-motion: no-preference)">
-    <img class="page-qr" src="qr/home.png" width="980" height="980" alt="QR code for greiye.github.io, drawn as a pixel portrait of Michael Go">
-  </picture>
-  <section class="group about" aria-labelledby="g-about">
-    <h2 id="g-about"><button class="group-toggle" type="button" aria-expanded="false" aria-controls="b-about">About me<span class="chev"></span></button></h2>
-    <div class="group-body" id="b-about" hidden>
-      <p class="desc">Software Engineering student at Western Governors University (WGU), based in Las Vegas, NV. I have experience directing AI coding agents (Claude) to build and ship my projects, doing the work a technical lead and product owner would do: I write the requirements and acceptance criteria, set scope and priorities, define the architecture and interfaces, break the work into scoped tasks for the agents, review and merge every change, keep a decision log, and accept a build only after testing it on real devices (browser, PC app, Android). Stack: JavaScript, TypeScript, three.js, Vite, PWAs, Capacitor for Android, WebRTC multiplayer and GitHub Actions. Open to internships and junior developer roles.</p>
-      <ul class="social">
-        <li><a href="https://github.com/Greiye">GitHub</a></li>
-        <li><a href="https://www.linkedin.com/in/michael-go-82a95a113/">LinkedIn</a></li>
-        <li><a href="skills-cv/">Skills CV</a></li>
-      </ul>
+  <canvas id="sky" aria-hidden="true"></canvas>
+  <main class="shell">
+    <header class="profile">
+      <div class="profile-archive">
+        <img class="portfolio-qr qr-popout" src="qr/home-anim.webp" data-full="qr/home-anim.webp" alt="Animated QR code portrait of Michael Go" />
+        <div class="profile-archive-copy">
+          <p class="eyebrow">Portfolio Archive</p>
+          <h1>Michael Go</h1>
+          <p class="tagline">Software Engineering student at WGU · Experienced in directing AI coding agents · Las Vegas, NV · Open to internships and junior software engineering roles</p>
+          <p class="role-fit">Target: internship / junior software engineering · Las Vegas or remote preference</p>
+          <p class="offduty"><b>Off the clock</b><span id="offduty">worldbuilding Artheria</span></p>
+          <details class="portrait-mobile">
+            <summary>Portfolio QR</summary>
+            <img class="portfolio-qr qr-popout" src="qr/home-anim.webp" data-full="qr/home-anim.webp" alt="Animated QR code portrait of Michael Go" />
+          </details>
+        </div>
+      </div>
+      <div class="profile-aside">
+        <div class="stats">
+          <a class="stat" href="https://github.com/Greiye?tab=repositories"><strong data-count="45">45</strong><span>GitHub repos</span></a>
+          <a class="stat" href="https://github.com/Greiye?tab=repositories&type=public"><strong data-count="34" id="publicCount">34</strong><span>Public</span></a>
+          <div class="stat"><strong id="hereCount">27</strong><span>Projects here</span></div>
+        </div>
+        <nav class="profile-links" aria-label="Profiles">
+          <a href="https://github.com/Greiye">GitHub</a>
+          <a href="https://greiye.github.io/skills-cv/">Skills CV</a>
+          <a href="https://greiye.github.io/skills-cv/cv.pdf">Resume PDF</a>
+          <a href="https://www.linkedin.com/in/michael-go-82a95a113/">LinkedIn</a>
+        </nav>
+      </div>
+    </header>
+
+    <section class="main-frame">
+      <div class="toolbar">
+        <nav class="tabs" id="tabs" aria-label="Project categories"></nav>
+        <div class="tools">
+          <input class="search" id="search" type="search" placeholder="Search projects" aria-label="Search projects" />
+          <button class="random ghost" id="sort" type="button" aria-pressed="false" title="Sort by last edited date">Recent first</button>
+          <button class="random" id="graphToggle" type="button" aria-pressed="false" aria-controls="graphWindow" title="Toggle the relation map (G)">Relation map</button>
+          <button class="random ghost" id="random" type="button">Surprise me</button>
+        </div>
+      </div>
+      <div class="content">
+        <nav class="index" id="index" aria-label="Project index"></nav>
+        <article class="dossier" id="dossier" aria-live="polite"></article>
+      </div>
+    </section>
+
+    <footer>
+      <div class="versions" aria-label="Site versions">
+        <span class="here">v4 · Dec 2026 · this page</span>
+        <a href="v3-cards.html">v3 · Dec 2026 · project cards</a>
+        <a href="v2-links.html">v2 · Nov 2026 · link page</a>
+        <a href="portfolio.html">v1 · 2024 · student portfolio</a>
+      </div>
+      <div class="versions">
+        <a href="https://greiye.github.io/llms.txt">Plain-text profile</a>
+        <span id="siteUpdated"></span>
+      </div>
+    </footer>
+  </main>
+
+  <section class="graph-window" id="graphWindow" aria-label="Project relation map" aria-hidden="true">
+    <div class="graph-head" id="graphHead">
+      <span class="graph-title">Relation Map</span>
+      <label><input type="checkbox" id="graphPursuits" checked />Pursuits</label>
+      <button id="graphFit" type="button">Fit</button>
+      <button id="graphClose" type="button" aria-label="Close relation map">Close</button>
     </div>
-  </section>
-  <section class="group" aria-labelledby="g-artheria">
-    <h2 id="g-artheria">Artheria Projects</h2>
-    <p class="desc">An original fantasy world I'm building with friends. <br> its stories and lore, and a 3D game set inside it.</p>
-    <ul class="links">
-      <li class="card has-video" style="--img:url('BonnEdited.webp'); --pos:center 20%;">
-        <button class="toggle" aria-expanded="false"><video class="bg" src="media/compendium.webm" poster="media/compendium.webp" autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video>Lore Compendium<span class="chev"></span></button>
-        <div class="drawer"><div><div class="drawer-inner">
-          <div class="details"><p>An abbey-library reference site for the world of Artheria: places, peoples, characters, gods, creatures, history and a timeline, with tales on a 3D bookshelf and "Sources disagree" notes in the margins. Its world map now has a traveler you steer along the roads and into towns, where townsfolk walk the streets, and a portal into Iron Sparrow. The same content is published as a static JSON API.</p><ul class="tags"><li>Lore site</li><li>Static JSON API</li><li>No server</li></ul></div>
-          <img src="qr/lore-compendium.svg" alt="QR code for Lore Compendium" loading="lazy">
-          <div class="actions">
-            <a class="enter" href="https://greiye.github.io/ArtheriaCompendium/#/stories">Enter project<span class="sr-only">: Lore Compendium</span></a>
-            <a class="source" href="https://github.com/Greiye/ArtheriaCompendium">Source code<span class="sr-only">: Lore Compendium</span></a>
-          </div>
-        </div></div></div>
-      </li>
-      <li class="card has-video" style="--img:url('BonnEdited.webp'); --pos:center 60%;">
-        <button class="toggle" aria-expanded="false"><video class="bg" src="media/game.webm" poster="media/game.webp" autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video>3D Game Prototype<span class="chev"></span></button>
-        <div class="drawer"><div><div class="drawer-inner">
-          <div class="details"><p>Tales of Artheria: arrive by stagecoach at a storybook town beside the Ruined Library. Read and write lore, make characters and weapons, follow a missing-party mystery and delve the dungeon under the library.</p><ul class="tags"><li>3D</li><li>PC, phone & tablet</li><li>No install</li></ul></div>
-          <img src="qr/3d-game-prototype.svg" alt="QR code for 3D Game Prototype" loading="lazy">
-          <div class="actions">
-            <a class="enter" href="https://greiye.github.io/Artheria-Game/">Enter project<span class="sr-only">: 3D Game Prototype</span></a>
-            <a class="source" href="https://github.com/Greiye/Artheria-Game">Source code<span class="sr-only">: 3D Game Prototype</span></a>
-          </div>
-        </div></div></div>
-      </li>
-      <li class="card">
-        <button class="toggle" aria-expanded="false">Hold the Gate of Eylon<span class="chev"></span></button>
-        <div class="drawer"><div><div class="drawer-inner">
-          <div class="details"><p>A tower defense game from the Artheria lore: the goblin raid on Eylon. Ten waves alternate day and night, four defenders drawn from the lore (Elvari archers, pendulum repeaters, Umbral sentries and gas-mortars) each have one upgrade, and the one-eared warlord leads the last wave. A single HTML file on a plain canvas, played with mouse or touch.</p><ul class="tags"><li>Canvas game</li><li>No build step</li><li>Touch controls</li></ul></div>
-          <img src="qr/m-tower-defense.svg" alt="QR code for Hold the Gate of Eylon" loading="lazy">
-          <div class="actions">
-            <a class="enter" href="https://greiye.github.io/M-Tower-Defense/">Enter project<span class="sr-only">: Hold the Gate of Eylon</span></a>
-            <a class="source" href="https://github.com/Greiye/M-Tower-Defense">Source code<span class="sr-only">: Hold the Gate of Eylon</span></a>
-          </div>
-        </div></div></div>
-      </li>
-      <li class="card">
-        <button class="toggle" aria-expanded="false">Candor: Siege of Newharf<span class="chev"></span></button>
-        <div class="drawer"><div><div class="drawer-inner">
-          <div class="details"><p>Over-the-shoulder archery and parkour wave survival in the browser. Draw and loose a bow with slow motion while airborne, and wall-run, ledge-grab and slide across the rooftops of Newharf while goblins, bombers and orc brutes pour through the gates. Rapier physics, three.js bloom and ambient occlusion, desktop and touch controls.</p><ul class="tags"><li>three.js</li><li>Rapier physics</li><li>Playwright CI</li></ul></div>
-          <img src="qr/candor-siege.svg" alt="QR code for Candor: Siege of Newharf" loading="lazy">
-          <div class="actions">
-            <a class="enter" href="https://greiye.github.io/Candor-Siege/">Enter project<span class="sr-only">: Candor: Siege of Newharf</span></a>
-            <a class="source" href="https://github.com/Greiye/Candor-Siege">Source code<span class="sr-only">: Candor: Siege of Newharf</span></a>
-          </div>
-        </div></div></div>
-      </li>
-      <li class="card">
-        <button class="toggle" aria-expanded="false">Artheria Lore Repo<span class="chev"></span></button>
-        <div class="drawer"><div><div class="drawer-inner">
-          <div class="details"><p>The canon for the world of Artheria: the master lore file, chronology, peoples, places, gods, creatures and stories that my friends and I built over years of tabletop play. Every Artheria game and tool reads from it, and a GitHub Action rebuilds the Lore Compendium when it changes.</p><ul class="tags"><li>Markdown canon</li><li>Source of truth</li><li>GitHub Actions</li></ul></div>
-          <img src="qr/artheria-lore-repo-2027.svg" alt="QR code for Artheria Lore Repo" loading="lazy">
-          <div class="actions">
-            <a class="enter" href="https://greiye.github.io/Artheria-Lore-Repo-2027/">Enter project<span class="sr-only">: Artheria Lore Repo</span></a>
-            <a class="source" href="https://github.com/Greiye/Artheria-Lore-Repo-2027">Source code<span class="sr-only">: Artheria Lore Repo</span></a>
-          </div>
-        </div></div></div>
-      </li>
-      <li class="card">
-        <button class="toggle" aria-expanded="false">Artheria Map<span class="chev"></span></button>
-        <div class="drawer"><div><div class="drawer-inner">
-          <div class="details"><p>A world map for Artheria built from a Fantasy Map Generator export. The terrain morphs from a flat map into a globe as you zoom out, with layers for biomes, states, cultures and religions, weather from per-cell climate, seeded town plans, multi-storey interiors and travel encounter rolls for the DM.</p><ul class="tags"><li>three.js</li><li>Procedural towns</li><li>Weather simulation</li></ul></div>
-          <img src="qr/artheria-map.svg" alt="QR code for Artheria Map" loading="lazy">
-          <div class="actions">
-            <a class="enter" href="https://greiye.github.io/artheria-map/">Enter project<span class="sr-only">: Artheria Map</span></a>
-            <a class="source" href="https://github.com/Greiye/artheria-map">Source code<span class="sr-only">: Artheria Map</span></a>
-          </div>
-        </div></div></div>
-      </li>
-      <li class="card">
-        <button class="toggle" aria-expanded="false">Artheria Town 3D<span class="chev"></span></button>
-        <div class="drawer"><div><div class="drawer-inner">
-          <div class="details"><p>A stylized 3D view of one town for the Artheria map and a future game. It reads the same parameters the map generator uses for its town links, or a Watabou export, and builds streets, districts, walls and docks, with a pixel-art mode and a night theme.</p><ul class="tags"><li>three.js</li><li>Procedural generation</li><li>node:test</li></ul></div>
-          <img src="qr/artheria-town3d.svg" alt="QR code for Artheria Town 3D" loading="lazy">
-          <div class="actions">
-            <a class="enter" href="https://greiye.github.io/Artheria-Town3D/">Enter project<span class="sr-only">: Artheria Town 3D</span></a>
-            <a class="source" href="https://github.com/Greiye/Artheria-Town3D">Source code<span class="sr-only">: Artheria Town 3D</span></a>
-          </div>
-        </div></div></div>
-      </li>
-      <li class="card">
-        <button class="toggle" aria-expanded="false">Artheria Relation Chart<span class="chev"></span></button>
-        <div class="drawer"><div><div class="drawer-inner">
-          <div class="details"><p>An interactive force-directed graph of the world of Artheria and the software built around it: characters, places, factions, creatures, items, lore books, games, modules and repos. Click a node for its summary and links; search, filter by kind and drag to rearrange.</p><ul class="tags"><li>Node-link graph</li><li>Single HTML file</li><li>Search and filter</li></ul></div>
-          <img src="qr/projects-relational-chart.svg" alt="QR code for Artheria Relation Chart" loading="lazy">
-          <div class="actions">
-            <a class="enter" href="https://greiye.github.io/Projects-Relational-Chart/">Enter project<span class="sr-only">: Artheria Relation Chart</span></a>
-            <a class="source" href="https://github.com/Greiye/Projects-Relational-Chart">Source code<span class="sr-only">: Artheria Relation Chart</span></a>
-          </div>
-        </div></div></div>
-      </li>
-    </ul>
+    <canvas id="graphCanvas"></canvas>
+    <div class="graph-legend" id="graphLegend"></div>
   </section>
 
-  <section class="group" aria-labelledby="g-other">
-    <h2 id="g-other">Other Projects</h2>
-    <ul class="links">
-      <li class="card has-video">
-        <button class="toggle" aria-expanded="false"><video class="bg" src="media/garage.webm" poster="media/garage.webp" autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video>Car Maintenance App<span class="chev"></span></button>
-        <div class="drawer"><div><div class="drawer-inner">
-          <div class="details"><p>Vehicle maintenance tracker with a 3D health map. Every part is colour-coded by health from service intervals, age, measurements and live OBD alerts, with a full service log, receipts, photos and a 150+ point inspection. OBD polling runs in a native background thread for gap-free recording, with per-test trends and factory specs for vacuum, compression and leak-down tests.</p><p>Every change ships through a tested CI/CD pipeline: 52 unit tests with a coverage floor, a Docker staging container started by Terraform and smoke-tested, then the same build deployed to GitHub Pages, tagged, and rolled back in one click if needed.</p><ul class="tags"><li>3D model</li><li>OBD over Bluetooth</li><li>Terraform + Docker CI/CD</li></ul></div>
-          <img src="qr/garage-health.svg" alt="QR code for Car Maintenance App" loading="lazy">
-          <div class="actions">
-            <a class="enter" href="https://greiye.github.io/garage-health/">Enter project<span class="sr-only">: Car Maintenance App</span></a>
-            <a class="source" href="https://github.com/Greiye/garage-health">Source code<span class="sr-only">: Car Maintenance App</span></a>
-          </div>
-        </div></div></div>
-      </li>
-      <li class="card has-video">
-        <button class="toggle" aria-expanded="false"><video class="bg light" src="media/meditation.webm" poster="media/meditation.webp" autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video>Haptic Pulse Meditation<span class="chev"></span></button>
-        <div class="drawer"><div><div class="drawer-inner">
-          <div class="details"><p>A meditation timer that vibrates your phone once per second, so you can keep time with your eyes closed. Open or countdown sessions, minute markers, a soft tick, and a fade-out over the last ten pulses.</p><ul class="tags"><li>Vibration API</li><li>Installable</li><li>Plain HTML/JS</li></ul></div>
-          <img src="qr/meditation-pulse.svg" alt="QR code for Haptic Pulse Meditation" loading="lazy">
-          <div class="actions">
-            <a class="enter" href="https://greiye.github.io/meditation-pulse/">Enter project<span class="sr-only">: Haptic Pulse Meditation</span></a>
-            <a class="source" href="https://github.com/Greiye/meditation-pulse">Source code<span class="sr-only">: Haptic Pulse Meditation</span></a>
-          </div>
-        </div></div></div>
-      </li>
-      <li class="card has-video">
-        <button class="toggle" aria-expanded="false"><video class="bg light" src="media/study.webm" poster="media/study.webp" autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video>Mike's Study App<span class="chev"></span></button>
-        <div class="drawer"><div><div class="drawer-inner">
-          <div class="details"><p>A notebook-styled study app for my WGU courses. C955 statistics sets are generated fresh each time. D335 Python has 141 practice questions and 25 coding drills, and C949 Data Structures and Algorithms has 167 questions and 25 drills, filterable by WGU competency. The drills run real Python in the browser and must match the expected output exactly.</p><p>Missed questions come back on a spaced-review schedule (same day, then 1, 3, 7 and 16 days). It now also covers CompTIA A+ with weighted Core 1 and Core 2 practice exams, larger D326, D279 and D479 banks, hands-on circuit, multimeter and logic-gate labs, and quantitative and fluid reasoning drills. Red-pen corrections, test history charts and a degree progress tracker round it out, and CI runs every answer and drill solution through Python to prove it's right.</p><ul class="tags"><li>Spaced review</li><li>Python in the browser (Pyodide)</li><li>Answer-checking CI</li></ul></div>
-          <img src="qr/mike-study-app.svg" alt="QR code for Mike's Study App" loading="lazy">
-          <div class="actions">
-            <a class="enter" href="https://greiye.github.io/MikeStudyApp/">Enter project<span class="sr-only">: Mike&#39;s Study App</span></a>
-            <a class="source" href="https://github.com/Greiye/MikeStudyApp">Source code<span class="sr-only">: Mike&#39;s Study App</span></a>
-          </div>
-        </div></div></div>
-      </li>
-      <li class="card">
-        <button class="toggle" aria-expanded="false">Iron Sparrow<span class="chev"></span></button>
-        <div class="drawer"><div><div class="drawer-inner">
-          <div class="details"><p>A drone combat game in a fallen megacity. Build your drone in the Bot Builder from frames, batteries, cameras, locomotion and tools, then fly it against machines that fight from cover, flank and fall back to repair. No guns: every weapon is a magazine-fed crossbow. The city is generated from a seed, and a hack deck lets you scan, exploit and turn machines in a simplified pen test. Buildings imported from the Building Module have working power: switches, lamps that light rooms, powered shutter doors and generators you can shoot.</p><p>181 unit tests and deterministic replay tests (seeded fights and a sub dive, re-simulated and compared with stored snapshots) run in CI, and the GitHub Pages deploy only goes out when they pass.</p><ul class="tags"><li>three.js + Rapier physics</li><li>Behavior-tree AI</li><li>Replay-gated deploys</li></ul></div>
-          <img src="qr/iron-sparrow.svg" alt="QR code for Iron Sparrow" loading="lazy">
-          <div class="actions">
-            <a class="enter" href="https://greiye.github.io/IronSparrow-DroneGame/">Enter project<span class="sr-only">: Iron Sparrow</span></a>
-            <a class="source" href="https://github.com/Greiye/IronSparrow-DroneGame">Source code<span class="sr-only">: Iron Sparrow</span></a>
-          </div>
-        </div></div></div>
-      </li>
-      <li class="card">
-        <button class="toggle" aria-expanded="false">TTRPG Session Tool<span class="chev"></span></button>
-        <div class="drawer"><div><div class="drawer-inner">
-          <div class="details"><p>Jackbox-style tabletop RPG nights: a laptop hosts the game and shows the table on the TV, and players join from their phones by scanning a QR code. Combat on a 3D isometric battle map with line of sight and cover, visual-novel NPC conversations, and saved characters. The server sends each screen only what it may see, so DM secrets never reach the phones.</p><ul class="tags"><li>Socket.IO real-time</li><li>three.js battle map</li><li>Playwright UI tests</li></ul></div>
-          <div class="wip"><span class="badge">Self-hosted</span><p>No QR code: it runs on the DM's laptop.</p><p>Phones join from the QR on the TV.</p><a class="more" href="https://github.com/Greiye/TTRPG-Session-Tool">View source on GitHub</a></div>
-        </div></div></div>
-      </li>
-      <li class="card">
-        <button class="toggle" aria-expanded="false">Way of the Monk<span class="chev"></span></button>
-        <div class="drawer"><div><div class="drawer-inner">
-          <div class="details"><p>A webcam fitness RPG set in a mountain temple. Walk in place to move through the 3D world, throw real Muay Thai and boxing strikes at a dummy or a sparring partner, and get form checks on each one, like guard up, hip turnover and pivot. Pose tracking runs in the browser and no video leaves the machine.</p><ul class="tags"><li>MediaPipe pose</li><li>three.js</li><li>Vitest + Playwright</li></ul></div>
-          <img src="qr/way-of-the-monk.svg" alt="QR code for Way of the Monk" loading="lazy">
-          <div class="actions">
-            <a class="enter" href="https://greiye.github.io/Way-of-the-Monk/">Enter project<span class="sr-only">: Way of the Monk</span></a>
-            <a class="source" href="https://github.com/Greiye/Way-of-the-Monk">Source code<span class="sr-only">: Way of the Monk</span></a>
-          </div>
-        </div></div></div>
-      </li>
-      <li class="card">
-        <button class="toggle" aria-expanded="false">AI Text Storybook RPG<span class="chev"></span></button>
-        <div class="drawer"><div><div class="drawer-inner">
-          <div class="details"><p>A local-first AI text RPG engine that plays books as interactive stories, on Claude, Gemini, OpenAI, OpenRouter or a local model. Its memory layer is retrieval-augmented: each turn it ranks past memories by relevance, importance and recency, merges NPC aliases, and writes chapter summaries, so long games stay consistent.</p><p>Retrieval and narration are measured with hand-labeled evals. Recall@5 is 0.94 for the production ranker (rules plus BM25), up from 0.72, on 25 labeled cases. Optional local bge-small embeddings raise it to 1.00, and from 0.87 to 1.00 on 38 held-out cases. An LLM-as-judge grades generated turns for faithfulness and relevance against labeled faults. CI fails the build if any score drops below its floor.</p><ul class="tags"><li>RAG + recall@k evals</li><li>LLM-as-judge</li><li>Python + CI</li></ul></div>
-          <div class="wip"><span class="badge">Runs locally</span><p>No QR code: it runs on your own PC with your own API key.</p><p>The source is private. A code walkthrough is available on request.</p></div>
-        </div></div></div>
-      </li>
-      <li class="card">
-        <button class="toggle" aria-expanded="false">Haven<span class="chev"></span></button>
-        <div class="drawer"><div><div class="drawer-inner">
-          <div class="details"><p>A first-person walk through a medieval valley that is generated in code, with an optional Max preset that adds scanned CC0 textures and models. A walled market town of about 150 timber-framed houses, an oak and pine forest under snowy peaks, and a reflecting pond, with up to 700,000 GPU-instanced grass blades, a day-night sky and townsfolk walking the roads. Adaptive resolution keeps it smooth on phones, and a built-in profiler measures GPU time for each render pass.</p><ul class="tags"><li>WebGL2 + shaders</li><li>Procedural world</li><li>Works offline</li></ul></div>
-          <img src="qr/haven.svg" alt="QR code for Haven" loading="lazy">
-          <div class="actions">
-            <a class="enter" href="https://greiye.github.io/Haven/">Enter project<span class="sr-only">: Haven</span></a>
-            <a class="source" href="https://github.com/Greiye/Haven">Source code<span class="sr-only">: Haven</span></a>
-          </div>
-        </div></div></div>
-      </li>
-      <li class="card">
-        <button class="toggle" aria-expanded="false">Prediction Journal<span class="chev"></span></button>
-        <div class="drawer"><div><div class="drawer-inner">
-          <div class="details"><p>A forecasting journal for testing my own judgment. Each prediction is a Markdown file with YAML frontmatter, drawn as a swim-lane timeline (World, Circle, Me, What if) with decision forks. Backtests replay a past turning point blind, using only evidence from before a cutoff date, and a calibration chart compares stated confidence with what happened. Private entries never leave the local vault.</p><ul class="tags"><li>Markdown + YAML</li><li>Calibration chart</li><li>GitHub Actions</li></ul></div>
-          <img src="qr/prediction-journal.svg" alt="QR code for Prediction Journal" loading="lazy">
-          <div class="actions">
-            <a class="enter" href="https://greiye.github.io/prediction-journal/">Enter project<span class="sr-only">: Prediction Journal</span></a>
-            <a class="source" href="https://github.com/Greiye/prediction-journal">Source code<span class="sr-only">: Prediction Journal</span></a>
-          </div>
-        </div></div></div>
-      </li>
-      <li class="card">
-        <button class="toggle" aria-expanded="false">Biweekly Spending Dashboard<span class="chev"></span></button>
-        <div class="drawer"><div><div class="drawer-inner">
-          <div class="details"><p>A React dashboard that splits bank and card spending into two-week pay periods: income, fixed outflows, spending by category and what is left, with drill-down, in-place re-categorizing, account filters and a year-to-date view. The repo ships synthetic sample data, and real data stays in a gitignored local file.</p><ul class="tags"><li>React + Vite</li><li>Vitest</li><li>Privacy by design</li></ul></div>
-          <img src="qr/payperiod-dashboard.svg" alt="QR code for Biweekly Spending Dashboard" loading="lazy">
-          <div class="actions">
-            <a class="enter" href="https://greiye.github.io/Payperiod-Dashboard/">Enter project<span class="sr-only">: Biweekly Spending Dashboard</span></a>
-            <a class="source" href="https://github.com/Greiye/Payperiod-Dashboard">Source code<span class="sr-only">: Biweekly Spending Dashboard</span></a>
-          </div>
-        </div></div></div>
-      </li>
-      <li class="card">
-        <button class="toggle" aria-expanded="false">Personal Calendar<span class="chev"></span></button>
-        <div class="drawer"><div><div class="drawer-inner">
-          <div class="details"><p>A client-only calendar on the Google Calendar and Google Tasks APIs, with OAuth in the browser and no backend. Month, week and day views, recurring events, read-only calendars, dated tasks on the calendar with a tasks panel, keyboard shortcuts and a study-notebook theme.</p><ul class="tags"><li>React + TypeScript</li><li>Google APIs</li><li>OAuth in the browser</li></ul></div>
-          <img src="qr/mikeycalendar.svg" alt="QR code for Personal Calendar" loading="lazy">
-          <div class="actions">
-            <a class="enter" href="https://greiye.github.io/MikeyCalendar/">Enter project<span class="sr-only">: Personal Calendar</span></a>
-            <a class="source" href="https://github.com/Greiye/MikeyCalendar">Source code<span class="sr-only">: Personal Calendar</span></a>
-          </div>
-        </div></div></div>
-      </li>
-      <li class="card">
-        <button class="toggle" aria-expanded="false">sysmon-c<span class="chev"></span></button>
-        <div class="drawer"><div><div class="drawer-inner">
-          <div class="details"><p>A small Linux system monitor daemon in C11. It samples CPU, memory, load and uptime from /proc, logs each sample as text or JSON Lines, and serves the latest one on a Unix socket. It runs under systemd with Type=notify, a watchdog and a hardened sandbox, uses no dynamic allocation, and has 40+ unit tests plus an end-to-end test. The parsers are fuzzed (the fuzzer found and fixed two CPU % bugs), and CI builds a hardened binary, a .deb package and benchmarks.</p><ul class="tags"><li>C11</li><li>systemd</li><li>Fuzzing + tests</li></ul></div>
-          <img src="qr/c-system-monitor-daemon.svg" alt="QR code for sysmon-c" loading="lazy">
-          <div class="actions">
-            <a class="enter" href="https://greiye.github.io/C-System-Monitor-Daemon/">Enter project<span class="sr-only">: sysmon-c</span></a>
-            <a class="source" href="https://github.com/Greiye/C-System-Monitor-Daemon">Source code<span class="sr-only">: sysmon-c</span></a>
-          </div>
-        </div></div></div>
-      </li>
-      <li class="card">
-        <button class="toggle" aria-expanded="false">Skills Inventory<span class="chev"></span></button>
-        <div class="drawer"><div><div class="drawer-inner">
-          <div class="details"><p>Evidence-backed skill levels on a 1–5 rubric, where a level only counts with dated proof. A GitHub Action rebuilds the skills card and role gap report after the tests pass, imports commit evidence monthly and tags a snapshot each quarter. It feeds the Skills CV page.</p><ul class="tags"><li>JSON Schema</li><li>pytest</li><li>GitHub Actions</li></ul></div>
-          <img src="qr/skills.svg" alt="QR code for Skills Inventory" loading="lazy">
-          <div class="actions">
-            <a class="enter" href="https://greiye.github.io/skills/">Enter project<span class="sr-only">: Skills Inventory</span></a>
-            <a class="source" href="https://github.com/Greiye/skills">Source code<span class="sr-only">: Skills Inventory</span></a>
-          </div>
-        </div></div></div>
-      </li>
-    </ul>
-  </section>
-
-  <section class="group" aria-labelledby="g-proto">
-    <h2 id="g-proto"><button class="group-toggle" type="button" aria-expanded="false" aria-controls="b-proto">Prototypes <span class="count">(6)</span><span class="chev"></span></button></h2>
-    <div class="group-body" id="b-proto" hidden>
-    <p class="desc">Work in progress: reusable modules and early builds.</p>
-    <ul class="links">
-      <li class="card">
-        <button class="toggle" aria-expanded="false">Medieval Mech Module<span class="chev"></span></button>
-        <div class="drawer"><div><div class="drawer-inner">
-          <div class="details"><p>A playable frame-armor prototype for the Artheria games: build a medieval mech from 60 armor parts over 18 zones, with layered protection, armor that breaks and must be repaired, and slow, heavy, directional sword combat against AI frames. Desktop and phone.</p><ul class="tags"><li>three.js</li><li>Armor simulation</li><li>AI opponents</li></ul></div>
-          <img src="qr/medieval-mech-module.svg" alt="QR code for Medieval Mech Module" loading="lazy">
-          <div class="actions">
-            <a class="enter" href="https://greiye.github.io/Medieval-Mech-Module/">Enter project<span class="sr-only">: Medieval Mech Module</span></a>
-          </div>
-        </div></div></div>
-      </li>
-      <li class="card has-video">
-        <button class="toggle" aria-expanded="false"><video class="bg" src="media/building.webm" poster="media/building.webp" autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video>Building Module<span class="chev"></span></button>
-        <div class="drawer"><div><div class="drawer-inner">
-          <div class="details"><p>One reusable building system for all my games. Grid blocks with carving and eight materials, wall-and-room drawing with decorations, snapping beams, floors and roofs, and terrain sculpting all share one structural-integrity graph, so removing a support makes whatever depends on it collapse. Includes a worker that builds jobs in support order, a first-person walker, a seeded interior generator for game levels, electrical systems (wires, generators, batteries, solar, switches, breakers, lights and doors) and hanging vines. Finished buildings export, with furniture and working power, as building files that Iron Sparrow places at random in its generated city districts, and a Test in Iron Sparrow button opens them in the game.</p><ul class="tags"><li>three.js</li><li>Structural integrity</li><li>Engine-agnostic core</li><li>Exports to Iron Sparrow</li></ul></div>
-          <img src="qr/building-module.svg" alt="QR code for Building Module" loading="lazy">
-          <div class="actions">
-            <a class="enter" href="https://greiye.github.io/BuildingModule/">Enter project<span class="sr-only">: Building Module</span></a>
-            <a class="source" href="https://github.com/Greiye/BuildingModule">Source code<span class="sr-only">: Building Module</span></a>
-          </div>
-        </div></div></div>
-      </li>
-      <li class="card">
-        <button class="toggle" aria-expanded="false">Character Designer<span class="chev"></span></button>
-        <div class="drawer"><div><div class="drawer-inner">
-          <div class="details"><p>A "create your character" module for my games: tabs for hair, face, outfit and body, swappable parts, color tints, randomize and JSON import and export. The TypeScript core knows nothing about pixels or meshes, so the same saved character drives a layered 2D view and a rigged 3D humanoid with anime-style faces, face animation and spring bones, with male and female body types. Faces are drawn as decals with ten expressions that swap at runtime, plus face paint, point-buy stats and accessory attach points for hats, glasses, earrings and necklaces. Personality roll tables (d6 to d20, tabletop style) give each character a demeanor, drive, quirk, flaw, bond and accent.</p><ul class="tags"><li>Renderer-agnostic TypeScript</li><li>Vitest + CI</li><li>npm library</li></ul></div>
-          <img src="qr/character-designer.svg" alt="QR code for Character Designer" loading="lazy">
-          <div class="actions">
-            <a class="enter" href="https://greiye.github.io/character-designer/">Enter project<span class="sr-only">: Character Designer</span></a>
-            <a class="source" href="https://github.com/Greiye/character-designer">Source code<span class="sr-only">: Character Designer</span></a>
-          </div>
-        </div></div></div>
-      </li>
-      <li class="card">
-        <button class="toggle" aria-expanded="false">Language Learning Module<span class="chev"></span></button>
-        <div class="drawer"><div><div class="drawer-inner">
-          <div class="details"><p>Learn Japanese by fighting through Artheria: comprehensible input, output, feedback and spaced repetition, disguised as an RPG. In an HD-2D tavern, a haunted training dummy calls directions in Japanese and you dodge to prove you understood, then riposte by answering in Japanese. The kanji, kana and romaji scaffold fades as you master each word, and a notebook tracks mastery. Version 1.0 completes the tavern: patrons, a cellar drill, paired formal and casual register practice, a bard who runs song-lyric karaoke from public-domain songs, and autosave. The Japanese was audited against modern sources.</p><ul class="tags"><li>three.js</li><li>Spaced repetition</li><li>Mouse + touch</li></ul></div>
-          <img src="qr/module-language-learning.svg" alt="QR code for Language Learning Module" loading="lazy">
-          <div class="actions">
-            <a class="enter" href="https://greiye.github.io/Module-Language-Learning/">Enter project<span class="sr-only">: Language Learning Module</span></a>
-            <a class="source" href="https://github.com/Greiye/Module-Language-Learning">Source code<span class="sr-only">: Language Learning Module</span></a>
-          </div>
-        </div></div></div>
-      </li>
-      <li class="card">
-        <button class="toggle" aria-expanded="false">Parkour Movement<span class="chev"></span></button>
-        <div class="drawer"><div><div class="drawer-inner">
-          <div class="details"><p>A reusable Godot 4 (C#) parkour module. One agility rating from 1 to 20 sets move speed, air control and maneuver timing, and unlocks over thirty moves as it rises: vaults, ledge grabs and shimmies, wall runs, wall kicks, tic-tacs, cat leaps, flips, bar swings, pole climbs, zip lines, slides and rolls. Stamina, a controllable ragdoll, gamepad support and a random course to test it all.</p><ul class="tags"><li>Godot 4</li><li>C#</li><li>Reusable module</li></ul></div>
-          <img src="qr/parkour-movement.svg" alt="QR code for Parkour Movement" loading="lazy">
-          <div class="actions">
-            <a class="enter" href="https://greiye.github.io/Parkour-Movement/">Enter project<span class="sr-only">: Parkour Movement</span></a>
-            <a class="source" href="https://github.com/Greiye/Parkour-Movement">Source code<span class="sr-only">: Parkour Movement</span></a>
-          </div>
-        </div></div></div>
-      </li>
-      <li class="card">
-        <button class="toggle" aria-expanded="false">Table Stakes Roulette<span class="chev"></span></button>
-        <div class="drawer"><div><div class="drawer-inner">
-          <div class="details"><p>A drop-in European roulette game as a React module that fills its parent container, for my game launcher. The engine is separate from the UI and takes a seeded RNG for replays, and its tests check that every bet type has the house edge of −1/37. Releases are cut by tag.</p><ul class="tags"><li>React library</li><li>node:test</li><li>Tagged releases</li></ul></div>
-          <img src="qr/gamble.svg" alt="QR code for Table Stakes Roulette" loading="lazy">
-          <div class="actions">
-            <a class="enter" href="https://greiye.github.io/Gamble/">Enter project<span class="sr-only">: Table Stakes Roulette</span></a>
-            <a class="source" href="https://github.com/Greiye/Gamble">Source code<span class="sr-only">: Table Stakes Roulette</span></a>
-          </div>
-        </div></div></div>
-      </li>
-    </ul>
+  <dialog class="qr-modal" id="qrModal">
+    <div class="qr-modal-head">
+      <span class="qr-modal-title" id="qrModalTitle">QR code</span>
+      <button class="qr-modal-close" id="qrModalClose" type="button">Close</button>
     </div>
-  </section>
+    <img id="qrModalImage" alt="Expanded QR code" />
+  </dialog>
 
-  <section class="group" aria-labelledby="g-concept">
-    <h2 id="g-concept"><button class="group-toggle" type="button" aria-expanded="false" aria-controls="b-concept">Concepts <span class="count">(1)</span><span class="chev"></span></button></h2>
-    <div class="group-body" id="b-concept" hidden>
-    <p class="desc">Design documents for ideas still on paper.</p>
-    <ul class="links">
-      <li class="card">
-        <button class="toggle" aria-expanded="false">Mech Armor Design<span class="chev"></span></button>
-        <div class="drawer"><div><div class="drawer-inner">
-          <div class="details"><p>A frame armor module for Tales of Artheria: a pilotable mech built from about 60 parts over 16 body zones. Hits pass through layered armor, parts break and must be repaired at the smithy, with no instant healing. Opponents are AI-controlled frames.</p><ul class="tags"><li>Design doc</li><li>Layered armor</li><li>Repair loop</li></ul></div>
-          <div class="wip"><span class="badge">Concept</span><p>No QR code yet.</p><p>Work in progress.</p><a class="more" href="https://github.com/Greiye/artheria.es.3d.lore.game/tree/docs/mech-armor-design">View design branch</a></div>
-        </div></div></div>
-      </li>
-    </ul>
-    </div>
-  </section>
+  <script>
+    const GH = 'https://github.com/Greiye/';
+    const PAGES = 'https://greiye.github.io/';
+    const projects = [
+      {id:'compendium', repo:'ArtheriaCompendium', cat:'Artheria', name:'Lore Compendium', status:'Live', desc:'An abbey-library reference site for Artheria: places, peoples, characters, gods, creatures, history and a timeline, with a 3D map and static JSON API.', tags:['Lore','three.js','Static JSON API'], live:PAGES+'ArtheriaCompendium/#/stories', qr:'qr/lore-compendium.svg', motion:'media/compendium.webm', poster:'media/compendium.webp'},
+      {id:'tales', repo:'Artheria-Game', cat:'Artheria', name:'Tales of Artheria', status:'Live', desc:'A browser 3D storybook town and lore game with characters, weapons, a missing-party mystery and a dungeon.', tags:['3D','PC/mobile','No install'], live:PAGES+'Artheria-Game/', qr:'qr/3d-game-prototype.svg', motion:'media/game.webm', poster:'media/game.webp'},
+      {id:'gate', repo:'M-Tower-Defense', cat:'Games', name:'Hold the Gate of Eylon', status:'Live', desc:'A canvas tower defense game from Artheria lore. Ten day/night waves, lore defenders, upgrades and a one-eared warlord.', tags:['Canvas','Touch','No build step'], live:PAGES+'M-Tower-Defense/', qr:'qr/m-tower-defense.svg'},
+      {id:'candor', repo:'Candor-Siege', cat:'Games', name:'Candor: Siege of Newharf', status:'Live', desc:'Over-the-shoulder archery and parkour wave survival with bow slow motion, wall-running and rooftop combat.', tags:['three.js','Rapier','Playwright'], live:PAGES+'Candor-Siege/', qr:'qr/candor-siege.svg'},
+      {id:'lore', repo:'Artheria-Lore-Repo-2027', cat:'Artheria', name:'Artheria Lore Repo', status:'Live', desc:'The shared canon: chronology, peoples, places, gods, creatures and stories used across Artheria games and tools.', tags:['Markdown','Source of truth','GitHub Actions'], live:PAGES+'Artheria-Lore-Repo-2027/', qr:'qr/artheria-lore-repo-2027.svg'},
+      {id:'map', repo:'artheria-map', cat:'Artheria', name:'Artheria Map', status:'Live', desc:'A procedural 3D world map with flat-to-globe terrain, climate layers, seeded towns and travel encounters.', tags:['three.js','Procedural towns','Weather'], live:PAGES+'artheria-map/', qr:'qr/artheria-map.svg'},
+      {id:'town', repo:'Artheria-Town3D', cat:'Artheria', name:'Artheria Town 3D', status:'Live', desc:'A stylized 3D town generator using map and Watabou parameters, with pixel-art and night themes.', tags:['three.js','Procedural','node:test'], live:PAGES+'Artheria-Town3D/', qr:'qr/artheria-town3d.svg'},
+      {id:'chart', repo:'Projects-Relational-Chart', cat:'Artheria', name:'Artheria Relation Chart', status:'Live', desc:'An interactive graph of Artheria lore and software, searchable and filterable by project or lore kind.', tags:['Node-link graph','Single HTML','Search'], live:PAGES+'Projects-Relational-Chart/', qr:'qr/projects-relational-chart.svg'},
+      {id:'garage', repo:'garage-health', cat:'Applications', name:'Garage Health', status:'Live', desc:'Vehicle maintenance with a 3D health map, service logs and live OBD alerts; tested CI/CD deploys Docker staging and GitHub Pages.', tags:['3D','OBD','Terraform + Docker'], live:PAGES+'garage-health/', qr:'qr/garage-health.svg', motion:'media/garage.webm', poster:'media/garage.webp'},
+      {id:'meditation', repo:'meditation-pulse', cat:'Applications', name:'Haptic Pulse Meditation', status:'Live', desc:'A vibration meditation timer with open/countdown sessions and soft fade-out pulses.', tags:['Vibration API','PWA','Plain HTML/JS'], live:PAGES+'meditation-pulse/', qr:'qr/meditation-pulse.svg', motion:'media/meditation.webm', poster:'media/meditation.webp'},
+      {id:'study', repo:'MikeStudyApp', cat:'Applications', name:"Mike's Study App", status:'Live', desc:'A notebook-styled WGU study app with in-browser Python drills, spaced review and course progress tracking.', tags:['Spaced review','Pyodide','CI'], live:PAGES+'MikeStudyApp/', qr:'qr/mike-study-app.svg', motion:'media/study.webm', poster:'media/study.webp'},
+      {id:'sparrow', repo:'IronSparrow-DroneGame', cat:'Games', name:'Iron Sparrow', status:'Live', desc:'A drone combat game in a fallen megacity with drone building, crossbow combat, behavior AI and a pen-test hack deck.', tags:['three.js','Rapier','Replay-gated CI'], live:PAGES+'IronSparrow-DroneGame/', qr:'qr/iron-sparrow.svg'},
+      {id:'ttrpg', repo:'TTRPG-Session-Tool', cat:'Games', name:'TTRPG Session Tool', status:'Self-hosted', desc:'A host-controlled tabletop RPG tool with a 3D battle map, visual-novel dialogue and phone participation.', tags:['Socket.IO','three.js','Playwright']},
+      {id:'monk', repo:'Way-of-the-Monk', cat:'Games', name:'Way of the Monk', status:'Live', desc:'A webcam fitness RPG with pose tracking, combat form checks and a 3D mountain-temple world.', tags:['MediaPipe','three.js','Vitest'], live:PAGES+'Way-of-the-Monk/', qr:'qr/way-of-the-monk.svg'},
+      {id:'textrpg', cat:'Applications', name:'AI Text Storybook RPG', status:'Local/private', desc:'A local-first AI narrative engine with retrieval-augmented memory and measured recall and faithfulness evaluation.', tags:['RAG','LLM-as-judge','Python']},
+      {id:'haven', repo:'Haven', cat:'Games', name:'Haven', status:'Live', desc:'A generated medieval valley with a walled market town, forest, pond, GPU grass, adaptive resolution and offline support.', tags:['WebGL2','Procedural','Offline'], live:PAGES+'Haven/', qr:'qr/haven.svg'},
+      {id:'journal', repo:'prediction-journal', cat:'Applications', name:'Prediction Journal', status:'Live', desc:'A forecasting journal with Markdown predictions, decision forks, blind backtests and calibration charts.', tags:['Markdown','YAML','GitHub Actions'], live:PAGES+'prediction-journal/', qr:'qr/prediction-journal.svg'},
+      {id:'spending', repo:'Payperiod-Dashboard', cat:'Applications', name:'Biweekly Spending Dashboard', status:'Live', desc:'A React pay-period dashboard for bank/card spending, categories and year-to-date financial position.', tags:['React','Vite','Privacy'], live:PAGES+'Payperiod-Dashboard/', qr:'qr/payperiod-dashboard.svg'},
+      {id:'calendar', repo:'MikeyCalendar', cat:'Applications', name:'Personal Calendar', status:'Live', desc:'A client-only Google Calendar and Tasks dashboard with OAuth, recurring events and keyboard shortcuts.', tags:['React','TypeScript','Google APIs'], live:PAGES+'MikeyCalendar/', qr:'qr/mikeycalendar.svg'},
+      {id:'sysmon', repo:'C-System-Monitor-Daemon', cat:'Applications', name:'sysmon-c', status:'Live', desc:'A hardened C11 Linux monitor daemon for CPU, memory, load and uptime, with fuzzing and .deb packaging.', tags:['C11','systemd','Fuzzing'], live:PAGES+'C-System-Monitor-Daemon/', qr:'qr/c-system-monitor-daemon.svg'},
+      {id:'skills', repo:'skills', cat:'Applications', name:'Skills Inventory', status:'Live', desc:'Evidence-backed skill levels backed by dated proof and rebuilt automatically by GitHub Actions.', tags:['JSON Schema','pytest','GitHub Actions'], live:PAGES+'skills/', qr:'qr/skills.svg'},
+      {id:'parkour', repo:'Parkour-Movement', cat:'Games', name:'Parkour Movement', status:'Live', desc:'A reusable Godot 4 C# parkour module with 30+ moves, stamina, ragdoll and gamepad support.', tags:['Godot 4','C#','Movement'], live:PAGES+'Parkour-Movement/', qr:'qr/parkour-movement.svg'},
+      {id:'roulette', repo:'Gamble', cat:'Games', name:'Table Stakes Roulette', status:'Live', desc:'A tested React roulette module with a drop-in engine.', tags:['React','Tested engine','Module'], live:PAGES+'Gamble/', qr:'qr/gamble.svg'},
+      {id:'mech', repo:'Medieval-Mech-Module', cat:'Prototypes', name:'Medieval Mech Module', status:'Playable prototype', desc:'A frame-and-armor mech builder and duel for Artheria, including armor design across 18 zones, 60+ parts, layered protection, repairable damage and AI opponents.', tags:['three.js','Mech armor','AI','Repair'], live:PAGES+'Medieval-Mech-Module/', qr:'qr/medieval-mech-module.svg'},
+      {id:'lang', repo:'Module-Language-Learning', cat:'Prototypes', name:'Language Learning Module', status:'Playable prototype', desc:'Learn Japanese through Artheria RPG activities with dodge QTEs, production prompts and fading kana/kanji scaffolds.', tags:['three.js','Japanese','Mastery'], live:PAGES+'Module-Language-Learning/', qr:'qr/module-language-learning.svg'},
+      {id:'building', repo:'BuildingModule', cat:'Prototypes', name:'Building Module', status:'Playable prototype', desc:'An engine-agnostic building system with grid blocks, structural integrity, collapse, worker construction and seeded interiors.', tags:['three.js','Structural graph','node:test'], live:PAGES+'BuildingModule/', qr:'qr/building-module.svg', motion:'media/building.webm', poster:'media/building.webp'},
+      {id:'chardesign', repo:'character-designer', cat:'Prototypes', name:'Character Designer', status:'Playable prototype', desc:'A renderer-agnostic character system with JSON import/export, 2D and 3D renderers and tabletop personality rolls.', tags:['TypeScript','Vitest','npm library'], live:PAGES+'character-designer/', qr:'qr/character-designer.svg'},
 
-  <footer><a href="skills-cv/">Skills CV</a> · <a href="portfolio.html">Old portfolio</a><span class="updated" id="updated"></span></footer>
-</main>
+      {id:'p-world', cat:'Pursuits', name:'Worldbuilding & Art', status:'Pursuit', glyph:'✦', desc:'Artheria started as a shared world to write in. I write fiction, draw and paint, and build the setting with other people; most of the software here exists to give that world somewhere to live.', tags:['Creative writing','Drawing','Painting','Collaborative worldbuilding'], related:['lore','compendium','tales','map','chart']},
+      {id:'p-games', cat:'Pursuits', name:'Tabletop & Games', status:'Pursuit', glyph:'⚄', desc:'I run and play D&D and Daggerheart, and I lose hours to roguelikes, modded Minecraft, Vintage Story and building in Valheim. Those games are my reference library for systems design.', tags:['D&D','Daggerheart','Roguelikes','Modded Minecraft','Valheim building','Vintage Story'], related:['ttrpg','gate','haven','building','chardesign']},
+      {id:'p-fight', cat:'Pursuits', name:'Combat Sports & Training', status:'Pursuit', glyph:'⚔', desc:'MMA and combat sports, and tracking my own fitness against benchmarks. It is why a webcam Muay Thai form checker, a parkour module and an eyes-closed meditation timer are in this archive.', tags:['MMA','Muay Thai','Fitness benchmarks','Meditation'], related:['monk','parkour','meditation','candor']},
+      {id:'p-garage', cat:'Pursuits', name:'Garage & Hardware', status:'Pursuit', glyph:'⚙', desc:'I do my own diagnostics and repairs on a 2002 Mustang V6, build PCs, fly FPV with head tracking, and study automotive networks (CAN bus, OBD-II) on my own car or a bench rig only.', tags:['2002 Mustang V6','PC builds','FPV drones','CAN bus / OBD-II'], related:['garage','sparrow','sysmon']},
+      {id:'p-numbers', cat:'Pursuits', name:'Odds & Forecasting', status:'Pursuit', glyph:'◈', desc:'I like knowing the real odds: expected value and bankroll math for roulette, writing predictions down before the outcome, and checking afterwards how well calibrated I was.', tags:['Expected value','Bankroll math','Calibration','Personal analytics'], related:['roulette','journal','spending']},
+      {id:'p-ai', cat:'Pursuits', name:'AI Systems Tinkering', status:'Pursuit', glyph:'◬', desc:'Retrieval and evaluation harnesses, local models on my own PC, and minimal agent loops. I care most about measuring whether the thing actually works, not whether it demos well.', tags:['RAG + evals','Local models','Agent loops','CI/CD + IaC'], related:['textrpg','skills','study']},
+      {id:'p-kitchen', cat:'Pursuits', name:'Desserts & Maker Scene', status:'Pursuit', glyph:'❖', desc:'Away from the screen I bake desserts, where precision matters as much as it does in code, and spend weekends at local artisan markets and maker expos around Las Vegas.', tags:['Baking desserts','Artisan markets','Maker expos','Las Vegas'], related:[]},
 
-<script>
-  // Night mode toggle (defaults to system setting, remembers choice).
-  const root = document.documentElement;
-  const toggle = document.querySelector('.theme-toggle');
-  const isDark = () => root.dataset.theme
-    ? root.dataset.theme === 'dark'
-    : matchMedia('(prefers-color-scheme: dark)').matches;
-  const syncLabel = () => toggle.setAttribute('aria-pressed', String(isDark()));
-  syncLabel();
-  toggle.addEventListener('click', () => {
-    const next = isDark() ? 'light' : 'dark';
-    root.dataset.theme = next;
-    try { localStorage.setItem('theme', next); } catch (e) {}
-    syncLabel();
-  });
+      {cat:'Recruiter WIP', name:'Role fit & availability', status:'WIP', desc:'A concise target-role summary for internship and junior software engineering opportunities, with published availability and contact preferences to complete.', tags:['Role target','Resume','Contact'], wip:{goal:'Make role fit scannable in under 30 seconds.', progress:'Profile role, location and Skills CV are present; resume/contact preferences need a final review.', proof:[['Skills CV',PAGES+'skills-cv/'],['Resume PDF',PAGES+'skills-cv/cv.pdf']]}},
+      {cat:'Recruiter WIP', name:'Project case studies', status:'WIP', desc:'Turn selected projects into concise evidence stories covering problem, responsibility, constraints, architecture, trade-offs, validation and outcome.', tags:['Case studies','Problem solving','Architecture'], wip:{goal:'Complete 3 detailed project case studies.', progress:'Project descriptions exist; standardized architecture and outcome sections are still being added.', proof:[['Live portfolio',PAGES],['GitHub profile','https://github.com/Greiye']]}},
+      {cat:'Recruiter WIP', name:'Engineering evidence', status:'WIP', desc:'Improve the proof around source quality: useful READMEs, tests, CI, deployment, change history and maintainable project structure.', tags:['Git','CI','Tests','READMEs'], wip:{goal:'Provide verified engineering evidence for selected projects.', progress:'Several repositories include tests and CI; evidence and README consistency need review project by project.', proof:[['Garage Health source',GH+'garage-health'],['Skills inventory',PAGES+'skills/']]}},
+      {cat:'Recruiter WIP', name:'Quality & operations', status:'WIP', desc:'Add measured accessibility, responsive, performance, privacy and security baselines to selected public projects.', tags:['Accessibility','Performance','Security','Responsive'], wip:{goal:'Publish a repeatable quality checklist and verified baselines.', progress:'Responsive checks are underway; no browser or quality claim should be considered complete until evidence is recorded.', proof:[['Portfolio',PAGES]]}},
+      {cat:'Recruiter WIP', name:'Communication & collaboration', status:'WIP', desc:'Show how work is planned and reviewed through concise architecture notes, decision records, debugging writeups and user-facing documentation.', tags:['Documentation','Code review','Debugging'], wip:{goal:'Publish one architecture note and one debugging writeup.', progress:'The Skills CV process and project notes exist; focused recruiter-facing artifacts are still in progress.', proof:[['Skills CV',PAGES+'skills-cv/']]}},
+      {cat:'Recruiter WIP', name:'Continuous learning', status:'WIP', desc:'Keep a dated, evidence-linked learning plan with current goals, completed gains and the next milestone.', tags:['Learning plan','Evidence','Dated progress'], wip:{goal:'Maintain an explicit current goal and monthly evidence review.', progress:'The Skills CV tracks gained and in-progress skills; a concise current-goal cadence remains to be standardized.', proof:[['Skills CV',PAGES+'skills-cv/'],['Skills inventory',PAGES+'skills/']]}}
+    ];
 
-  // Collapsible groups (Prototypes, Concepts start collapsed).
-  document.querySelectorAll('.group-toggle').forEach(btn => {
-    btn.addEventListener('click', () => {
-      const body = document.getElementById(btn.getAttribute('aria-controls'));
-      const open = btn.getAttribute('aria-expanded') !== 'true';
-      btn.setAttribute('aria-expanded', String(open));
-      body.hidden = !open;
+    // How projects relate: [from, to, label]. Pursuit links are added from each pursuit's `related` list.
+    const relations = [
+      ['lore','compendium','generates'], ['lore','tales','canon'], ['lore','gate','canon'], ['lore','candor','canon'],
+      ['lore','map','canon'], ['lore','town','canon'], ['lore','chart','charted by'], ['lore','mech','canon'], ['lore','lang','canon'],
+      ['map','town','seeded towns'], ['map','compendium','3D map'], ['chart','compendium','lore graph'],
+      ['building','sparrow','building export'], ['chardesign','tales','character module'], ['mech','tales','mech module'],
+      ['lang','tales','language module'], ['parkour','candor','parkour'], ['candor','sparrow','three.js + Rapier'],
+      ['monk','tales','MediaPipe'], ['chardesign','ttrpg','tabletop rolls'], ['textrpg','ttrpg','storytelling'],
+      ['spending','calendar','React'], ['spending','roulette','React'], ['roulette','journal','probability'],
+      ['skills','study','WGU'], ['garage','sparrow','hardware'], ['haven','town','procedural'], ['meditation','monk','body + mind'],
+      ['p-kitchen','p-world','making things']
+    ];
+
+    const catColor = {Artheria:'var(--c-artheria)', Games:'var(--c-games)', Applications:'var(--c-apps)', Prototypes:'var(--c-proto)', Pursuits:'var(--c-pursuit)', 'Recruiter WIP':'#98958d'};
+    const catHex = {Artheria:'#d7ca9b', Games:'#d9826a', Applications:'#7fb2d6', Prototypes:'#9ccf8a', Pursuits:'#c08bd8'};
+    const byId = Object.fromEntries(projects.filter(p => p.id).map(p => [p.id, p]));
+    projects.forEach((p, i) => {
+      p.order = i;
+      if (!p.id) p.id = 'wip-' + p.name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/-$/, '');
+      if (p.repo) p.source = GH + p.repo;
+      (p.related || []).forEach(target => relations.push([p.id, target, 'pursuit']));
     });
-  });
+    projects.forEach(p => { byId[p.id] = p; });
+    const neighbors = id => relations.filter(r => r[0] === id || r[1] === id).map(r => ({project: byId[r[0] === id ? r[1] : r[0]], label: r[2]}));
+    const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 
-  // Card background clips: play only while on screen; still poster if reduced motion is on.
-  const clips = document.querySelectorAll('video.bg');
-  const still = matchMedia('(prefers-reduced-motion: reduce)');
-  const io = 'IntersectionObserver' in window ? new IntersectionObserver(entries => {
-    entries.forEach(e => {
-      if (e.isIntersecting && !still.matches) e.target.play().catch(() => {});
-      else e.target.pause();
-    });
-  }) : null;
-  clips.forEach(v => { if (still.matches) { v.removeAttribute('autoplay'); v.pause(); } if (io) io.observe(v); });
+    const categories = ['All', ...new Set(projects.map(project => project.cat))];
+    let activeCategory = 'All';
+    let activeProject = projects[0];
+    let sortRecent = false;
 
-  // Footer: last updated, from the latest commit (falls back to the page's own date).
-  (() => {
-    const el = document.getElementById('updated');
-    const fmt = d => d.toLocaleDateString(undefined, { year: 'numeric', month: 'short', day: 'numeric' });
-    const fallback = () => { const d = new Date(document.lastModified); if (!isNaN(d)) el.textContent = 'Last updated ' + fmt(d); };
-    fetch('https://api.github.com/repos/Greiye/greiye.github.io/commits?per_page=1')
-      .then(r => r.ok ? r.json() : Promise.reject())
-      .then(([c]) => {
-        const a = document.createElement('a');
-        a.href = c.html_url;
-        a.textContent = c.commit.message.split('\n')[0];
-        el.textContent = 'Last updated ' + fmt(new Date(c.commit.committer.date)) + ' · ';
-        el.append(a);
-      })
-      .catch(fallback);
-  })();
+    const tabsEl = document.getElementById('tabs');
+    const indexEl = document.getElementById('index');
+    const dossierEl = document.getElementById('dossier');
+    const searchEl = document.getElementById('search');
+    document.getElementById('hereCount').textContent = projects.filter(p => p.repo || p.id === 'textrpg').length;
 
-  // Repo stats: public count is live from the GitHub API; private repos can't be counted without a login.
-  (() => {
-    const box = document.getElementById('stats');
-    document.getElementById('st-cards').textContent = document.querySelectorAll('.card').length;
-    fetch('https://api.github.com/users/Greiye')
-      .then(r => r.ok ? r.json() : Promise.reject())
-      .then(u => {
-        if (typeof u.public_repos !== 'number') return;
-        document.getElementById('st-public').textContent = u.public_repos;
-        document.getElementById('st-total').textContent = u.public_repos + Number(box.dataset.private || 0);
-      })
-      .catch(() => {});
-  })();
-
-  // Accordion: one project open at a time.
-  document.querySelectorAll('.toggle').forEach(btn => {
-    btn.addEventListener('click', () => {
-      const card = btn.closest('.card');
-      const opening = !card.classList.contains('open');
-      document.querySelectorAll('.card.open').forEach(c => {
-        c.classList.remove('open');
-        c.querySelector('.toggle').setAttribute('aria-expanded', 'false');
+    // ---------- Dates ----------
+    const fmtDate = iso => new Date(iso).toLocaleDateString('en-US', {month:'short', day:'numeric', year:'numeric'});
+    function ago(iso) {
+      const days = Math.floor((Date.now() - new Date(iso)) / 864e5);
+      if (days < 1) return 'today';
+      if (days === 1) return 'yesterday';
+      if (days < 30) return days + ' days ago';
+      if (days < 365) return Math.floor(days / 30) + ' mo ago';
+      return Math.floor(days / 365) + ' yr ago';
+    }
+    function applyDates(repos) {
+      let changed = false;
+      projects.forEach(p => {
+        const info = p.repo && repos[p.repo.toLowerCase()];
+        if (!info || (p.pushed && p.pushed >= info.pushed)) return;
+        p.pushed = info.pushed; p.created = info.created; changed = true;
       });
-      if (opening) {
-        card.classList.add('open');
-        btn.setAttribute('aria-expanded', 'true');
-      }
+      if (!changed) return;
+      if (sortRecent) renderIndex(false); else updateIndexDates();
+      renderDates();
+    }
+    function updateIndexDates() {
+      indexEl.querySelectorAll('.project-button').forEach(button => {
+        const p = byId[button.dataset.id];
+        const slot = button.querySelector('.edited');
+        if (p.pushed && slot) { slot.textContent = fmtDate(p.pushed); slot.dateTime = p.pushed; }
+      });
+    }
+    function datesHtml(p) {
+      if (p.pushed) return `<span><strong>Last edited</strong><time datetime="${p.pushed}">${fmtDate(p.pushed)}</time> · ${ago(p.pushed)}</span><span><strong>Started</strong><time datetime="${p.created}">${fmtDate(p.created)}</time></span>`;
+      if (p.repo) return `<span><strong>Last edited</strong><a href="${p.source}/commits" target="_blank" rel="noopener" style="color:inherit">see commit history</a></span>`;
+      if (p.id === 'textrpg') return '<span><strong>Last edited</strong>private repository</span>';
+      return '';
+    }
+    function renderDates() {
+      const slot = dossierEl.querySelector('.dates');
+      if (slot) slot.innerHTML = datesHtml(activeProject);
+    }
+    function loadDates() {
+      const lower = map => Object.fromEntries(Object.entries(map).map(([k, v]) => [k.toLowerCase(), v]));
+      try {
+        const cached = JSON.parse(localStorage.getItem('projectDates') || 'null');
+        if (cached) { applyDates(cached.repos); if (Date.now() - cached.at < 6 * 36e5) return; }
+      } catch (e) {}
+      // 1) dates baked into the site by a GitHub Action, 2) live from the GitHub API
+      fetch('project-dates.json').then(r => r.ok ? r.json() : null).then(d => d && applyDates(lower(d.repos))).catch(() => {});
+      fetch('https://api.github.com/users/Greiye/repos?per_page=100&sort=pushed').then(r => r.ok ? r.json() : null).then(list => {
+        if (!Array.isArray(list)) return;
+        const repos = {};
+        list.forEach(r => { repos[r.name.toLowerCase()] = {pushed: r.pushed_at, created: r.created_at}; });
+        applyDates(repos);
+        const site = repos['greiye.github.io'];
+        if (site) document.getElementById('siteUpdated').textContent = 'Page last edited ' + fmtDate(site.pushed);
+        if (list.length < 100) countUp(document.getElementById('publicCount'), list.length);
+        try { localStorage.setItem('projectDates', JSON.stringify({at: Date.now(), repos})); } catch (e) {}
+      }).catch(() => {});
+    }
+
+    // ---------- Index + dossier ----------
+    function visibleProjects() {
+      const query = searchEl.value.trim().toLowerCase();
+      const list = projects.filter(project =>
+        (activeCategory === 'All' || project.cat === activeCategory) &&
+        (!query || [project.name, project.desc, project.status, project.cat, ...project.tags].join(' ').toLowerCase().includes(query))
+      );
+      if (sortRecent) list.sort((a, b) => (b.pushed || '').localeCompare(a.pushed || '') || a.order - b.order);
+      return list;
+    }
+
+    function renderTabs() {
+      tabsEl.innerHTML = categories.map(category =>
+        `<button class="tab ${category === activeCategory ? 'active' : ''}" type="button" data-category="${category}">${category}</button>`
+      ).join('');
+      tabsEl.querySelectorAll('.tab').forEach(tab => tab.addEventListener('click', () => {
+        activeCategory = tab.dataset.category;
+        renderTabs();
+        renderIndex(true);
+        const matches = visibleProjects();
+        if (matches.length && !matches.includes(activeProject)) selectProject(matches[0]);
+      }));
+    }
+
+    let clipObserver = null;
+    function renderIndex(animate) {
+      const matches = visibleProjects();
+      indexEl.classList.toggle('stagger', !!animate);
+      indexEl.innerHTML = matches.length ? matches.map((project, i) => `
+        <button class="project-button ${project === activeProject ? 'active' : ''} ${project.motion ? 'has-motion' : ''}" type="button" data-id="${project.id}" style="--i:${i};--dot:${catColor[project.cat]}">
+          ${project.motion ? `<video class="project-bg" src="${project.motion}" poster="${project.poster}" muted loop playsinline preload="metadata" aria-hidden="true"></video>` : ''}
+          <span><i class="dot"></i>${project.name}</span>
+          <span class="meta"><span class="status">${project.status}</span>${project.repo ? `<time class="edited" ${project.pushed ? `datetime="${project.pushed}"` : ''}>${project.pushed ? fmtDate(project.pushed) : ''}</time>` : ''}</span>
+        </button>`).join('') : '<div class="empty">No projects match this view.</div>';
+
+      if (clipObserver) clipObserver.disconnect();
+      const clips = indexEl.querySelectorAll('video.project-bg');
+      if (reducedMotion.matches) return;
+      clipObserver = 'IntersectionObserver' in window ? new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) entry.target.play().catch(() => {});
+          else entry.target.pause();
+        });
+      }) : null;
+      clips.forEach(video => {
+        if (clipObserver) clipObserver.observe(video);
+        else video.play().catch(() => {});
+      });
+    }
+
+    indexEl.addEventListener('click', event => {
+      const button = event.target.closest('.project-button');
+      if (button) selectProject(byId[button.dataset.id]);
     });
-  });
-</script>
-<script src="broken.js" defer></script>
+
+    function selectProject(project, opts = {}) {
+      if (!project) return;
+      if (!visibleProjects().includes(project)) {
+        activeCategory = 'All';
+        searchEl.value = '';
+        activeProject = project;
+        renderTabs();
+        renderIndex(true);
+      }
+      activeProject = project;
+      const positions = ['20% 35%', '50% 20%', '80% 40%', '35% 70%', '70% 65%'];
+      dossierEl.style.setProperty('--project-position', positions[project.order % positions.length]);
+      const color = catColor[project.cat];
+      const wipPanel = project.wip ? `
+        <div class="wip-panel">
+          <div><strong>Goal</strong><span>${project.wip.goal}</span></div>
+          <div class="wip-progress"><strong>Current progress</strong><span>${project.wip.progress}</span></div>
+          ${project.wip.proof ? `<div class="wip-progress"><strong>Evidence</strong><span>${project.wip.proof.map(([label, url]) => `<a class="action secondary" href="${url}" target="_blank" rel="noopener">${label}</a>`).join(' ')}</span></div>` : ''}
+        </div>` : '';
+      const links = neighbors(project.id);
+      const related = links.length ? `
+        <div class="related"><strong>${project.cat === 'Pursuits' ? 'Shows up in' : 'Connected to'}</strong>
+          <div class="related-list">${links.map(({project: other, label}) => `<button class="chip" type="button" data-go="${other.id}" style="--dot:${catColor[other.cat]}">${other.name}${label === 'pursuit' ? '' : `<small>${label}</small>`}</button>`).join('')}</div>
+        </div>` : '';
+      const dates = datesHtml(project);
+      const mark = project.qr
+        ? `<img class="project-qr qr-popout" src="${project.qr}" data-full="${project.qr}" data-title="${project.name}" alt="${project.name} QR code" />`
+        : `<div class="sigil" style="--sigil:${color}" aria-hidden="true">${project.glyph || project.name[0]}</div>`;
+      dossierEl.classList.remove('swap');
+      dossierEl.innerHTML = `
+        <div class="dossier-head">
+          ${mark}
+          <div><p class="eyebrow">${project.cat}</p><h2>${project.name}</h2></div>
+          <span class="status-chip">${project.status}</span>
+        </div>
+        <div class="dossier-body">
+          <div>
+            <p class="description">${project.desc}</p>
+            <ul class="tags">${project.tags.map((tag, i) => `<li style="--i:${i}">${tag}</li>`).join('')}</ul>
+            ${wipPanel}
+            ${dates ? `<div class="dates">${dates}</div>` : ''}
+            ${related}
+            <div class="actions">
+              ${project.live ? `<a class="action" style="--i:0" href="${project.live}" target="_blank" rel="noopener">Enter project</a>` : ''}
+              ${project.source ? `<a class="action ${project.live ? 'secondary' : ''}" style="--i:1" href="${project.source}" target="_blank" rel="noopener">Source code</a>` : ''}
+              ${project.id.startsWith('wip-') ? '' : `<button class="action secondary" style="--i:2;cursor:pointer" type="button" data-map>Show on map</button>`}
+            </div>
+          </div>
+        </div>
+        <div class="dossier-foot"><span>${project.cat} archive</span><span>↑/↓ browse · G map · / search</span></div>`;
+      void dossierEl.offsetWidth;
+      dossierEl.classList.add('swap');
+
+      indexEl.querySelectorAll('.project-button').forEach(button => {
+        const on = button.dataset.id === project.id;
+        button.classList.toggle('active', on);
+        if (on && opts.scroll !== false) button.scrollIntoView({block: 'nearest'});
+      });
+      if (!opts.silent) history.replaceState(null, '', '#' + project.id);
+      graph.focus(project);
+    }
+
+    dossierEl.addEventListener('click', event => {
+      const chip = event.target.closest('[data-go]');
+      if (chip) return selectProject(byId[chip.dataset.go]);
+      if (event.target.closest('[data-map]')) graph.toggle(true);
+    });
+
+    searchEl.addEventListener('input', () => renderIndex(true));
+
+    const sortBtn = document.getElementById('sort');
+    sortBtn.addEventListener('click', () => {
+      sortRecent = !sortRecent;
+      sortBtn.setAttribute('aria-pressed', sortRecent);
+      renderIndex(true);
+    });
+
+    // ---------- QR modal ----------
+    const qrModal = document.getElementById('qrModal');
+    const qrModalImage = document.getElementById('qrModalImage');
+    const qrModalTitle = document.getElementById('qrModalTitle');
+
+    function openQr(element) {
+      qrModalImage.src = element.dataset.full || element.src;
+      qrModalTitle.textContent = element.dataset.title || 'Michael Go · Portfolio';
+      if (typeof qrModal.showModal === 'function') qrModal.showModal();
+      else qrModal.setAttribute('open', '');
+    }
+
+    document.addEventListener('click', event => {
+      const qr = event.target.closest('.qr-popout');
+      if (qr) openQr(qr);
+    });
+    document.getElementById('qrModalClose').addEventListener('click', () => qrModal.close());
+    qrModal.addEventListener('click', event => {
+      if (event.target === qrModal) qrModal.close();
+    });
+
+    document.getElementById('random').addEventListener('click', () => {
+      const matches = visibleProjects();
+      if (!matches.length) return;
+      const choices = matches.filter(project => project !== activeProject);
+      const pool = choices.length ? choices : matches;
+      selectProject(pool[Math.floor(Math.random() * pool.length)]);
+    });
+
+    document.addEventListener('keydown', event => {
+      if (event.target.matches('input')) { if (event.key === 'Escape') event.target.blur(); return; }
+      if (event.ctrlKey || event.metaKey || event.altKey) return;
+      if (event.key === 'g' || event.key === 'G') return graph.toggle();
+      if (event.key === '/') { event.preventDefault(); return searchEl.focus(); }
+      if (event.key === 'Escape' && graph.isOpen()) return graph.toggle(false);
+      if (!['ArrowDown', 'ArrowUp'].includes(event.key)) return;
+      const matches = visibleProjects();
+      if (!matches.length) return;
+      event.preventDefault();
+      const index = matches.indexOf(activeProject);
+      const next = event.key === 'ArrowDown'
+        ? (index + 1) % matches.length
+        : (index <= 0 ? matches.length - 1 : index - 1);
+      selectProject(matches[next]);
+    });
+
+    // ---------- Header motion ----------
+    function countUp(el, target) {
+      if (reducedMotion.matches) { el.textContent = target; return; }
+      const start = performance.now();
+      (function step(now) {
+        const t = Math.min(1, (now - start) / 900);
+        el.textContent = Math.round(target * (1 - Math.pow(1 - t, 3)));
+        if (t < 1) requestAnimationFrame(step);
+      })(start);
+    }
+    document.querySelectorAll('[data-count]').forEach(el => countUp(el, +el.dataset.count));
+
+    const offDuty = ['worldbuilding Artheria', 'running D&D and Daggerheart tables', 'training MMA', 'wrenching on a 2002 Mustang V6', 'flying FPV drones', 'baking desserts', 'writing fiction, drawing and painting', 'building in Valheim and Vintage Story', 'working out the real odds', 'wandering maker markets in Las Vegas'];
+    const offEl = document.getElementById('offduty');
+    let offIndex = 0;
+    if (!reducedMotion.matches) setInterval(() => {
+      offEl.classList.add('out');
+      setTimeout(() => { offEl.textContent = offDuty[++offIndex % offDuty.length]; offEl.classList.remove('out'); }, 450);
+    }, 3200);
+
+    // ---------- Drifting embers background ----------
+    (function sky() {
+      const canvas = document.getElementById('sky');
+      const ctx = canvas.getContext('2d');
+      let w, h, motes = [];
+      function resize() {
+        const dpr = Math.min(devicePixelRatio || 1, 2);
+        w = innerWidth; h = innerHeight;
+        canvas.width = w * dpr; canvas.height = h * dpr;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        const count = Math.round(Math.min(90, w * h / 16000));
+        motes = Array.from({length: count}, () => ({x: Math.random() * w, y: Math.random() * h, r: .5 + Math.random() * 1.6, vy: .05 + Math.random() * .22, vx: (Math.random() - .5) * .12, p: Math.random() * 6.28, gold: Math.random() < .55}));
+      }
+      function draw(time) {
+        ctx.clearRect(0, 0, w, h);
+        for (const m of motes) {
+          m.y -= m.vy; m.x += m.vx + Math.sin(time / 2400 + m.p) * .08;
+          if (m.y < -4) { m.y = h + 4; m.x = Math.random() * w; }
+          const a = .18 + .32 * (.5 + .5 * Math.sin(time / 900 + m.p));
+          ctx.fillStyle = m.gold ? `rgba(215,202,155,${a})` : `rgba(216,212,202,${a * .7})`;
+          ctx.beginPath(); ctx.arc(m.x, m.y, m.r, 0, 6.28); ctx.fill();
+        }
+        if (!reducedMotion.matches && !document.hidden) requestAnimationFrame(draw);
+      }
+      addEventListener('resize', resize);
+      document.addEventListener('visibilitychange', () => { if (!document.hidden) requestAnimationFrame(draw); });
+      resize();
+      requestAnimationFrame(draw);
+    })();
+
+    // ---------- Relation map (force-directed graph in a toggleable window) ----------
+    const graph = (() => {
+      const win = document.getElementById('graphWindow');
+      const head = document.getElementById('graphHead');
+      const canvas = document.getElementById('graphCanvas');
+      const toggleBtn = document.getElementById('graphToggle');
+      const pursuitsBox = document.getElementById('graphPursuits');
+      const ctx = canvas.getContext('2d');
+      let nodes = [], links = [], W = 0, H = 0, k = 1, tx = 0, ty = 0;
+      let open = false, alpha = 1, hover = null, dragNode = null, pan = null, moved = false, autoFit = true, raf = 0;
+
+      document.getElementById('graphLegend').innerHTML = Object.entries(catHex).map(([cat, color]) => `<span><i style="--dot:${color}"></i>${cat}</span>`).join('') + '<span class="hint">Hover or zoom for names · drag · click a node</span>';
+
+      function build() {
+        const old = Object.fromEntries(nodes.map(n => [n.p.id, n]));
+        const shown = projects.filter(p => !p.wip && (pursuitsBox.checked || p.cat !== 'Pursuits'));
+        nodes = shown.map((p, i) => old[p.id] || {p, x: Math.cos(i * 2.4) * (20 + i * 3), y: Math.sin(i * 2.4) * (20 + i * 3), vx: 0, vy: 0});
+        const map = Object.fromEntries(nodes.map(n => [n.p.id, n]));
+        links = relations.filter(r => map[r[0]] && map[r[1]]).map(r => ({a: map[r[0]], b: map[r[1]], label: r[2]}));
+        nodes.forEach(n => { n.deg = links.filter(l => l.a === n || l.b === n).length; n.r = (n.p.cat === 'Pursuits' ? 8 : 5) + Math.min(7, n.deg * .8); });
+        alpha = 1; autoFit = true;
+      }
+
+      function tick() {
+        if (alpha < .005) return;
+        for (let i = 0; i < nodes.length; i++) {
+          const a = nodes[i];
+          for (let j = i + 1; j < nodes.length; j++) {
+            const b = nodes[j];
+            let dx = a.x - b.x, dy = a.y - b.y;
+            const d2 = dx * dx + dy * dy + 1;
+            const f = 11000 / d2 * alpha, d = Math.sqrt(d2);
+            dx = dx / d * f; dy = dy / d * f;
+            a.vx += dx; a.vy += dy; b.vx -= dx; b.vy -= dy;
+          }
+          a.vx -= a.x * .004 * alpha; a.vy -= a.y * .007 * alpha;
+        }
+        for (const l of links) {
+          const dx = l.b.x - l.a.x, dy = l.b.y - l.a.y;
+          const d = Math.sqrt(dx * dx + dy * dy) || 1;
+          const f = (d - 140) * .03 * alpha;
+          const fx = dx / d * f, fy = dy / d * f;
+          l.a.vx += fx; l.a.vy += fy; l.b.vx -= fx; l.b.vy -= fy;
+        }
+        for (const n of nodes) {
+          if (n === dragNode) { n.vx = n.vy = 0; continue; }
+          n.vx *= .8; n.vy *= .8; n.x += n.vx; n.y += n.vy;
+        }
+        alpha *= .992;
+      }
+
+      function fit() {
+        if (!nodes.length || !W) return;
+        let x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity;
+        nodes.forEach(n => { x0 = Math.min(x0, n.x); x1 = Math.max(x1, n.x); y0 = Math.min(y0, n.y); y1 = Math.max(y1, n.y); });
+        const target = Math.min(1.6, (W - 120) / Math.max(60, x1 - x0), (H - 70) / Math.max(60, y1 - y0));
+        const ease = reducedMotion.matches ? 1 : .12;
+        k += (Math.max(.2, target) - k) * ease;
+        tx += (-(x0 + x1) / 2 * k - tx) * ease;
+        ty += (-(y0 + y1) / 2 * k - 6 - ty) * ease;
+      }
+
+      const sx = n => W / 2 + tx + n.x * k;
+      const sy = n => H / 2 + ty + n.y * k;
+
+      function draw(time) {
+        raf = 0;
+        if (!open) return;
+        for (let i = 0; i < (reducedMotion.matches ? 60 : 2); i++) tick();
+        if (autoFit) fit();
+        ctx.clearRect(0, 0, W, H);
+        const active = nodes.find(n => n.p === activeProject);
+        const focus = hover || active;
+        const near = new Set(focus ? [focus] : []);
+        const crowded = k < .95;
+        if (focus) links.forEach(l => { if (l.a === focus) near.add(l.b); if (l.b === focus) near.add(l.a); });
+
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        links.forEach((l, i) => {
+          const lit = focus && (l.a === focus || l.b === focus);
+          const ax = sx(l.a), ay = sy(l.a), bx = sx(l.b), by = sy(l.b);
+          const color = l.label === 'pursuit' ? '192,139,216' : '215,202,155';
+          ctx.strokeStyle = lit ? `rgba(${color},.75)` : `rgba(226,222,210,${hover ? .06 : .15})`;
+          ctx.lineWidth = lit ? 1.3 : 1;
+          ctx.beginPath(); ctx.moveTo(ax, ay); ctx.lineTo(bx, by); ctx.stroke();
+          if (!lit) return;
+          if (!reducedMotion.matches) {
+            const t = (time / 1800 + i * .137) % 1;
+            const from = l.a === focus ? [ax, ay, bx, by] : [bx, by, ax, ay];
+            ctx.fillStyle = `rgba(${color},1)`;
+            ctx.beginPath(); ctx.arc(from[0] + (from[2] - from[0]) * t, from[1] + (from[3] - from[1]) * t, 2.2, 0, 6.28); ctx.fill();
+          }
+          if (l.label !== 'pursuit') {
+            ctx.font = '11px Oswald, sans-serif';
+            const mx = (ax + bx) / 2, my = (ay + by) / 2, tw = ctx.measureText(l.label).width;
+            ctx.fillStyle = 'rgba(17,19,21,.85)';
+            ctx.fillRect(mx - tw / 2 - 4, my - 8, tw + 8, 16);
+            ctx.fillStyle = `rgba(${color},1)`;
+            ctx.fillText(l.label, mx, my + 1);
+          }
+        });
+
+        const shrink = Math.max(.5, Math.min(1, k));
+        const labels = [];
+        nodes.forEach(n => {
+          const x = sx(n), y = sy(n), color = catHex[n.p.cat], dim = hover && !near.has(n), r = n.r * shrink;
+          ctx.globalAlpha = dim ? .2 : 1;
+          ctx.fillStyle = '#8a8780';
+          ctx.beginPath(); ctx.arc(x, y, r, 0, 6.28); ctx.fill();
+          ctx.strokeStyle = color; ctx.lineWidth = 2;
+          const spin = reducedMotion.matches ? 0 : time / 2600 + n.p.order;
+          ctx.beginPath(); ctx.arc(x, y, r + 3.5, spin, spin + 4.6); ctx.stroke();
+          if (n === active) {
+            const pulse = reducedMotion.matches ? 0 : Math.sin(time / 420) * 1.6;
+            ctx.strokeStyle = '#f0b93a'; ctx.lineWidth = 3;
+            ctx.beginPath(); ctx.arc(x, y, r + 8 + pulse, 0, 6.28); ctx.stroke();
+          }
+          ctx.globalAlpha = 1;
+          if (near.has(n) || !crowded || (n.deg >= 5 && k >= .6)) labels.push([n, x, y + r + 16, dim]);
+        });
+        labels.forEach(([n, x, y, dim]) => {
+          const strong = n === active || n === hover;
+          ctx.globalAlpha = dim ? .2 : 1;
+          ctx.font = (strong ? '500 13px' : '12px') + ' Oswald, sans-serif';
+          ctx.lineWidth = 3; ctx.strokeStyle = 'rgba(17,19,21,.9)';
+          ctx.strokeText(n.p.name, x, y);
+          ctx.fillStyle = strong ? '#fff' : '#d8d4ca';
+          ctx.fillText(n.p.name, x, y);
+          ctx.globalAlpha = 1;
+        });
+        schedule();
+      }
+      function schedule() { if (open && !raf && !document.hidden) raf = requestAnimationFrame(draw); }
+      document.addEventListener('visibilitychange', schedule);
+
+      function resize() {
+        const rect = canvas.getBoundingClientRect();
+        if (!rect.width) return;
+        const dpr = Math.min(devicePixelRatio || 1, 2);
+        W = rect.width; H = rect.height;
+        canvas.width = W * dpr; canvas.height = H * dpr;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+      if ('ResizeObserver' in window) new ResizeObserver(resize).observe(canvas);
+
+      function hit(event) {
+        const rect = canvas.getBoundingClientRect();
+        const px = event.clientX - rect.left, py = event.clientY - rect.top;
+        let best = null, bestD = Infinity;
+        nodes.forEach(n => {
+          const d = Math.hypot(sx(n) - px, sy(n) - py);
+          if (d < n.r + 12 && d < bestD) { best = n; bestD = d; }
+        });
+        return {node: best, px, py};
+      }
+      canvas.addEventListener('pointerdown', event => {
+        const {node} = hit(event);
+        moved = false;
+        canvas.setPointerCapture(event.pointerId);
+        if (node) dragNode = node; else pan = {x: event.clientX - tx, y: event.clientY - ty};
+      });
+      canvas.addEventListener('pointermove', event => {
+        const {node, px, py} = hit(event);
+        if (dragNode) {
+          moved = true; autoFit = false; alpha = Math.max(alpha, .35);
+          dragNode.x = (px - W / 2 - tx) / k; dragNode.y = (py - H / 2 - ty) / k;
+        } else if (pan) {
+          moved = true; autoFit = false;
+          tx = event.clientX - pan.x; ty = event.clientY - pan.y;
+        } else {
+          hover = node;
+          canvas.style.cursor = node ? 'pointer' : 'grab';
+        }
+      });
+      const release = () => {
+        if (dragNode && !moved) selectProject(dragNode.p);
+        dragNode = pan = null;
+      };
+      canvas.addEventListener('pointerup', release);
+      canvas.addEventListener('pointercancel', () => { dragNode = pan = null; });
+      canvas.addEventListener('pointerleave', () => { hover = null; });
+      canvas.addEventListener('wheel', event => {
+        event.preventDefault();
+        const {px, py} = hit(event);
+        const next = Math.max(.25, Math.min(3, k * (event.deltaY < 0 ? 1.12 : 1 / 1.12)));
+        tx = px - W / 2 - (px - W / 2 - tx) * next / k;
+        ty = py - H / 2 - (py - H / 2 - ty) * next / k;
+        k = next; autoFit = false;
+      }, {passive: false});
+
+      // drag the window by its header
+      let winDrag = null;
+      head.addEventListener('pointerdown', event => {
+        if (event.target.closest('button, label, input') || matchMedia('(max-width: 720px)').matches) return;
+        const rect = win.getBoundingClientRect();
+        winDrag = {dx: event.clientX - rect.left, dy: event.clientY - rect.top};
+        head.setPointerCapture(event.pointerId);
+      });
+      head.addEventListener('pointermove', event => {
+        if (!winDrag) return;
+        const rect = win.getBoundingClientRect();
+        win.style.left = Math.max(0, Math.min(innerWidth - rect.width, event.clientX - winDrag.dx)) + 'px';
+        win.style.top = Math.max(0, Math.min(innerHeight - 40, event.clientY - winDrag.dy)) + 'px';
+        win.style.right = win.style.bottom = 'auto';
+      });
+      head.addEventListener('pointerup', () => { winDrag = null; });
+
+      function toggle(force) {
+        open = typeof force === 'boolean' ? force : !open;
+        win.classList.toggle('open', open);
+        win.setAttribute('aria-hidden', !open);
+        toggleBtn.setAttribute('aria-pressed', open);
+        toggleBtn.textContent = open ? 'Hide map' : 'Relation map';
+        if (open) { if (!nodes.length) build(); resize(); schedule(); }
+      }
+      toggleBtn.addEventListener('click', () => toggle());
+      document.getElementById('graphClose').addEventListener('click', () => toggle(false));
+      document.getElementById('graphFit').addEventListener('click', () => { autoFit = true; });
+      pursuitsBox.addEventListener('change', build);
+
+      return {
+        toggle,
+        isOpen: () => open,
+        focus(project) {
+          if (project.cat === 'Pursuits' && !pursuitsBox.checked) { pursuitsBox.checked = true; if (nodes.length) build(); }
+        }
+      };
+    })();
+
+    renderTabs();
+    renderIndex(true);
+    selectProject(byId[location.hash.slice(1)] || projects[0], {silent: true, scroll: false});
+    loadDates();
+  </script>
 </body>
 </html>

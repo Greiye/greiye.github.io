@@ -1,0 +1,977 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Michael Go · Software Engineering Student &amp; AI-Directed App Developer</title>
+  <meta name="description" content="Michael Go, Software Engineering student at WGU in Las Vegas, with experience directing AI coding agents: requirements, architecture, code review and device testing for live web apps, 3D browser games and tools built with JavaScript, TypeScript and three.js.">
+  <meta name="author" content="Michael Go">
+  
+  <meta name="robots" content="noindex">
+  <link rel="canonical" href="https://greiye.github.io/">
+  <link rel="alternate" type="text/markdown" href="https://greiye.github.io/llms.txt" title="Plain-text profile for AI assistants">
+  <link rel="alternate" type="application/json" href="https://greiye.github.io/resume.json" title="Machine-readable resume (JSON Resume)">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://greiye.github.io/">
+  <meta property="og:title" content="Michael Go · Software Engineering Student &amp; AI-Directed App Developer">
+  <meta property="og:description" content="Experience directing AI coding agents. Live web apps, 3D browser games and tools. WGU Software Engineering student in Las Vegas.">
+  <meta property="og:image" content="https://greiye.github.io/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Michael Go Software Projects, with a QR code for greiye.github.io">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="MGoLogo.png">
+  <script>
+    try { var t = localStorage.getItem('theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;700&family=Playfair+Display:wght@800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #ffffff;
+      --ink: #1d1d1f;
+      --muted: #555;
+      --btn: #4a7e4a;        /* fallback button colour */
+      --accent: #242424;     /* side border colour */
+      --panel: #f4f6fb;
+      --shadow: 8px;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) { --bg:#121214; --ink:#f2f2f2; --muted:#b5b5b5; --panel:#1d1f26; }
+    }
+    :root[data-theme="dark"] { --bg:#121214; --ink:#f2f2f2; --muted:#b5b5b5; --panel:#1d1f26; }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Open Sans", system-ui, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    /* translucent photo background (fixed layer; works on iOS unlike background-attachment:fixed) */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      background: url('background.webp') center 30% / cover no-repeat;
+      opacity: var(--bg-opacity, 0.22);
+      pointer-events: none;
+    }
+    :root { --bg-opacity: 0.22; }
+    @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg-opacity: 0.1; } }
+    :root[data-theme="dark"] { --bg-opacity: 0.1; }
+    body { position: relative; isolation: isolate; min-height: 100vh; }
+    main {
+      width: 100%;
+      max-width: 560px;
+      margin: 0 auto;
+      padding: clamp(32px, 8vw, 64px) 16px 64px;
+    }
+    .tagline { text-align: center; color: var(--muted); font-size: .95rem; line-height: 1.5; margin: calc(-1 * clamp(12px, 4vw, 28px)) auto clamp(24px, 6vw, 36px); max-width: 30em; }
+    .stats { list-style: none; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; padding: 0; margin: calc(-1 * clamp(10px, 3vw, 22px)) auto clamp(24px, 6vw, 36px); }
+    .stats li { display: flex; flex-direction: column; align-items: center; min-width: 92px; padding: 8px 14px; border: 2px solid var(--ink); background: var(--bg); box-shadow: 3px 3px 0 var(--accent); }
+    .stats b { font: 800 1.35rem/1.1 "Playfair Display", Georgia, serif; }
+    .stats span { font-size: .68rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+    .stats a { color: inherit; text-decoration: none; display: contents; }
+    @media (max-width: 480px) { .stats { gap: 8px; } .stats li { min-width: 0; padding: 7px 9px; } .stats span { font-size: .6rem; letter-spacing: .08em; } }
+    .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+    h1 {
+      font-family: "Playfair Display", Georgia, serif;
+      font-weight: 800;
+      font-size: clamp(2.2rem, 8vw, 3rem);
+      text-align: center;
+      margin: 0 0 clamp(24px, 6vw, 40px);
+      letter-spacing: -0.01em;
+    }
+
+    .page-qr {
+      display: block;
+      width: min(100%, 360px); min-width: 300px; height: auto; aspect-ratio: 1;
+      margin: 0 auto clamp(32px, 7vw, 48px);
+      background: #fff; padding: 6px;
+      image-rendering: pixelated;
+      box-shadow: 4px 4px 0 var(--accent);
+    }
+
+    /* ---------- groups ---------- */
+    .group { margin-bottom: 40px; }
+    .group h2 {
+      font-size: 0.8rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      margin: 0 0 6px;
+    }
+    .group p.desc {
+      margin: 0 0 18px;
+      color: var(--muted);
+      font-size: 0.95rem;
+      line-height: 1.5;
+    }
+    .links { list-style: none; margin: 0; padding: 0 var(--shadow) 0 0; display: grid; gap: 18px; }
+    /* desktop: wider page, project cards in 3 columns */
+    @media (min-width: 1024px) {
+      main { max-width: 1240px; }
+      .links { grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: start; gap: 22px; }
+      .group p.desc { max-width: 60em; }
+    }
+
+    /* ---------- project card ---------- */
+    .card {
+      box-shadow: var(--shadow) var(--shadow) 0 var(--accent);   /* yellow side border */
+      transition: transform .2s ease, box-shadow .2s ease;
+    }
+    .card:hover { transform: translate(-2px,-2px); box-shadow: calc(var(--shadow) + 2px) calc(var(--shadow) + 2px) 0 var(--accent); }
+
+    .toggle {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      min-height: clamp(64px, 16vw, 84px);
+      padding: 14px 44px;
+      border: 0;
+      cursor: pointer;
+      color: #fff;
+      font: 700 clamp(0.85rem, 3.6vw, 1rem)/1.35 "Open Sans", sans-serif;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      text-align: center;
+      background-color: var(--btn);
+      background-image:
+        linear-gradient(rgba(20,28,60,.55), rgba(20,28,60,.55)),
+        var(--img, none);
+      background-size: cover;
+      background-position: var(--pos, center);
+      text-shadow: 0 1px 3px rgba(0,0,0,.45);
+    }
+    .has-video .toggle { background-image: none; isolation: isolate; overflow: hidden; }
+    .toggle .bg {
+      position: absolute; inset: 0; z-index: -2;
+      width: 100%; height: 100%; object-fit: cover;
+      pointer-events: none;
+    }
+    .toggle .bg.light { filter: brightness(.55) saturate(1.2); }
+    .has-video .toggle::after {
+      content: ""; position: absolute; inset: 0; z-index: -1;
+      background: rgba(20,28,60,.5);
+    }
+    .toggle:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+    .toggle .chev {
+      position: absolute; right: 18px; top: 50%;
+      width: 10px; height: 10px;
+      border-right: 2px solid #fff; border-bottom: 2px solid #fff;
+      transform: translateY(-70%) rotate(45deg);
+      transition: transform .3s ease;
+    }
+    .toggle[aria-expanded="true"] .chev { transform: translateY(-30%) rotate(-135deg); }
+
+    /* expanding drawer (animates height via grid rows) */
+    .drawer {
+      display: grid;
+      grid-template-rows: 0fr;
+      background: var(--panel);
+      transition: grid-template-rows .4s ease;
+    }
+    .drawer > div { overflow: hidden; }
+    .card.open .drawer { grid-template-rows: 1fr; }
+    .drawer-inner {
+      display: flex; flex-direction: column; align-items: center; gap: 14px;
+      padding: 22px 16px 24px;
+      opacity: 0; transform: translateY(-8px);
+      transition: opacity .3s ease, transform .3s ease;
+    }
+    .card.open .drawer-inner { opacity: 1; transform: none; transition-delay: .12s; }
+    .drawer img {
+      display: block;
+      width: 100%; height: auto; aspect-ratio: 1;
+      object-fit: fill;
+      background: #fff; padding: 6px;
+      image-rendering: pixelated;
+    }
+    @media (min-width: 1024px) {
+      .drawer img { width: min(100%, 420px); }
+    }
+    .details { width: 100%; text-align: left; }
+    .details p { margin: 0 0 10px; font-size: .95rem; line-height: 1.55; }
+    .tags { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+    .tags li {
+      font-size: .7rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase;
+      padding: 4px 9px; border: 1.5px solid var(--ink); border-radius: 999px;
+    }
+    .wip { text-align: center; }
+    .wip .badge {
+      display: inline-block; margin-bottom: 10px;
+      font-size: .7rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase;
+      padding: 4px 10px; background: var(--ink); color: var(--bg);
+    }
+    .wip p { margin: 0; font-size: 1rem; line-height: 1.5; }
+    .wip p + p { color: var(--muted); font-size: .9rem; }
+    .group-toggle {
+      all: unset; cursor: pointer;
+      display: inline-flex; align-items: center; gap: 10px;
+      font: inherit; letter-spacing: inherit; text-transform: inherit;
+    }
+    .group-toggle:focus-visible { outline: 3px solid var(--ink); outline-offset: 4px; }
+    .group-toggle .count { color: var(--muted); }
+    .group-toggle .chev {
+      width: 7px; height: 7px;
+      border-right: 2px solid currentColor; border-bottom: 2px solid currentColor;
+      transform: translateY(-2px) rotate(45deg);
+      transition: transform .3s ease;
+    }
+    .group-toggle[aria-expanded="true"] .chev { transform: translateY(1px) rotate(-135deg); }
+    .group-body { margin-top: 6px; }
+    .about { text-align: center; }
+    .about .desc { margin-bottom: 14px; }
+    .social { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+    .social a {
+      display: inline-block; padding: 8px 16px;
+      border: 2px solid var(--ink); color: var(--ink); background: var(--bg);
+      font-weight: 700; font-size: .8rem; letter-spacing: .1em; text-transform: uppercase; text-decoration: none;
+      box-shadow: 3px 3px 0 var(--accent);
+    }
+    .social a:hover { transform: translate(-1px,-1px); }
+    .group-body[hidden] { display: none; }
+    .wip .more { display: inline-block; margin-top: 12px; color: var(--ink); font-weight: 700; font-size: .9rem; }
+    .enter {
+      display: inline-block;
+      padding: 10px 22px;
+      background: var(--ink); color: var(--bg);
+      text-decoration: none;
+      font-weight: 700; font-size: .85rem;
+      letter-spacing: .14em; text-transform: uppercase;
+      box-shadow: 4px 4px 0 var(--accent);
+    }
+    .enter:hover { transform: translate(-1px,-1px); }
+    .actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+    .source {
+      display: inline-block;
+      padding: 8px 20px;
+      border: 2px solid var(--ink); color: var(--ink); background: var(--bg);
+      text-decoration: none;
+      font-weight: 700; font-size: .85rem;
+      letter-spacing: .14em; text-transform: uppercase;
+      box-shadow: 4px 4px 0 var(--accent);
+    }
+    .source:hover { transform: translate(-1px,-1px); }
+    @media (max-width: 480px) {
+      .actions { gap: 10px; flex-wrap: nowrap; }
+      .actions .enter { padding: 10px 12px; }
+      .actions .source { padding: 8px 10px; }
+      .actions a { font-size: .74rem; letter-spacing: .08em; white-space: nowrap; }
+    }
+
+    .theme-toggle {
+      position: fixed; top: 14px; right: 14px; z-index: 10;
+      width: 44px; height: 44px;
+      display: grid; place-items: center;
+      border: 2px solid var(--ink); border-radius: 50%;
+      background: var(--bg); color: var(--ink);
+      cursor: pointer;
+      box-shadow: 3px 3px 0 var(--accent);
+      transition: transform .2s ease;
+    }
+    .theme-toggle:hover { transform: rotate(-15deg); }
+    .theme-toggle:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+    .theme-toggle svg { width: 20px; height: 20px; }
+    .theme-toggle .sun { display: none; }
+    :root[data-theme="dark"] .theme-toggle .sun { display: block; }
+    :root[data-theme="dark"] .theme-toggle .moon { display: none; }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) .theme-toggle .sun { display: block; }
+      :root:not([data-theme="light"]) .theme-toggle .moon { display: none; }
+    }
+    body, .drawer, .enter, .source, .theme-toggle { transition: background-color .3s ease, color .3s ease; }
+
+    footer { text-align: center; font-size: .8rem; color: var(--muted); }
+    footer a { color: inherit; }
+    footer .updated { display: block; margin-top: 6px; }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition: none !important; }
+    }
+  </style>
+  <link rel="stylesheet" href="broken.css">
+  <script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebSite",
+   "@id": "https://greiye.github.io/#site",
+   "url": "https://greiye.github.io/",
+   "name": "Michael Go · Software Projects",
+   "publisher": {
+    "@id": "https://greiye.github.io/#me"
+   }
+  },
+  {
+   "@type": "ProfilePage",
+   "@id": "https://greiye.github.io/#page",
+   "url": "https://greiye.github.io/",
+   "name": "Michael Go · Software Engineering student and AI-directed app developer",
+   "isPartOf": {
+    "@id": "https://greiye.github.io/#site"
+   },
+   "mainEntity": {
+    "@id": "https://greiye.github.io/#me"
+   },
+   "dateModified": "2026-12-02"
+  },
+  {
+   "@type": "Person",
+   "@id": "https://greiye.github.io/#me",
+   "name": "Michael Go",
+   "alternateName": "Mike",
+   "url": "https://greiye.github.io/",
+   "image": "https://greiye.github.io/og.jpg",
+   "jobTitle": "Software Engineering student and AI-directed app developer",
+   "description": "Software Engineering student at Western Governors University (WGU) in Las Vegas, Nevada. Experience directing AI coding agents (Claude) to build and ship software, doing the work a technical lead and product owner would do: writing requirements and acceptance criteria, setting scope and priorities, defining architecture and interfaces, breaking work into scoped tasks for the agents, reviewing and merging every change, keeping a decision log, and accepting a build only after testing it on real devices. Ships web apps, 3D browser games and tools.",
+   "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "Las Vegas",
+    "addressRegion": "NV",
+    "addressCountry": "US"
+   },
+   "affiliation": {
+    "@type": "CollegeOrUniversity",
+    "name": "Western Governors University",
+    "url": "https://www.wgu.edu/"
+   },
+   "knowsAbout": [
+    "Directing AI coding agents (Claude)",
+    "Requirements, acceptance criteria and backlog",
+    "Software architecture and interface design",
+    "Code review",
+    "JavaScript",
+    "TypeScript",
+    "HTML and CSS",
+    "three.js / WebGL 3D",
+    "Vite",
+    "Progressive web apps",
+    "Android apps with Capacitor",
+    "WebRTC peer-to-peer multiplayer",
+    "Game physics (Rapier)",
+    "Web Bluetooth / Web Serial (OBD-II)",
+    "Static site and JSON API generation (Node.js)",
+    "Automated testing (Vitest, Playwright)",
+    "GitHub Actions and GitHub Pages deployment",
+    "Git and pull-request workflow"
+   ],
+   "sameAs": [
+    "https://github.com/Greiye",
+    "https://www.linkedin.com/in/michael-go-82a95a113/",
+    "https://greiye.github.io/skills-cv/"
+   ]
+  },
+  {
+   "@type": "ItemList",
+   "name": "Live software projects by Michael Go",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "item": {
+      "@type": "SoftwareApplication",
+      "name": "Lore Compendium",
+      "url": "https://greiye.github.io/ArtheriaCompendium/#/stories",
+      "description": "Reference site and static JSON API for the fantasy world of Artheria, generated from a Markdown lore repository.",
+      "applicationCategory": "WebApplication",
+      "operatingSystem": "Web browser",
+      "author": {
+       "@id": "https://greiye.github.io/#me"
+      },
+      "keywords": "Node.js, Markdown (marked), three.js, Static JSON API, GitHub Pages",
+      "isBasedOn": "https://github.com/Greiye/ArtheriaCompendium"
+     }
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "item": {
+      "@type": "SoftwareApplication",
+      "name": "Tales of Artheria (3D game prototype)",
+      "url": "https://greiye.github.io/Artheria-Game/",
+      "description": "Browser 3D lore game with a storybook town, character and weapon makers, a dungeon, and mobile support.",
+      "applicationCategory": "WebApplication",
+      "operatingSystem": "Web browser",
+      "author": {
+       "@id": "https://greiye.github.io/#me"
+      },
+      "keywords": "TypeScript, three.js, Vite, Vitest, Playwright, WebRTC (Trystero), MediaPipe",
+      "isBasedOn": "https://github.com/Greiye/Artheria-Game"
+     }
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "item": {
+      "@type": "SoftwareApplication",
+      "name": "Garage Health (car maintenance app)",
+      "url": "https://greiye.github.io/garage-health/",
+      "description": "Vehicle maintenance tracker with a 3D health map, service log, and live OBD-II data over Bluetooth or Web Serial; runs in the browser, as a PC app and on Android. Shipped through a tested CI/CD pipeline: unit tests, a Terraform-managed Docker staging container with smoke tests, GitHub Pages production deploys, release tags and a rollback workflow.",
+      "applicationCategory": "WebApplication",
+      "operatingSystem": "Web browser",
+      "author": {
+       "@id": "https://greiye.github.io/#me"
+      },
+      "keywords": "JavaScript, three.js, Vite, Capacitor (Android), IndexedDB (Dexie), OBD-II / ELM327, PWA, Vitest, Docker, Terraform, GitHub Actions",
+      "isBasedOn": "https://github.com/Greiye/garage-health"
+     }
+    },
+    {
+     "@type": "ListItem",
+     "position": 4,
+     "item": {
+      "@type": "SoftwareApplication",
+      "name": "Haptic Pulse Meditation",
+      "url": "https://greiye.github.io/meditation-pulse/",
+      "description": "Meditation timer that vibrates the phone once per second so time can be kept with eyes closed.",
+      "applicationCategory": "WebApplication",
+      "operatingSystem": "Web browser",
+      "author": {
+       "@id": "https://greiye.github.io/#me"
+      },
+      "keywords": "HTML, CSS, JavaScript, Vibration API, PWA / service worker",
+      "isBasedOn": "https://github.com/Greiye/meditation-pulse"
+     }
+    },
+    {
+     "@type": "ListItem",
+     "position": 5,
+     "item": {
+      "@type": "SoftwareApplication",
+      "name": "Mike's Study App",
+      "url": "https://greiye.github.io/MikeStudyApp/",
+      "description": "Study app for WGU courses: generated C955 statistics sets, D335 Python and C949 data structures banks with in-browser Python drills, spaced review, corrections, history charts and a degree progress tracker.",
+      "applicationCategory": "WebApplication",
+      "operatingSystem": "Web browser",
+      "author": {
+       "@id": "https://greiye.github.io/#me"
+      },
+      "keywords": "HTML, CSS, JavaScript, Pyodide, localStorage, Python (CI checks)",
+      "isBasedOn": "https://github.com/Greiye/MikeStudyApp"
+     }
+    },
+    {
+     "@type": "ListItem",
+     "position": 6,
+     "item": {
+      "@type": "SoftwareApplication",
+      "name": "Iron Sparrow (drone game)",
+      "url": "https://greiye.github.io/IronSparrow-DroneGame/",
+      "description": "Drone combat game in a seeded megacity: build drones from parts, fight cover-using machine AI with magazine-fed crossbows, and hack machines; unit and deterministic replay tests gate every deploy.",
+      "applicationCategory": "GameApplication",
+      "operatingSystem": "Web browser",
+      "author": {
+       "@id": "https://greiye.github.io/#me"
+      },
+      "keywords": "JavaScript, three.js, Rapier physics, PeerJS (WebRTC), Vite, node:test, GitHub Actions",
+      "isBasedOn": "https://github.com/Greiye/IronSparrow-DroneGame"
+     }
+    },
+    {
+     "@type": "ListItem",
+     "position": 7,
+     "item": {
+      "@type": "SoftwareApplication",
+      "name": "Way of the Monk",
+      "url": "https://greiye.github.io/Way-of-the-Monk/",
+      "description": "Webcam fitness RPG: walk in place to move through a 3D temple and throw real Muay Thai and boxing strikes, with per-strike form checks from in-browser pose tracking.",
+      "applicationCategory": "GameApplication",
+      "operatingSystem": "Web browser",
+      "author": {
+       "@id": "https://greiye.github.io/#me"
+      },
+      "keywords": "TypeScript, three.js, MediaPipe Pose Landmarker, Vite, Vitest, Playwright",
+      "isBasedOn": "https://github.com/Greiye/Way-of-the-Monk"
+     }
+    },
+    {
+     "@type": "ListItem",
+     "position": 8,
+     "item": {
+      "@type": "SoftwareApplication",
+      "name": "Haven",
+      "url": "https://greiye.github.io/Haven/",
+      "description": "First-person walk through a procedurally generated medieval valley: a walled market town, forest and pond, with terrain, buildings, trees, materials, sky and sound all generated in code and rendered live with WebGL2.",
+      "applicationCategory": "GameApplication",
+      "operatingSystem": "Web browser",
+      "author": {
+       "@id": "https://greiye.github.io/#me"
+      },
+      "keywords": "JavaScript, three.js (WebGL2), GLSL shaders, procedural generation, esbuild, PWA / service worker",
+      "isBasedOn": "https://github.com/Greiye/Haven"
+     }
+    },
+    {
+     "@type": "ListItem",
+     "position": 9,
+     "item": {
+      "@type": "SoftwareApplication",
+      "name": "Prediction Journal",
+      "url": "https://greiye.github.io/prediction-journal/",
+      "description": "Personal forecasting journal: predictions kept as Markdown files with YAML frontmatter, shown as swim-lane timelines with decision forks, blind backtests of past turning points, and a calibration chart of confidence against outcomes.",
+      "applicationCategory": "WebApplication",
+      "operatingSystem": "Web browser",
+      "author": {
+       "@id": "https://greiye.github.io/#me"
+      },
+      "keywords": "JavaScript, Markdown, YAML frontmatter, GitHub Actions, GitHub Pages",
+      "isBasedOn": "https://github.com/Greiye/prediction-journal"
+     }
+    }
+   ]
+  }
+ ]
+}
+  </script>
+</head>
+<body>
+<button class="theme-toggle" type="button" aria-label="Toggle night mode" title="Toggle night mode">
+  <svg class="moon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+  <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><path d="M12 1.5v2.5M12 20v2.5M1.5 12H4M20 12h2.5M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M4.6 19.4l1.8-1.8M17.6 6.4l1.8-1.8"/></svg>
+</button>
+<main>
+  <h1>Michael Go<br>Software Projects</h1>
+  <p class="tagline">Software Engineering student at WGU · Experienced in directing AI coding agents · Las Vegas, NV</p>
+  <ul class="stats" id="stats" data-private="11" aria-label="GitHub stats">
+    <li><a href="https://github.com/Greiye?tab=repositories"><b id="st-total">45</b><span>GitHub repos</span></a></li>
+    <li><a href="https://github.com/Greiye?tab=repositories&amp;type=public"><b id="st-public">34</b><span>Public</span></a></li>
+    <li><b id="st-cards">28</b><span>Projects here</span></li>
+  </ul>
+  <picture>
+    <source srcset="qr/home-anim.webp" type="image/webp" media="(prefers-reduced-motion: no-preference)">
+    <img class="page-qr" src="qr/home.png" width="980" height="980" alt="QR code for greiye.github.io, drawn as a pixel portrait of Michael Go">
+  </picture>
+  <section class="group about" aria-labelledby="g-about">
+    <h2 id="g-about"><button class="group-toggle" type="button" aria-expanded="false" aria-controls="b-about">About me<span class="chev"></span></button></h2>
+    <div class="group-body" id="b-about" hidden>
+      <p class="desc">Software Engineering student at Western Governors University (WGU), based in Las Vegas, NV. I have experience directing AI coding agents (Claude) to build and ship my projects, doing the work a technical lead and product owner would do: I write the requirements and acceptance criteria, set scope and priorities, define the architecture and interfaces, break the work into scoped tasks for the agents, review and merge every change, keep a decision log, and accept a build only after testing it on real devices (browser, PC app, Android). Stack: JavaScript, TypeScript, three.js, Vite, PWAs, Capacitor for Android, WebRTC multiplayer and GitHub Actions. Open to internships and junior developer roles.</p>
+      <ul class="social">
+        <li><a href="https://github.com/Greiye">GitHub</a></li>
+        <li><a href="https://www.linkedin.com/in/michael-go-82a95a113/">LinkedIn</a></li>
+        <li><a href="skills-cv/">Skills CV</a></li>
+      </ul>
+    </div>
+  </section>
+  <section class="group" aria-labelledby="g-artheria">
+    <h2 id="g-artheria">Artheria Projects</h2>
+    <p class="desc">An original fantasy world I'm building with friends. <br> its stories and lore, and a 3D game set inside it.</p>
+    <ul class="links">
+      <li class="card has-video" style="--img:url('BonnEdited.webp'); --pos:center 20%;">
+        <button class="toggle" aria-expanded="false"><video class="bg" src="media/compendium.webm" poster="media/compendium.webp" autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video>Lore Compendium<span class="chev"></span></button>
+        <div class="drawer"><div><div class="drawer-inner">
+          <div class="details"><p>An abbey-library reference site for the world of Artheria: places, peoples, characters, gods, creatures, history and a timeline, with tales on a 3D bookshelf and "Sources disagree" notes in the margins. Its world map now has a traveler you steer along the roads and into towns, where townsfolk walk the streets, and a portal into Iron Sparrow. The same content is published as a static JSON API.</p><ul class="tags"><li>Lore site</li><li>Static JSON API</li><li>No server</li></ul></div>
+          <img src="qr/lore-compendium.svg" alt="QR code for Lore Compendium" loading="lazy">
+          <div class="actions">
+            <a class="enter" href="https://greiye.github.io/ArtheriaCompendium/#/stories">Enter project<span class="sr-only">: Lore Compendium</span></a>
+            <a class="source" href="https://github.com/Greiye/ArtheriaCompendium">Source code<span class="sr-only">: Lore Compendium</span></a>
+          </div>
+        </div></div></div>
+      </li>
+      <li class="card has-video" style="--img:url('BonnEdited.webp'); --pos:center 60%;">
+        <button class="toggle" aria-expanded="false"><video class="bg" src="media/game.webm" poster="media/game.webp" autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video>3D Game Prototype<span class="chev"></span></button>
+        <div class="drawer"><div><div class="drawer-inner">
+          <div class="details"><p>Tales of Artheria: arrive by stagecoach at a storybook town beside the Ruined Library. Read and write lore, make characters and weapons, follow a missing-party mystery and delve the dungeon under the library.</p><ul class="tags"><li>3D</li><li>PC, phone & tablet</li><li>No install</li></ul></div>
+          <img src="qr/3d-game-prototype.svg" alt="QR code for 3D Game Prototype" loading="lazy">
+          <div class="actions">
+            <a class="enter" href="https://greiye.github.io/Artheria-Game/">Enter project<span class="sr-only">: 3D Game Prototype</span></a>
+            <a class="source" href="https://github.com/Greiye/Artheria-Game">Source code<span class="sr-only">: 3D Game Prototype</span></a>
+          </div>
+        </div></div></div>
+      </li>
+      <li class="card">
+        <button class="toggle" aria-expanded="false">Hold the Gate of Eylon<span class="chev"></span></button>
+        <div class="drawer"><div><div class="drawer-inner">
+          <div class="details"><p>A tower defense game from the Artheria lore: the goblin raid on Eylon. Ten waves alternate day and night, four defenders drawn from the lore (Elvari archers, pendulum repeaters, Umbral sentries and gas-mortars) each have one upgrade, and the one-eared warlord leads the last wave. A single HTML file on a plain canvas, played with mouse or touch.</p><ul class="tags"><li>Canvas game</li><li>No build step</li><li>Touch controls</li></ul></div>
+          <img src="qr/m-tower-defense.svg" alt="QR code for Hold the Gate of Eylon" loading="lazy">
+          <div class="actions">
+            <a class="enter" href="https://greiye.github.io/M-Tower-Defense/">Enter project<span class="sr-only">: Hold the Gate of Eylon</span></a>
+            <a class="source" href="https://github.com/Greiye/M-Tower-Defense">Source code<span class="sr-only">: Hold the Gate of Eylon</span></a>
+          </div>
+        </div></div></div>
+      </li>
+      <li class="card">
+        <button class="toggle" aria-expanded="false">Candor: Siege of Newharf<span class="chev"></span></button>
+        <div class="drawer"><div><div class="drawer-inner">
+          <div class="details"><p>Over-the-shoulder archery and parkour wave survival in the browser. Draw and loose a bow with slow motion while airborne, and wall-run, ledge-grab and slide across the rooftops of Newharf while goblins, bombers and orc brutes pour through the gates. Rapier physics, three.js bloom and ambient occlusion, desktop and touch controls.</p><ul class="tags"><li>three.js</li><li>Rapier physics</li><li>Playwright CI</li></ul></div>
+          <img src="qr/candor-siege.svg" alt="QR code for Candor: Siege of Newharf" loading="lazy">
+          <div class="actions">
+            <a class="enter" href="https://greiye.github.io/Candor-Siege/">Enter project<span class="sr-only">: Candor: Siege of Newharf</span></a>
+            <a class="source" href="https://github.com/Greiye/Candor-Siege">Source code<span class="sr-only">: Candor: Siege of Newharf</span></a>
+          </div>
+        </div></div></div>
+      </li>
+      <li class="card">
+        <button class="toggle" aria-expanded="false">Artheria Lore Repo<span class="chev"></span></button>
+        <div class="drawer"><div><div class="drawer-inner">
+          <div class="details"><p>The canon for the world of Artheria: the master lore file, chronology, peoples, places, gods, creatures and stories that my friends and I built over years of tabletop play. Every Artheria game and tool reads from it, and a GitHub Action rebuilds the Lore Compendium when it changes.</p><ul class="tags"><li>Markdown canon</li><li>Source of truth</li><li>GitHub Actions</li></ul></div>
+          <img src="qr/artheria-lore-repo-2027.svg" alt="QR code for Artheria Lore Repo" loading="lazy">
+          <div class="actions">
+            <a class="enter" href="https://greiye.github.io/Artheria-Lore-Repo-2027/">Enter project<span class="sr-only">: Artheria Lore Repo</span></a>
+            <a class="source" href="https://github.com/Greiye/Artheria-Lore-Repo-2027">Source code<span class="sr-only">: Artheria Lore Repo</span></a>
+          </div>
+        </div></div></div>
+      </li>
+      <li class="card">
+        <button class="toggle" aria-expanded="false">Artheria Map<span class="chev"></span></button>
+        <div class="drawer"><div><div class="drawer-inner">
+          <div class="details"><p>A world map for Artheria built from a Fantasy Map Generator export. The terrain morphs from a flat map into a globe as you zoom out, with layers for biomes, states, cultures and religions, weather from per-cell climate, seeded town plans, multi-storey interiors and travel encounter rolls for the DM.</p><ul class="tags"><li>three.js</li><li>Procedural towns</li><li>Weather simulation</li></ul></div>
+          <img src="qr/artheria-map.svg" alt="QR code for Artheria Map" loading="lazy">
+          <div class="actions">
+            <a class="enter" href="https://greiye.github.io/artheria-map/">Enter project<span class="sr-only">: Artheria Map</span></a>
+            <a class="source" href="https://github.com/Greiye/artheria-map">Source code<span class="sr-only">: Artheria Map</span></a>
+          </div>
+        </div></div></div>
+      </li>
+      <li class="card">
+        <button class="toggle" aria-expanded="false">Artheria Town 3D<span class="chev"></span></button>
+        <div class="drawer"><div><div class="drawer-inner">
+          <div class="details"><p>A stylized 3D view of one town for the Artheria map and a future game. It reads the same parameters the map generator uses for its town links, or a Watabou export, and builds streets, districts, walls and docks, with a pixel-art mode and a night theme.</p><ul class="tags"><li>three.js</li><li>Procedural generation</li><li>node:test</li></ul></div>
+          <img src="qr/artheria-town3d.svg" alt="QR code for Artheria Town 3D" loading="lazy">
+          <div class="actions">
+            <a class="enter" href="https://greiye.github.io/Artheria-Town3D/">Enter project<span class="sr-only">: Artheria Town 3D</span></a>
+            <a class="source" href="https://github.com/Greiye/Artheria-Town3D">Source code<span class="sr-only">: Artheria Town 3D</span></a>
+          </div>
+        </div></div></div>
+      </li>
+      <li class="card">
+        <button class="toggle" aria-expanded="false">Artheria Relation Chart<span class="chev"></span></button>
+        <div class="drawer"><div><div class="drawer-inner">
+          <div class="details"><p>An interactive force-directed graph of the world of Artheria and the software built around it: characters, places, factions, creatures, items, lore books, games, modules and repos. Click a node for its summary and links; search, filter by kind and drag to rearrange.</p><ul class="tags"><li>Node-link graph</li><li>Single HTML file</li><li>Search and filter</li></ul></div>
+          <img src="qr/projects-relational-chart.svg" alt="QR code for Artheria Relation Chart" loading="lazy">
+          <div class="actions">
+            <a class="enter" href="https://greiye.github.io/Projects-Relational-Chart/">Enter project<span class="sr-only">: Artheria Relation Chart</span></a>
+            <a class="source" href="https://github.com/Greiye/Projects-Relational-Chart">Source code<span class="sr-only">: Artheria Relation Chart</span></a>
+          </div>
+        </div></div></div>
+      </li>
+    </ul>
+  </section>
+
+  <section class="group" aria-labelledby="g-other">
+    <h2 id="g-other">Other Projects</h2>
+    <ul class="links">
+      <li class="card has-video">
+        <button class="toggle" aria-expanded="false"><video class="bg" src="media/garage.webm" poster="media/garage.webp" autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video>Car Maintenance App<span class="chev"></span></button>
+        <div class="drawer"><div><div class="drawer-inner">
+          <div class="details"><p>Vehicle maintenance tracker with a 3D health map. Every part is colour-coded by health from service intervals, age, measurements and live OBD alerts, with a full service log, receipts, photos and a 150+ point inspection. OBD polling runs in a native background thread for gap-free recording, with per-test trends and factory specs for vacuum, compression and leak-down tests.</p><p>Every change ships through a tested CI/CD pipeline: 52 unit tests with a coverage floor, a Docker staging container started by Terraform and smoke-tested, then the same build deployed to GitHub Pages, tagged, and rolled back in one click if needed.</p><ul class="tags"><li>3D model</li><li>OBD over Bluetooth</li><li>Terraform + Docker CI/CD</li></ul></div>
+          <img src="qr/garage-health.svg" alt="QR code for Car Maintenance App" loading="lazy">
+          <div class="actions">
+            <a class="enter" href="https://greiye.github.io/garage-health/">Enter project<span class="sr-only">: Car Maintenance App</span></a>
+            <a class="source" href="https://github.com/Greiye/garage-health">Source code<span class="sr-only">: Car Maintenance App</span></a>
+          </div>
+        </div></div></div>
+      </li>
+      <li class="card has-video">
+        <button class="toggle" aria-expanded="false"><video class="bg light" src="media/meditation.webm" poster="media/meditation.webp" autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video>Haptic Pulse Meditation<span class="chev"></span></button>
+        <div class="drawer"><div><div class="drawer-inner">
+          <div class="details"><p>A meditation timer that vibrates your phone once per second, so you can keep time with your eyes closed. Open or countdown sessions, minute markers, a soft tick, and a fade-out over the last ten pulses.</p><ul class="tags"><li>Vibration API</li><li>Installable</li><li>Plain HTML/JS</li></ul></div>
+          <img src="qr/meditation-pulse.svg" alt="QR code for Haptic Pulse Meditation" loading="lazy">
+          <div class="actions">
+            <a class="enter" href="https://greiye.github.io/meditation-pulse/">Enter project<span class="sr-only">: Haptic Pulse Meditation</span></a>
+            <a class="source" href="https://github.com/Greiye/meditation-pulse">Source code<span class="sr-only">: Haptic Pulse Meditation</span></a>
+          </div>
+        </div></div></div>
+      </li>
+      <li class="card has-video">
+        <button class="toggle" aria-expanded="false"><video class="bg light" src="media/study.webm" poster="media/study.webp" autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video>Mike's Study App<span class="chev"></span></button>
+        <div class="drawer"><div><div class="drawer-inner">
+          <div class="details"><p>A notebook-styled study app for my WGU courses. C955 statistics sets are generated fresh each time. D335 Python has 141 practice questions and 25 coding drills, and C949 Data Structures and Algorithms has 167 questions and 25 drills, filterable by WGU competency. The drills run real Python in the browser and must match the expected output exactly.</p><p>Missed questions come back on a spaced-review schedule (same day, then 1, 3, 7 and 16 days). It now also covers CompTIA A+ with weighted Core 1 and Core 2 practice exams, larger D326, D279 and D479 banks, hands-on circuit, multimeter and logic-gate labs, and quantitative and fluid reasoning drills. Red-pen corrections, test history charts and a degree progress tracker round it out, and CI runs every answer and drill solution through Python to prove it's right.</p><ul class="tags"><li>Spaced review</li><li>Python in the browser (Pyodide)</li><li>Answer-checking CI</li></ul></div>
+          <img src="qr/mike-study-app.svg" alt="QR code for Mike's Study App" loading="lazy">
+          <div class="actions">
+            <a class="enter" href="https://greiye.github.io/MikeStudyApp/">Enter project<span class="sr-only">: Mike&#39;s Study App</span></a>
+            <a class="source" href="https://github.com/Greiye/MikeStudyApp">Source code<span class="sr-only">: Mike&#39;s Study App</span></a>
+          </div>
+        </div></div></div>
+      </li>
+      <li class="card">
+        <button class="toggle" aria-expanded="false">Iron Sparrow<span class="chev"></span></button>
+        <div class="drawer"><div><div class="drawer-inner">
+          <div class="details"><p>A drone combat game in a fallen megacity. Build your drone in the Bot Builder from frames, batteries, cameras, locomotion and tools, then fly it against machines that fight from cover, flank and fall back to repair. No guns: every weapon is a magazine-fed crossbow. The city is generated from a seed, and a hack deck lets you scan, exploit and turn machines in a simplified pen test. Buildings imported from the Building Module have working power: switches, lamps that light rooms, powered shutter doors and generators you can shoot.</p><p>181 unit tests and deterministic replay tests (seeded fights and a sub dive, re-simulated and compared with stored snapshots) run in CI, and the GitHub Pages deploy only goes out when they pass.</p><ul class="tags"><li>three.js + Rapier physics</li><li>Behavior-tree AI</li><li>Replay-gated deploys</li></ul></div>
+          <img src="qr/iron-sparrow.svg" alt="QR code for Iron Sparrow" loading="lazy">
+          <div class="actions">
+            <a class="enter" href="https://greiye.github.io/IronSparrow-DroneGame/">Enter project<span class="sr-only">: Iron Sparrow</span></a>
+            <a class="source" href="https://github.com/Greiye/IronSparrow-DroneGame">Source code<span class="sr-only">: Iron Sparrow</span></a>
+          </div>
+        </div></div></div>
+      </li>
+      <li class="card">
+        <button class="toggle" aria-expanded="false">TTRPG Session Tool<span class="chev"></span></button>
+        <div class="drawer"><div><div class="drawer-inner">
+          <div class="details"><p>Jackbox-style tabletop RPG nights: a laptop hosts the game and shows the table on the TV, and players join from their phones by scanning a QR code. Combat on a 3D isometric battle map with line of sight and cover, visual-novel NPC conversations, and saved characters. The server sends each screen only what it may see, so DM secrets never reach the phones.</p><ul class="tags"><li>Socket.IO real-time</li><li>three.js battle map</li><li>Playwright UI tests</li></ul></div>
+          <div class="wip"><span class="badge">Self-hosted</span><p>No QR code: it runs on the DM's laptop.</p><p>Phones join from the QR on the TV.</p><a class="more" href="https://github.com/Greiye/TTRPG-Session-Tool">View source on GitHub</a></div>
+        </div></div></div>
+      </li>
+      <li class="card">
+        <button class="toggle" aria-expanded="false">Way of the Monk<span class="chev"></span></button>
+        <div class="drawer"><div><div class="drawer-inner">
+          <div class="details"><p>A webcam fitness RPG set in a mountain temple. Walk in place to move through the 3D world, throw real Muay Thai and boxing strikes at a dummy or a sparring partner, and get form checks on each one, like guard up, hip turnover and pivot. Pose tracking runs in the browser and no video leaves the machine.</p><ul class="tags"><li>MediaPipe pose</li><li>three.js</li><li>Vitest + Playwright</li></ul></div>
+          <img src="qr/way-of-the-monk.svg" alt="QR code for Way of the Monk" loading="lazy">
+          <div class="actions">
+            <a class="enter" href="https://greiye.github.io/Way-of-the-Monk/">Enter project<span class="sr-only">: Way of the Monk</span></a>
+            <a class="source" href="https://github.com/Greiye/Way-of-the-Monk">Source code<span class="sr-only">: Way of the Monk</span></a>
+          </div>
+        </div></div></div>
+      </li>
+      <li class="card">
+        <button class="toggle" aria-expanded="false">AI Text Storybook RPG<span class="chev"></span></button>
+        <div class="drawer"><div><div class="drawer-inner">
+          <div class="details"><p>A local-first AI text RPG engine that plays books as interactive stories, on Claude, Gemini, OpenAI, OpenRouter or a local model. Its memory layer is retrieval-augmented: each turn it ranks past memories by relevance, importance and recency, merges NPC aliases, and writes chapter summaries, so long games stay consistent.</p><p>Retrieval and narration are measured with hand-labeled evals. Recall@5 is 0.94 for the production ranker (rules plus BM25), up from 0.72, on 25 labeled cases. Optional local bge-small embeddings raise it to 1.00, and from 0.87 to 1.00 on 38 held-out cases. An LLM-as-judge grades generated turns for faithfulness and relevance against labeled faults. CI fails the build if any score drops below its floor.</p><ul class="tags"><li>RAG + recall@k evals</li><li>LLM-as-judge</li><li>Python + CI</li></ul></div>
+          <div class="wip"><span class="badge">Runs locally</span><p>No QR code: it runs on your own PC with your own API key.</p><p>The source is private. A code walkthrough is available on request.</p></div>
+        </div></div></div>
+      </li>
+      <li class="card">
+        <button class="toggle" aria-expanded="false">Haven<span class="chev"></span></button>
+        <div class="drawer"><div><div class="drawer-inner">
+          <div class="details"><p>A first-person walk through a medieval valley that is generated in code, with an optional Max preset that adds scanned CC0 textures and models. A walled market town of about 150 timber-framed houses, an oak and pine forest under snowy peaks, and a reflecting pond, with up to 700,000 GPU-instanced grass blades, a day-night sky and townsfolk walking the roads. Adaptive resolution keeps it smooth on phones, and a built-in profiler measures GPU time for each render pass.</p><ul class="tags"><li>WebGL2 + shaders</li><li>Procedural world</li><li>Works offline</li></ul></div>
+          <img src="qr/haven.svg" alt="QR code for Haven" loading="lazy">
+          <div class="actions">
+            <a class="enter" href="https://greiye.github.io/Haven/">Enter project<span class="sr-only">: Haven</span></a>
+            <a class="source" href="https://github.com/Greiye/Haven">Source code<span class="sr-only">: Haven</span></a>
+          </div>
+        </div></div></div>
+      </li>
+      <li class="card">
+        <button class="toggle" aria-expanded="false">Prediction Journal<span class="chev"></span></button>
+        <div class="drawer"><div><div class="drawer-inner">
+          <div class="details"><p>A forecasting journal for testing my own judgment. Each prediction is a Markdown file with YAML frontmatter, drawn as a swim-lane timeline (World, Circle, Me, What if) with decision forks. Backtests replay a past turning point blind, using only evidence from before a cutoff date, and a calibration chart compares stated confidence with what happened. Private entries never leave the local vault.</p><ul class="tags"><li>Markdown + YAML</li><li>Calibration chart</li><li>GitHub Actions</li></ul></div>
+          <img src="qr/prediction-journal.svg" alt="QR code for Prediction Journal" loading="lazy">
+          <div class="actions">
+            <a class="enter" href="https://greiye.github.io/prediction-journal/">Enter project<span class="sr-only">: Prediction Journal</span></a>
+            <a class="source" href="https://github.com/Greiye/prediction-journal">Source code<span class="sr-only">: Prediction Journal</span></a>
+          </div>
+        </div></div></div>
+      </li>
+      <li class="card">
+        <button class="toggle" aria-expanded="false">Biweekly Spending Dashboard<span class="chev"></span></button>
+        <div class="drawer"><div><div class="drawer-inner">
+          <div class="details"><p>A React dashboard that splits bank and card spending into two-week pay periods: income, fixed outflows, spending by category and what is left, with drill-down, in-place re-categorizing, account filters and a year-to-date view. The repo ships synthetic sample data, and real data stays in a gitignored local file.</p><ul class="tags"><li>React + Vite</li><li>Vitest</li><li>Privacy by design</li></ul></div>
+          <img src="qr/payperiod-dashboard.svg" alt="QR code for Biweekly Spending Dashboard" loading="lazy">
+          <div class="actions">
+            <a class="enter" href="https://greiye.github.io/Payperiod-Dashboard/">Enter project<span class="sr-only">: Biweekly Spending Dashboard</span></a>
+            <a class="source" href="https://github.com/Greiye/Payperiod-Dashboard">Source code<span class="sr-only">: Biweekly Spending Dashboard</span></a>
+          </div>
+        </div></div></div>
+      </li>
+      <li class="card">
+        <button class="toggle" aria-expanded="false">Personal Calendar<span class="chev"></span></button>
+        <div class="drawer"><div><div class="drawer-inner">
+          <div class="details"><p>A client-only calendar on the Google Calendar and Google Tasks APIs, with OAuth in the browser and no backend. Month, week and day views, recurring events, read-only calendars, dated tasks on the calendar with a tasks panel, keyboard shortcuts and a study-notebook theme.</p><ul class="tags"><li>React + TypeScript</li><li>Google APIs</li><li>OAuth in the browser</li></ul></div>
+          <img src="qr/mikeycalendar.svg" alt="QR code for Personal Calendar" loading="lazy">
+          <div class="actions">
+            <a class="enter" href="https://greiye.github.io/MikeyCalendar/">Enter project<span class="sr-only">: Personal Calendar</span></a>
+            <a class="source" href="https://github.com/Greiye/MikeyCalendar">Source code<span class="sr-only">: Personal Calendar</span></a>
+          </div>
+        </div></div></div>
+      </li>
+      <li class="card">
+        <button class="toggle" aria-expanded="false">sysmon-c<span class="chev"></span></button>
+        <div class="drawer"><div><div class="drawer-inner">
+          <div class="details"><p>A small Linux system monitor daemon in C11. It samples CPU, memory, load and uptime from /proc, logs each sample as text or JSON Lines, and serves the latest one on a Unix socket. It runs under systemd with Type=notify, a watchdog and a hardened sandbox, uses no dynamic allocation, and has 40+ unit tests plus an end-to-end test. The parsers are fuzzed (the fuzzer found and fixed two CPU % bugs), and CI builds a hardened binary, a .deb package and benchmarks.</p><ul class="tags"><li>C11</li><li>systemd</li><li>Fuzzing + tests</li></ul></div>
+          <img src="qr/c-system-monitor-daemon.svg" alt="QR code for sysmon-c" loading="lazy">
+          <div class="actions">
+            <a class="enter" href="https://greiye.github.io/C-System-Monitor-Daemon/">Enter project<span class="sr-only">: sysmon-c</span></a>
+            <a class="source" href="https://github.com/Greiye/C-System-Monitor-Daemon">Source code<span class="sr-only">: sysmon-c</span></a>
+          </div>
+        </div></div></div>
+      </li>
+      <li class="card">
+        <button class="toggle" aria-expanded="false">Skills Inventory<span class="chev"></span></button>
+        <div class="drawer"><div><div class="drawer-inner">
+          <div class="details"><p>Evidence-backed skill levels on a 1–5 rubric, where a level only counts with dated proof. A GitHub Action rebuilds the skills card and role gap report after the tests pass, imports commit evidence monthly and tags a snapshot each quarter. It feeds the Skills CV page.</p><ul class="tags"><li>JSON Schema</li><li>pytest</li><li>GitHub Actions</li></ul></div>
+          <img src="qr/skills.svg" alt="QR code for Skills Inventory" loading="lazy">
+          <div class="actions">
+            <a class="enter" href="https://greiye.github.io/skills/">Enter project<span class="sr-only">: Skills Inventory</span></a>
+            <a class="source" href="https://github.com/Greiye/skills">Source code<span class="sr-only">: Skills Inventory</span></a>
+          </div>
+        </div></div></div>
+      </li>
+    </ul>
+  </section>
+
+  <section class="group" aria-labelledby="g-proto">
+    <h2 id="g-proto"><button class="group-toggle" type="button" aria-expanded="false" aria-controls="b-proto">Prototypes <span class="count">(6)</span><span class="chev"></span></button></h2>
+    <div class="group-body" id="b-proto" hidden>
+    <p class="desc">Work in progress: reusable modules and early builds.</p>
+    <ul class="links">
+      <li class="card">
+        <button class="toggle" aria-expanded="false">Medieval Mech Module<span class="chev"></span></button>
+        <div class="drawer"><div><div class="drawer-inner">
+          <div class="details"><p>A playable frame-armor prototype for the Artheria games: build a medieval mech from 60 armor parts over 18 zones, with layered protection, armor that breaks and must be repaired, and slow, heavy, directional sword combat against AI frames. Desktop and phone.</p><ul class="tags"><li>three.js</li><li>Armor simulation</li><li>AI opponents</li></ul></div>
+          <img src="qr/medieval-mech-module.svg" alt="QR code for Medieval Mech Module" loading="lazy">
+          <div class="actions">
+            <a class="enter" href="https://greiye.github.io/Medieval-Mech-Module/">Enter project<span class="sr-only">: Medieval Mech Module</span></a>
+          </div>
+        </div></div></div>
+      </li>
+      <li class="card has-video">
+        <button class="toggle" aria-expanded="false"><video class="bg" src="media/building.webm" poster="media/building.webp" autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video>Building Module<span class="chev"></span></button>
+        <div class="drawer"><div><div class="drawer-inner">
+          <div class="details"><p>One reusable building system for all my games. Grid blocks with carving and eight materials, wall-and-room drawing with decorations, snapping beams, floors and roofs, and terrain sculpting all share one structural-integrity graph, so removing a support makes whatever depends on it collapse. Includes a worker that builds jobs in support order, a first-person walker, a seeded interior generator for game levels, electrical systems (wires, generators, batteries, solar, switches, breakers, lights and doors) and hanging vines. Finished buildings export, with furniture and working power, as building files that Iron Sparrow places at random in its generated city districts, and a Test in Iron Sparrow button opens them in the game.</p><ul class="tags"><li>three.js</li><li>Structural integrity</li><li>Engine-agnostic core</li><li>Exports to Iron Sparrow</li></ul></div>
+          <img src="qr/building-module.svg" alt="QR code for Building Module" loading="lazy">
+          <div class="actions">
+            <a class="enter" href="https://greiye.github.io/BuildingModule/">Enter project<span class="sr-only">: Building Module</span></a>
+            <a class="source" href="https://github.com/Greiye/BuildingModule">Source code<span class="sr-only">: Building Module</span></a>
+          </div>
+        </div></div></div>
+      </li>
+      <li class="card">
+        <button class="toggle" aria-expanded="false">Character Designer<span class="chev"></span></button>
+        <div class="drawer"><div><div class="drawer-inner">
+          <div class="details"><p>A "create your character" module for my games: tabs for hair, face, outfit and body, swappable parts, color tints, randomize and JSON import and export. The TypeScript core knows nothing about pixels or meshes, so the same saved character drives a layered 2D view and a rigged 3D humanoid with anime-style faces, face animation and spring bones, with male and female body types. Faces are drawn as decals with ten expressions that swap at runtime, plus face paint, point-buy stats and accessory attach points for hats, glasses, earrings and necklaces. Personality roll tables (d6 to d20, tabletop style) give each character a demeanor, drive, quirk, flaw, bond and accent.</p><ul class="tags"><li>Renderer-agnostic TypeScript</li><li>Vitest + CI</li><li>npm library</li></ul></div>
+          <img src="qr/character-designer.svg" alt="QR code for Character Designer" loading="lazy">
+          <div class="actions">
+            <a class="enter" href="https://greiye.github.io/character-designer/">Enter project<span class="sr-only">: Character Designer</span></a>
+            <a class="source" href="https://github.com/Greiye/character-designer">Source code<span class="sr-only">: Character Designer</span></a>
+          </div>
+        </div></div></div>
+      </li>
+      <li class="card">
+        <button class="toggle" aria-expanded="false">Language Learning Module<span class="chev"></span></button>
+        <div class="drawer"><div><div class="drawer-inner">
+          <div class="details"><p>Learn Japanese by fighting through Artheria: comprehensible input, output, feedback and spaced repetition, disguised as an RPG. In an HD-2D tavern, a haunted training dummy calls directions in Japanese and you dodge to prove you understood, then riposte by answering in Japanese. The kanji, kana and romaji scaffold fades as you master each word, and a notebook tracks mastery. Version 1.0 completes the tavern: patrons, a cellar drill, paired formal and casual register practice, a bard who runs song-lyric karaoke from public-domain songs, and autosave. The Japanese was audited against modern sources.</p><ul class="tags"><li>three.js</li><li>Spaced repetition</li><li>Mouse + touch</li></ul></div>
+          <img src="qr/module-language-learning.svg" alt="QR code for Language Learning Module" loading="lazy">
+          <div class="actions">
+            <a class="enter" href="https://greiye.github.io/Module-Language-Learning/">Enter project<span class="sr-only">: Language Learning Module</span></a>
+            <a class="source" href="https://github.com/Greiye/Module-Language-Learning">Source code<span class="sr-only">: Language Learning Module</span></a>
+          </div>
+        </div></div></div>
+      </li>
+      <li class="card">
+        <button class="toggle" aria-expanded="false">Parkour Movement<span class="chev"></span></button>
+        <div class="drawer"><div><div class="drawer-inner">
+          <div class="details"><p>A reusable Godot 4 (C#) parkour module. One agility rating from 1 to 20 sets move speed, air control and maneuver timing, and unlocks over thirty moves as it rises: vaults, ledge grabs and shimmies, wall runs, wall kicks, tic-tacs, cat leaps, flips, bar swings, pole climbs, zip lines, slides and rolls. Stamina, a controllable ragdoll, gamepad support and a random course to test it all.</p><ul class="tags"><li>Godot 4</li><li>C#</li><li>Reusable module</li></ul></div>
+          <img src="qr/parkour-movement.svg" alt="QR code for Parkour Movement" loading="lazy">
+          <div class="actions">
+            <a class="enter" href="https://greiye.github.io/Parkour-Movement/">Enter project<span class="sr-only">: Parkour Movement</span></a>
+            <a class="source" href="https://github.com/Greiye/Parkour-Movement">Source code<span class="sr-only">: Parkour Movement</span></a>
+          </div>
+        </div></div></div>
+      </li>
+      <li class="card">
+        <button class="toggle" aria-expanded="false">Table Stakes Roulette<span class="chev"></span></button>
+        <div class="drawer"><div><div class="drawer-inner">
+          <div class="details"><p>A drop-in European roulette game as a React module that fills its parent container, for my game launcher. The engine is separate from the UI and takes a seeded RNG for replays, and its tests check that every bet type has the house edge of −1/37. Releases are cut by tag.</p><ul class="tags"><li>React library</li><li>node:test</li><li>Tagged releases</li></ul></div>
+          <img src="qr/gamble.svg" alt="QR code for Table Stakes Roulette" loading="lazy">
+          <div class="actions">
+            <a class="enter" href="https://greiye.github.io/Gamble/">Enter project<span class="sr-only">: Table Stakes Roulette</span></a>
+            <a class="source" href="https://github.com/Greiye/Gamble">Source code<span class="sr-only">: Table Stakes Roulette</span></a>
+          </div>
+        </div></div></div>
+      </li>
+    </ul>
+    </div>
+  </section>
+
+  <section class="group" aria-labelledby="g-concept">
+    <h2 id="g-concept"><button class="group-toggle" type="button" aria-expanded="false" aria-controls="b-concept">Concepts <span class="count">(1)</span><span class="chev"></span></button></h2>
+    <div class="group-body" id="b-concept" hidden>
+    <p class="desc">Design documents for ideas still on paper.</p>
+    <ul class="links">
+      <li class="card">
+        <button class="toggle" aria-expanded="false">Mech Armor Design<span class="chev"></span></button>
+        <div class="drawer"><div><div class="drawer-inner">
+          <div class="details"><p>A frame armor module for Tales of Artheria: a pilotable mech built from about 60 parts over 16 body zones. Hits pass through layered armor, parts break and must be repaired at the smithy, with no instant healing. Opponents are AI-controlled frames.</p><ul class="tags"><li>Design doc</li><li>Layered armor</li><li>Repair loop</li></ul></div>
+          <div class="wip"><span class="badge">Concept</span><p>No QR code yet.</p><p>Work in progress.</p><a class="more" href="https://github.com/Greiye/artheria.es.3d.lore.game/tree/docs/mech-armor-design">View design branch</a></div>
+        </div></div></div>
+      </li>
+    </ul>
+    </div>
+  </section>
+
+  <footer><a href="skills-cv/">Skills CV</a> · <a href="portfolio.html">Old portfolio</a><span class="updated" id="updated"></span></footer>
+</main>
+
+<script>
+  // Night mode toggle (defaults to system setting, remembers choice).
+  const root = document.documentElement;
+  const toggle = document.querySelector('.theme-toggle');
+  const isDark = () => root.dataset.theme
+    ? root.dataset.theme === 'dark'
+    : matchMedia('(prefers-color-scheme: dark)').matches;
+  const syncLabel = () => toggle.setAttribute('aria-pressed', String(isDark()));
+  syncLabel();
+  toggle.addEventListener('click', () => {
+    const next = isDark() ? 'light' : 'dark';
+    root.dataset.theme = next;
+    try { localStorage.setItem('theme', next); } catch (e) {}
+    syncLabel();
+  });
+
+  // Collapsible groups (Prototypes, Concepts start collapsed).
+  document.querySelectorAll('.group-toggle').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const body = document.getElementById(btn.getAttribute('aria-controls'));
+      const open = btn.getAttribute('aria-expanded') !== 'true';
+      btn.setAttribute('aria-expanded', String(open));
+      body.hidden = !open;
+    });
+  });
+
+  // Card background clips: play only while on screen; still poster if reduced motion is on.
+  const clips = document.querySelectorAll('video.bg');
+  const still = matchMedia('(prefers-reduced-motion: reduce)');
+  const io = 'IntersectionObserver' in window ? new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting && !still.matches) e.target.play().catch(() => {});
+      else e.target.pause();
+    });
+  }) : null;
+  clips.forEach(v => { if (still.matches) { v.removeAttribute('autoplay'); v.pause(); } if (io) io.observe(v); });
+
+  // Footer: last updated, from the latest commit (falls back to the page's own date).
+  (() => {
+    const el = document.getElementById('updated');
+    const fmt = d => d.toLocaleDateString(undefined, { year: 'numeric', month: 'short', day: 'numeric' });
+    const fallback = () => { const d = new Date(document.lastModified); if (!isNaN(d)) el.textContent = 'Last updated ' + fmt(d); };
+    fetch('https://api.github.com/repos/Greiye/greiye.github.io/commits?per_page=1')
+      .then(r => r.ok ? r.json() : Promise.reject())
+      .then(([c]) => {
+        const a = document.createElement('a');
+        a.href = c.html_url;
+        a.textContent = c.commit.message.split('\n')[0];
+        el.textContent = 'Last updated ' + fmt(new Date(c.commit.committer.date)) + ' · ';
+        el.append(a);
+      })
+      .catch(fallback);
+  })();
+
+  // Repo stats: public count is live from the GitHub API; private repos can't be counted without a login.
+  (() => {
+    const box = document.getElementById('stats');
+    document.getElementById('st-cards').textContent = document.querySelectorAll('.card').length;
+    fetch('https://api.github.com/users/Greiye')
+      .then(r => r.ok ? r.json() : Promise.reject())
+      .then(u => {
+        if (typeof u.public_repos !== 'number') return;
+        document.getElementById('st-public').textContent = u.public_repos;
+        document.getElementById('st-total').textContent = u.public_repos + Number(box.dataset.private || 0);
+      })
+      .catch(() => {});
+  })();
+
+  // Accordion: one project open at a time.
+  document.querySelectorAll('.toggle').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const card = btn.closest('.card');
+      const opening = !card.classList.contains('open');
+      document.querySelectorAll('.card.open').forEach(c => {
+        c.classList.remove('open');
+        c.querySelector('.toggle').setAttribute('aria-expanded', 'false');
+      });
+      if (opening) {
+        card.classList.add('open');
+        btn.setAttribute('aria-expanded', 'true');
+      }
+    });
+  });
+</script>
+<script src="broken.js" defer></script>
+</body>
+</html>
