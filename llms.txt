@@ -6,6 +6,7 @@
 
 - Portfolio: https://greiye.github.io/
 - Skills CV (dated skill log): https://greiye.github.io/skills-cv/
+- Before and after pictures of each project: https://greiye.github.io/progression/
 - GitHub: https://github.com/Greiye
 - LinkedIn: https://www.linkedin.com/in/michael-go-82a95a113/
 - Machine-readable resume: https://greiye.github.io/resume.json
