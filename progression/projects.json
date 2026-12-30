@@ -1,0 +1,688 @@
+{
+ "_how": "To add an entry: put the pictures in m/ as <id>-a.webp (before) and <id>-b.webp (after), or one m/<id>.mp4 with the old build in the left half and the new one in the right half, then add a line to that project's entries. kind is pair, clip or num. The page sorts by date.",
+ "updated": "2026-12-30",
+ "hero": "cd",
+ "projects": [
+  {
+   "id": "designer",
+   "name": "Character designer",
+   "about": "Browser character maker.",
+   "entries": [
+    {
+     "id": "mira",
+     "kind": "pair",
+     "from": "2026-12-30",
+     "to": "2026-12-30",
+     "title": "Mira with less than half the triangles",
+     "note": "14,256 triangles down to 6,729, and every bare body from 6,644 to 3,176. She gives up some sweater ribs and skirt pleats. Merged the same day (#57).",
+     "src": "Captured Dec 30 from main 692e77c and the branch claude/lowpoly-triangle-budget, same views.",
+     "ratio": "1234/800"
+    },
+    {
+     "id": "cd",
+     "kind": "pair",
+     "from": "2026-12-17",
+     "to": "2026-12-29",
+     "title": "From a flat 2D drawing to a posable 3D figure in a scene",
+     "note": null,
+     "src": "",
+     "ratio": "1020/637"
+    }
+   ]
+  },
+  {
+   "id": "sparrow",
+   "name": "Iron Sparrow",
+   "about": "First-person drone game in the browser.",
+   "entries": [
+    {
+     "id": "is-freeze",
+     "kind": "pair",
+     "from": "2026-12-30",
+     "to": "2026-12-30",
+     "title": "Write-up of the 20-minute freeze",
+     "note": "A case study with each claim linked to a commit, file or test, next to the original postmortem (#83).",
+     "src": "Screenshots of both pages on GitHub, Dec 30.",
+     "ratio": "1440/813"
+    },
+    {
+     "id": "launch",
+     "kind": "clip",
+     "from": "2026-12-29",
+     "to": "2026-12-29",
+     "title": "Drone launch",
+     "note": "Lag fix: smoother motion, cheaper shadows, fewer draw calls (#80).",
+     "src": "Original clips saved with pull request #80, joined side by side.",
+     "ratio": "16/9"
+    },
+    {
+     "id": "is-foot",
+     "kind": "pair",
+     "from": "2026-12-23",
+     "to": "2026-12-29",
+     "title": "On foot, same ward and seed",
+     "note": "From v0.6.0 to v0.8.5: new Kori model and street props.",
+     "src": "Original screenshots saved with pull requests #68 and #80."
+    },
+    {
+     "id": "is-title",
+     "kind": "pair",
+     "from": "2026-12-16",
+     "to": "2026-12-16",
+     "title": "Title screen redesign",
+     "note": "One crowded setup screen became a three-item menu.",
+     "src": "Original screenshots saved with pull request #27."
+    },
+    {
+     "kind": "num",
+     "title": "Automated tests",
+     "points": [
+      [
+       "2026-12-15",
+       0
+      ],
+      [
+       "2026-12-29",
+       686
+      ]
+     ],
+     "note": null,
+     "src": "Test cases counted in the source at each date's last commit."
+    }
+   ]
+  },
+  {
+   "id": "delver",
+   "name": "Artheria Delver",
+   "about": "Godot action game. Third-person movement and combat.",
+   "entries": [
+    {
+     "id": "dl/charge",
+     "kind": "clip",
+     "from": "2026-12-30",
+     "to": "2026-12-30",
+     "title": "Charge ring, and a caught knife that flies into the hand",
+     "note": "A ring fills while attack is held and turns gold at full charge. A caught knife now crosses to the hand instead of jumping there. Merged the same day (#117).",
+     "src": "Captured Dec 30 by running main a657f46 and the branch claude/throw-charge-meter with the same inputs and camera.",
+     "ratio": "16/9"
+    },
+    {
+     "id": "dl/throw",
+     "kind": "clip",
+     "from": "2026-12-30",
+     "to": "2026-12-30",
+     "title": "Charged throw, then catching a knife",
+     "note": "Holding attack now winds up the throw, and empty hands can catch a thrown knife (#97). The knife part plays five times slower.",
+     "src": "Captured Dec 30 by running main 848812d and the pull request build ef8a3a8 with the same inputs and camera.",
+     "ratio": "16/9"
+    },
+    {
+     "id": "dl/hud_bard",
+     "kind": "pair",
+     "from": "2026-12-29",
+     "to": "2026-12-29",
+     "title": "Gamepad overlay in place of the button list",
+     "note": "Pull request #82.",
+     "src": "Captured Dec 30 by running the old and new builds with the same camera."
+    },
+    {
+     "id": "dl/f3_climb",
+     "kind": "pair",
+     "from": "2026-12-28",
+     "to": "2026-12-29",
+     "title": "Floor 3, the climb out",
+     "note": "The steps floated in the sky; now they lead up to a shaft of daylight (#72).",
+     "src": "Captured Dec 30 by running the old and new builds with the same camera."
+    },
+    {
+     "id": "dl/f1_disc",
+     "kind": "pair",
+     "from": "2026-12-28",
+     "to": "2026-12-29",
+     "title": "Caves, floor 1",
+     "note": "Pull request #72.",
+     "src": "Captured Dec 30 by running the old and new builds with the same camera."
+    },
+    {
+     "id": "dl/ledge",
+     "kind": "clip",
+     "from": "2026-12-28",
+     "to": "2026-12-30",
+     "title": "Ledge grab with motion capture",
+     "note": "The palms land on the edge and the body stays against it (#62). The new Kori model (#68) shows too.",
+     "src": "Same button presses on the Dec 28 build and main on Dec 30.",
+     "ratio": "780/648"
+    },
+    {
+     "id": "dl/rag1",
+     "kind": "clip",
+     "from": "2026-12-28",
+     "to": "2026-12-28",
+     "title": "Falling body",
+     "note": "Joint limits stop limbs bending the wrong way (#63).",
+     "src": "Original side-by-side recording.",
+     "ratio": "640/648"
+    },
+    {
+     "id": "kori",
+     "kind": "clip",
+     "from": "2026-12-24",
+     "to": "2026-12-24",
+     "title": "Stand-in soldier to Kori model",
+     "note": null,
+     "src": "Original side-by-side recording, old and new build in the same moves.",
+     "ratio": "16/9"
+    },
+    {
+     "id": "sword",
+     "kind": "clip",
+     "from": "2026-12-24",
+     "to": "2026-12-24",
+     "title": "Sword fighting",
+     "note": null,
+     "src": "Original side-by-side recording, old and new build in the same moves.",
+     "ratio": "16/9"
+    },
+    {
+     "id": "hit",
+     "kind": "clip",
+     "from": "2026-12-24",
+     "to": "2026-12-24",
+     "title": "Hit impact",
+     "note": null,
+     "src": "Original side-by-side recording, old and new build in the same moves.",
+     "ratio": "16/9"
+    },
+    {
+     "id": "wounds",
+     "kind": "clip",
+     "from": "2026-12-24",
+     "to": "2026-12-24",
+     "title": "Wounds and bleeding",
+     "note": null,
+     "src": "Original side-by-side recording, old and new build in the same moves.",
+     "ratio": "16/9"
+    },
+    {
+     "id": "allies",
+     "kind": "clip",
+     "from": "2026-12-24",
+     "to": "2026-12-24",
+     "title": "Allies join a fight against three enemies",
+     "note": null,
+     "src": "Original side-by-side recording, old and new build in the same moves.",
+     "ratio": "16/9"
+    },
+    {
+     "id": "props",
+     "kind": "clip",
+     "from": "2026-12-24",
+     "to": "2026-12-24",
+     "title": "Breakable props",
+     "note": null,
+     "src": "Original side-by-side recording, old and new build in the same moves.",
+     "ratio": "16/9"
+    },
+    {
+     "id": "wallgrab",
+     "kind": "clip",
+     "from": "2026-12-24",
+     "to": "2026-12-24",
+     "title": "Grabbing a 2.4 m ledge",
+     "note": null,
+     "src": "Original side-by-side recording, old and new build in the same moves.",
+     "ratio": "16/9"
+    }
+   ]
+  },
+  {
+   "id": "forge",
+   "name": "Low-poly forge",
+   "about": "Low-poly game project in Godot.",
+   "entries": [
+    {
+     "id": "forge-ci",
+     "kind": "pair",
+     "from": "2026-12-30",
+     "to": "2026-12-30",
+     "title": "Automatic checks",
+     "note": "There were none. Now each change gets a smoke test, Web, Linux and Windows builds, and a Terraform check (#2).",
+     "src": "Screenshots of the project's GitHub Actions pages, Dec 30: main before the change, then the pull request's run.",
+     "ratio": "1440/813"
+    }
+   ]
+  },
+  {
+   "id": "map",
+   "name": "Artheria world map",
+   "about": "3D map and globe of the game world.",
+   "entries": [
+    {
+     "id": "map",
+     "kind": "pair",
+     "from": "2026-12-14",
+     "to": "2026-12-29",
+     "title": "World view",
+     "note": "The map fills the window and the tools moved into a drawer; labels overlap less.",
+     "src": "Captured Dec 30 from commits ebffebe and ab1eb79, same view.",
+     "ratio": "16/10",
+     "start": 58
+    }
+   ]
+  },
+  {
+   "id": "journal",
+   "name": "Prediction journal",
+   "about": "Log of forecasts and how they turned out.",
+   "entries": [
+    {
+     "id": "pred2",
+     "kind": "pair",
+     "from": "2026-11-19",
+     "to": "2026-11-25",
+     "title": "Second entry logged",
+     "note": null,
+     "src": "Captured Dec 30 from commits 5558bce and 0d14489, same view."
+    },
+    {
+     "id": "pred1",
+     "kind": "pair",
+     "from": "2026-11-07",
+     "to": "2026-11-19",
+     "title": "Plain page to steppe theme",
+     "note": null,
+     "src": "Captured Dec 30 from commits 75b1857 and 5558bce, same view."
+    }
+   ]
+  },
+  {
+   "id": "study",
+   "name": "Mike's Study App",
+   "about": "Practice quizzes and test history.",
+   "entries": [
+    {
+     "id": "study",
+     "kind": "pair",
+     "from": "2026-11-30",
+     "to": "2026-12-23",
+     "title": "Quiz page",
+     "note": "One class at first; now several classes, a daily start and editable sets.",
+     "src": "Captured Dec 30 from commits a5e553d and 7786aa8, same view."
+    }
+   ]
+  },
+  {
+   "id": "create",
+   "name": "Artheria Create",
+   "about": "Building module.",
+   "entries": [
+    {
+     "id": "create",
+     "kind": "pair",
+     "from": "2026-12-15",
+     "to": "2026-12-29",
+     "title": "Default house",
+     "note": "Redesigned toolbar. Props show as simple stand-ins because one loader could not be fetched here.",
+     "src": "Captured Dec 30 from commits 4213c71 and 4fc0404, same view."
+    }
+   ]
+  },
+  {
+   "id": "town",
+   "name": "Artheria Town 3D",
+   "about": "Generated 3D towns from the world map.",
+   "entries": [
+    {
+     "id": "town",
+     "kind": "pair",
+     "from": "2026-12-14",
+     "to": "2026-12-29",
+     "title": "Mangubat",
+     "note": "Doors, windows, pitched roofs and trees. Same town and camera.",
+     "src": "Captured Dec 30 from commits d1bdd62 and ea31d05, same view."
+    }
+   ]
+  },
+  {
+   "id": "pulse",
+   "name": "Meditation pulse",
+   "about": "Meditation timer.",
+   "entries": [
+    {
+     "id": "pulse2",
+     "kind": "pair",
+     "from": "2026-11-18",
+     "to": "2026-12-21",
+     "title": "Fade-out and silent ending added",
+     "note": null,
+     "src": "Captured Dec 30 from commits d368b3c and 6718f12, same view."
+    },
+    {
+     "id": "pulse1",
+     "kind": "pair",
+     "from": "2026-11-02",
+     "to": "2026-11-18",
+     "title": "First version to second",
+     "note": null,
+     "src": "Captured Dec 30 from commits a9cd971 and d368b3c, same view."
+    }
+   ]
+  },
+  {
+   "id": "sysmon",
+   "name": "C system monitor daemon",
+   "about": "Linux monitor daemon in C11.",
+   "entries": [
+    {
+     "kind": "num",
+     "title": "Test programs, all passing",
+     "points": [
+      [
+       "2026-12-17",
+       7
+      ],
+      [
+       "2026-12-29",
+       11
+      ]
+     ],
+     "note": "The four new ones came with the parser fuzzing and the ESP32 sensor source.",
+     "src": "Both versions built and run on Dec 30, commits 211b84c and 7645c04."
+    }
+   ]
+  },
+  {
+   "id": "monk",
+   "name": "Way of the Monk",
+   "about": "Webcam fitness and sparring game.",
+   "entries": [
+    {
+     "id": "monk",
+     "kind": "pair",
+     "from": "2026-12-08",
+     "to": "2026-12-29",
+     "title": "Start screen",
+     "note": "One camera button became controls, coaching choices and a way in without a webcam.",
+     "src": "Captured Dec 30 from commits 2c5499f and 060530c, same view.",
+     "ratio": "1280/720"
+    },
+    {
+     "kind": "num",
+     "title": "Automated tests",
+     "points": [
+      [
+       "2026-12-08",
+       0
+      ],
+      [
+       "2026-12-13",
+       195
+      ],
+      [
+       "2026-12-29",
+       222
+      ]
+     ],
+     "note": null,
+     "src": "Test cases counted in the source at each date's last commit."
+    }
+   ]
+  },
+  {
+   "id": "garage",
+   "name": "garage-health",
+   "about": "Car health tracker.",
+   "entries": [
+    {
+     "id": "garage",
+     "kind": "pair",
+     "from": "2026-11-07",
+     "to": "2026-12-29",
+     "title": "Health view of a 2001 Mustang",
+     "note": "The 3D car went from 100 parts to 133, on a new dark theme.",
+     "src": "Captured Dec 30 from commits 73a2fb5 and ce71e2c, same view.",
+     "ratio": "1280/720"
+    },
+    {
+     "kind": "num",
+     "title": "Automated tests",
+     "points": [
+      [
+       "2026-11-07",
+       0
+      ],
+      [
+       "2026-12-14",
+       52
+      ],
+      [
+       "2026-12-29",
+       87
+      ]
+     ],
+     "note": null,
+     "src": "Test cases counted in the source at each date's last commit."
+    }
+   ]
+  },
+  {
+   "id": "game",
+   "name": "Artheria Game",
+   "about": "Browser RPG.",
+   "entries": [
+    {
+     "id": "game",
+     "kind": "pair",
+     "from": "2026-10-16",
+     "to": "2026-12-29",
+     "title": "In the world, just after Begin",
+     "note": null,
+     "src": "Captured Dec 30 from commits e2209fa and e54b4c1, same view.",
+     "ratio": "960/600"
+    },
+    {
+     "id": "game-t",
+     "kind": "pair",
+     "from": "2026-10-16",
+     "to": "2026-12-29",
+     "title": "Title screen",
+     "note": null,
+     "src": "Captured Dec 30 from commits e2209fa and e54b4c1, same view.",
+     "ratio": "1280/720"
+    },
+    {
+     "kind": "num",
+     "title": "Automated tests",
+     "points": [
+      [
+       "2026-10-16",
+       0
+      ],
+      [
+       "2026-11-25",
+       27
+      ],
+      [
+       "2026-12-29",
+       76
+      ]
+     ],
+     "note": null,
+     "src": "Test cases counted in the source at each date's last commit."
+    }
+   ]
+  },
+  {
+   "id": "ttrpg",
+   "name": "TTRPG Session Tool",
+   "about": "Phone players and a DM screen for tabletop games.",
+   "entries": [
+    {
+     "id": "trp-ph",
+     "kind": "pair",
+     "from": "2026-11-12",
+     "to": "2026-12-29",
+     "title": "Player phone, Perception check",
+     "note": null,
+     "src": "Captured Dec 30 from commits 52a10a9 and 0d7ab99, same scripted session.",
+     "ratio": "780/1328"
+    },
+    {
+     "id": "trp-dm",
+     "kind": "pair",
+     "from": "2026-11-12",
+     "to": "2026-12-29",
+     "title": "DM screen in combat",
+     "note": "The new shot shows a bundled test hero, because the two players had not joined yet.",
+     "src": "Captured Dec 30 from commits 52a10a9 and 0d7ab99, same scripted session.",
+     "ratio": "1280/800"
+    }
+   ]
+  },
+  {
+   "id": "architect",
+   "name": "Artheria Architect",
+   "about": "Godot building tool. Exports to Delver and Iron Sparrow.",
+   "entries": [
+    {
+     "id": "arc-seed",
+     "kind": "pair",
+     "from": "2026-12-26",
+     "to": "2026-12-30",
+     "title": "Starter house",
+     "note": "Real roofs, doors and windows, weathered walls, a build budget and a person living in it.",
+     "src": "Captured Dec 30 from commits ef0bd4a and c93751c, same scene, drawn with the compatibility renderer.",
+     "ratio": "1280/720"
+    },
+    {
+     "id": "arc-tav",
+     "kind": "pair",
+     "from": "2026-12-26",
+     "to": "2026-12-30",
+     "title": "Tavern",
+     "note": "Same building with the new roof texture, lighting and tools.",
+     "src": "Captured Dec 30 from commits ef0bd4a and c93751c, same scene, drawn with the compatibility renderer.",
+     "ratio": "1280/720"
+    }
+   ]
+  },
+  {
+   "id": "compendium",
+   "name": "Artheria Compendium",
+   "about": "Lore library for the game world.",
+   "entries": [
+    {
+     "id": "com",
+     "kind": "pair",
+     "from": "2026-11-28",
+     "to": "2026-12-29",
+     "title": "Front page",
+     "note": "A plain list became a 3D library with a book for each subject.",
+     "src": "Captured Dec 30 from commits c5d0d55 and 6ac4149, same page.",
+     "ratio": "1280/720"
+    }
+   ]
+  },
+  {
+   "id": "calendar",
+   "name": "MikeyCalendar",
+   "about": "Calendar app, shown with demo data.",
+   "entries": [
+    {
+     "id": "cal",
+     "kind": "pair",
+     "from": "2026-11-30",
+     "to": "2026-12-29",
+     "title": "Month view",
+     "note": "Tasks panel and settings added.",
+     "src": "Captured Dec 30 from commits 596d892 and f3d135f, same view.",
+     "ratio": "1280/720"
+    }
+   ]
+  }
+ ],
+ "firsts": [
+  {
+   "id": "forge",
+   "name": "Low-poly forge",
+   "date": "2026-12-28",
+   "src": "Original screenshot from the repo.",
+   "w": 1000,
+   "h": 547
+  },
+  {
+   "id": "lang",
+   "name": "Language learning module",
+   "date": "2026-12-20",
+   "src": "Original screenshot from the repo.",
+   "w": 1000,
+   "h": 394
+  },
+  {
+   "id": "rel-1",
+   "name": "Artheria relation chart",
+   "date": "2026-12-17",
+   "src": "Captured Dec 30 from commit 9d8da93.",
+   "w": 1000,
+   "h": 563
+  },
+  {
+   "id": "td-1",
+   "name": "Tower defense module",
+   "date": "2026-12-17",
+   "src": "Captured Dec 30 from commit 0426692.",
+   "w": 1000,
+   "h": 703
+  },
+  {
+   "id": "rot-1",
+   "name": "Rotatable 2.5D character",
+   "date": "2026-12-26",
+   "src": "Captured Dec 30 from commit 02ce8dd.",
+   "w": 1000,
+   "h": 563
+  },
+  {
+   "id": "gam-1",
+   "name": "Gamble (roulette)",
+   "date": "2026-12-16",
+   "src": "Captured Dec 30 from commit ae98ed4.",
+   "w": 1000,
+   "h": 562
+  },
+  {
+   "id": "dec-1",
+   "name": "Decision journal",
+   "date": "2026-12-24",
+   "src": "Captured Dec 30 from commit f6f6a48.",
+   "w": 1000,
+   "h": 562
+  },
+  {
+   "id": "pay-1",
+   "name": "Pay period dashboard (sample data)",
+   "date": "2026-12-17",
+   "src": "Captured Dec 30 from commit 742a2ad.",
+   "w": 1000,
+   "h": 562
+  },
+  {
+   "id": "can-1",
+   "name": "Candor: Siege of Newharf",
+   "date": "2026-12-16",
+   "src": "Captured Dec 30 from commit ed1fbd5.",
+   "w": 960,
+   "h": 540
+  }
+ ],
+ "gaps": [
+  {
+   "name": "Haven",
+   "why": "Its 3D view is too heavy for the software renderer used here. Needs a machine with a real graphics card."
+  },
+  {
+   "name": "Lore repo, skills, notes repos",
+   "why": "Text only, so there is nothing to photograph."
+  }
+ ]
+}

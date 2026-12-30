@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Project progression</title>
+<meta name="description" content="Dated before and after pictures, clips and test counts of Michael Go's public coding projects.">
+<link rel="canonical" href="https://greiye.github.io/progression/">
+<link rel="icon" href="../MGoLogo.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Patrick+Hand&family=Schibsted+Grotesk:wght@400;600;800&display=swap">
+<style>
+:root{color-scheme:light;--bg:#dbe6dc;--card:#eef4ee;--ink:#1c2723;--soft:#465750;--line:#9db3a4;--bar:#2b6b5d;--mark:#ffcb2e}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#17201d;--card:#212d29;--ink:#e8f0ea;--soft:#acbdb4;--line:#4a5e55;--bar:#6fbfa9}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#17201d;--card:#212d29;--ink:#e8f0ea;--soft:#acbdb4;--line:#4a5e55;--bar:#6fbfa9}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px;scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
+.in{width:min(1180px,100% - 32px);margin-inline:auto}
+h1,h2,h3,p{margin:0;text-wrap:pretty}
+h1{font-weight:800;font-size:clamp(38px,6vw,68px);line-height:1;letter-spacing:-.025em}
+h2{font-weight:800;font-size:clamp(28px,3.6vw,40px);line-height:1.1;letter-spacing:-.015em}
+h3{font-weight:600;font-size:19px;line-height:1.3}
+p{max-width:64ch}
+a{color:inherit;text-underline-offset:3px}
+button{font:inherit;font-weight:600;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:6px;min-height:44px;padding:0 14px;cursor:pointer;touch-action:manipulation}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+header{padding:clamp(24px,4vw,48px) 0 clamp(24px,3vw,40px)}
+.top{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:end;justify-content:space-between;margin-bottom:22px}
+.top p{margin-top:10px}.back{margin-bottom:18px}
+.mode{display:flex}.mode button:first-child{border-radius:6px 0 0 6px}.mode button:last-child{border-radius:0 6px 6px 0;border-left:0}
+nav{position:sticky;top:0;z-index:5;background:var(--ink);color:var(--bg)}
+nav div{display:flex;overflow-x:auto;scrollbar-width:none}
+nav a{flex:none;padding:0 13px;line-height:48px;text-decoration:none}
+nav a:first-child{margin-left:-13px}
+nav a[aria-current]{box-shadow:inset 0 -4px var(--mark)}
+nav :focus-visible{outline-color:var(--mark);outline-offset:-4px}
+section{padding:clamp(36px,5vw,68px) 0 0}
+section>p{margin-top:6px;color:var(--soft)}
+.entry{position:relative;padding:28px 0 0}
+.when{font:400 24px/1.1 "Patrick Hand",cursive;margin-bottom:8px}
+.stage{position:relative;overflow:hidden;border-radius:6px;background:#0e1412;margin:10px 0;aspect-ratio:var(--r);max-width:calc(82vh*(var(--r)))}
+.stage img,.stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:cover}
+.stage .old{clip-path:inset(0 calc(100% - var(--x)) 0 0)}
+.stage::after{content:"";position:absolute;inset:0 auto 0 var(--x);width:4px;margin-left:-2px;background:var(--mark);pointer-events:none}
+.grip{position:absolute;left:var(--x);top:50%;width:44px;height:44px;margin:-22px;border-radius:50%;background:var(--mark);pointer-events:none;display:grid;place-items:center}
+.grip svg{width:24px;fill:none;stroke:#1c2723;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.stage input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;touch-action:pan-y}
+.stage:has(input:focus-visible){outline:3px solid var(--ink);outline-offset:3px}
+.tag{position:absolute;bottom:10px;padding:3px 9px;border-radius:4px;background:#0e1412d9;color:#fff;font-size:14px;font-weight:600;line-height:1.4;pointer-events:none}
+.tag.b{left:10px}.tag.a{right:10px}
+.side .stage{overflow:visible;background:none;aspect-ratio:auto;max-width:none;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.side .stage>*{position:static}
+.side .stage img,.side .stage canvas{height:auto;border-radius:6px;clip-path:none}
+.side .stage .old{order:-1}.side .clip canvas{grid-column:1/-1}
+.side .grip,.side .stage input,.side .stage::after{display:none}
+.side .tag{background:none;color:var(--ink);padding:0;margin-top:-4px}
+.play{margin-right:12px}
+.one{margin:10px 0;border-radius:6px;width:100%;height:auto;display:block;background:#0e1412}
+.note{margin-top:4px}
+.src{font-size:15px;color:var(--soft);margin-top:4px}
+.nums{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px 14px;align-items:center;margin:12px 0;max-width:720px}
+.nums i{display:block;height:14px;min-width:2px;background:var(--bar);border-radius:0 4px 4px 0}
+.nums b{font-variant-numeric:tabular-nums}
+.nums .when{margin:0;font-size:20px}
+.firsts{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr));gap:28px 20px;margin-top:20px}
+dl{margin:20px 0 0;border-top:1px solid var(--line)}
+dl div{padding:14px 0;border-bottom:1px solid var(--line);display:grid;gap:2px 28px}
+dt{font-weight:600}dd{margin:0;color:var(--soft);max-width:70ch}
+footer{padding:48px 0 64px;color:var(--soft);font-size:15px}
+@media(min-width:860px){
+.entry{padding:36px 0 0 172px}
+.entry::before{content:"";position:absolute;left:140px;top:0;bottom:0;width:2px;background:var(--line)}
+.entry>.when{position:absolute;left:0;top:36px;width:128px;text-align:right}
+.entry>.when::after{content:"";position:absolute;right:-24px;top:13px;width:18px;height:3px;background:var(--ink)}
+dl div{grid-template-columns:minmax(0,1fr) minmax(0,2fr)}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style></head><body>
+<header class="in"><p class="back"><a href="../">Michael Go, all projects</a></p><div class="top"><div><h1>Project progression</h1><p id="lead">Loading the projects…</p></div>
+<div class="mode" role="group" aria-label="How to compare"><button data-m="" aria-pressed="true">Slider</button><button data-m="side" aria-pressed="false">Side by side</button></div></div><div id="hero"></div></header>
+<nav aria-label="Projects"><div class="in" id="nav"></div></nav>
+<main class="in" id="main"></main>
+<footer class="in" id="foot"></footer>
+<script>{
+const $=i=>document.getElementById(i);
+const el=(t,c,...k)=>{const e=document.createElement(t);if(c)e.className=c;e.append(...k.filter(x=>x!=null));return e};
+const day=d=>new Date(d+'T12:00').toLocaleDateString('en-US',{month:'short',day:'numeric'}).replace(' ','\u00a0');
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches,side=()=>document.body.classList.contains('side');
+const draws=[];
+const lazy=new IntersectionObserver(es=>es.forEach(e=>e.target._see?.(e.isIntersecting)),{rootMargin:'300px'});
+function stage(n,eager){
+ const s=el('div','stage'+(n.kind=='clip'?' clip':'')),x=n.start??50;s.style.setProperty('--x',x+'%');s.style.setProperty('--r',n.ratio||'16/9');
+ const r=el('input');r.type='range';r.min=0;r.max=100;r.step=1;r.value=x;r.setAttribute('aria-label','Compare before and after: '+n.title);
+ let draw=()=>{};
+ if(n.kind=='pair'){for(const[k,c]of[['b','new'],['a','old']]){const i=el('img',c);i.src=`m/${n.id}-${k}.${n.ext||'webp'}`;i.alt=`${n.title}, ${k=='a'?'before':'after'}`;i.loading=eager?'eager':'lazy';i.decoding='async';s.append(i)}}
+ const grip=el('span','grip');grip.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/></svg>';
+ let out=[s];
+ if(n.kind=='clip'){
+  const v=el('video'),c=el('canvas'),g=c.getContext('2d'),b=el('button','play','Play');let on=!still,seen=false;
+  v.muted=v.loop=v.playsInline=true;v.preload='metadata';c.setAttribute('role','img');c.setAttribute('aria-label',n.title+', old and new build in the same moves');
+  draw=()=>{const W=v.videoWidth/2,H=v.videoHeight;if(!W)return;const w=side()?W*2:W;if(c.width!=w||c.height!=H){c.width=w;c.height=H}
+   if(side())return g.drawImage(v,0,0);const p=Math.round(W*r.value/100);if(p)g.drawImage(v,0,0,p,H,0,0,p,H);if(p<W)g.drawImage(v,W+p,0,W-p,H,p,0,W-p,H)};
+  const tick=()=>{draw();if(!v.paused)v.requestVideoFrameCallback?v.requestVideoFrameCallback(tick):requestAnimationFrame(tick)};
+  const set=()=>{b.textContent=on?'Pause':'Play';if(on&&seen)v.play().then(tick,()=>{on=false;b.textContent='Play'});else v.pause()};
+  v.onloadeddata=v.onseeked=draw;b.onclick=()=>{on=!on;set()};
+  s._see=y=>{seen=y;if(y&&!v.src)v.src=`m/${n.id}.mp4`;set()};lazy.observe(s);s.append(c);draws.push(draw);out.push(b)}
+ r.oninput=()=>{s.style.setProperty('--x',r.value+'%');draw()};
+ s.append(el('span','tag b','Before'),el('span','tag a','After'),grip,r);return out}
+function body(n){
+ if(n.kind=='num'){const m=Math.max(...n.points.map(p=>p[1])),g=el('div','nums');
+  for(const[d,v,l]of n.points){const i=el('i');i.style.width=v/m*100+'%';g.append(el('span','when',day(d)),el('span','',i),el('b','',l||String(v)))}return[g]}
+ return stage(n)}
+const words=n=>[n.note&&el('p','note',n.note),n.src&&el('p','src',n.src)].filter(Boolean);
+const when=n=>n.kind=='num'?day(n.points[0][0])+' to '+day(n.points.at(-1)[0]):n.from==n.to?day(n.to):day(n.from)+' to '+day(n.to);
+const sec=(id,h,p)=>{const s=el('section','',el('h2','',h),el('p','',p));s.id=id;$('main').append(s);const a=el('a','',h);a.href='#'+id;$('nav').append(a);return s};
+async function go(){
+ const d=await(await fetch('projects.json')).json();
+ const pics=d.projects.filter(p=>p.entries.some(e=>e.kind!='num')).length;
+ $('lead').textContent=`${pics} projects have a real before and after, ${d.projects.length-pics} more ${d.projects.length-pics==1?'has':'have'} test counts. ${d.firsts.length} have a first shot waiting for its after.`;
+ const all=d.projects.flatMap(p=>p.entries.map(e=>({...e,p}))),h=all.find(e=>e.id==d.hero);
+ if(h)$('hero').append(...stage(h,true),el('p','note',`${h.p.name}, ${when(h)}. ${h.title}.`));
+ for(const p of d.projects){const s=sec(p.id,p.name,p.about);
+  for(const n of[...p.entries].sort((a,b)=>(b.to||b.points.at(-1)[0]).localeCompare(a.to||a.points.at(-1)[0])))if(n!==h)s.append(el('article','entry',el('div','when',when(n)),el('h3','',n.title),...body(n),...words(n)));
+  if(p.more){const a=el('a','',p.more[0]);a.href=p.more[1];a.target='_blank';a.rel='noopener';s.append(el('p','entry',a))}}
+ const f=sec('first','First shots','Saved now as the before for the next change.'),g=el('div','firsts');f.append(g);
+ for(const n of d.firsts){const i=el('img','one');i.src=`m/${n.id}.webp`;i.alt=n.name;i.loading='lazy';i.width=n.w;i.height=n.h;g.append(el('article','',el('div','when',day(n.date)),el('h3','',n.name),i,el('p','src',n.src)))}
+ const q=sec('gaps','No picture yet','Left empty until a real version can be captured.'),l=el('dl');q.append(l);
+ for(const n of d.gaps)l.append(el('div','',el('dt','',n.name),el('dd','',n.why)));
+ $('foot').textContent=`Updated ${day(d.updated)}, 2026. “Captured” means an old commit was run again on that day; “original” means the picture was taken when the version was current. No picture is edited or recreated.`;
+ const links=[...$('nav').children],spy=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting)for(const a of links){const y=a.hash=='#'+e.target.id;y?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current');if(y)$('nav').scrollTo({left:a.offsetLeft-$('nav').offsetLeft-40})}},{rootMargin:'-25% 0px -70%'});
+ document.querySelectorAll('section').forEach(s=>spy.observe(s));
+ if(/^#[\w-]+$/.test(location.hash))$(location.hash.slice(1))?.scrollIntoView()}
+document.querySelector('.mode').onclick=e=>{const b=e.target.closest('button');if(!b)return;document.body.classList.toggle('side',!!b.dataset.m);for(const x of b.parentNode.children)x.setAttribute('aria-pressed',x==b);draws.forEach(f=>f())};
+go().catch(()=>{$('lead').textContent='The project list did not load. Reload the page to try again.'})
+}</script></body></html>
