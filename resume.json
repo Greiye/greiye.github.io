@@ -248,7 +248,7 @@
     {
       "name": "Building Module",
       "description": "Engine-agnostic building system shared by my games: blocks, walls and rooms, snapping pieces and terrain on one structural-integrity graph with collapse, a pawn builder, first-person walker and seeded interior generator. Exports buildings as files that Iron Sparrow places in its generated city districts.",
-      "url": "https://greiye.github.io/BuildingModule/",
+      "url": "https://greiye.github.io/Artheria-Create/",
       "keywords": [
         "JavaScript",
         "three.js",
@@ -256,7 +256,7 @@
         "esbuild",
         "node:test"
       ],
-      "repository": "https://github.com/Greiye/BuildingModule"
+      "repository": "https://github.com/Greiye/Artheria-Create"
     },
     {
       "name": "Character Designer",
@@ -295,7 +295,7 @@
     {
       "name": "Artheria Lore Repo",
       "description": "Markdown canon for the world of Artheria, read by every Artheria game and tool.",
-      "url": "https://greiye.github.io/Artheria-Lore-Repo-2027/",
+      "url": "https://github.com/Greiye/Artheria-Lore-Repo-2027",
       "keywords": [
         "Markdown",
         "GitHub Actions"
@@ -305,7 +305,7 @@
     {
       "name": "Artheria Map",
       "description": "World map with flat-to-globe terrain, layers, weather, seeded towns and interiors.",
-      "url": "https://greiye.github.io/artheria-map/",
+      "url": "https://github.com/Greiye/artheria-map",
       "keywords": [
         "three.js",
         "Procedural generation"
@@ -335,7 +335,7 @@
     {
       "name": "Biweekly Spending Dashboard",
       "description": "React dashboard splitting spending into two-week pay periods, with synthetic sample data.",
-      "url": "https://greiye.github.io/Payperiod-Dashboard/",
+      "url": "https://github.com/Greiye/Payperiod-Dashboard",
       "keywords": [
         "React",
         "Vite",
@@ -346,7 +346,7 @@
     {
       "name": "Personal Calendar",
       "description": "Client-only calendar on the Google Calendar and Tasks APIs with browser OAuth.",
-      "url": "https://greiye.github.io/MikeyCalendar/",
+      "url": "https://github.com/Greiye/MikeyCalendar",
       "keywords": [
         "React",
         "TypeScript",
@@ -357,7 +357,7 @@
     {
       "name": "sysmon-c",
       "description": "Linux system monitor daemon in C11 under systemd with a watchdog and hardened sandbox.",
-      "url": "https://greiye.github.io/C-System-Monitor-Daemon/",
+      "url": "https://github.com/Greiye/C-System-Monitor-Daemon",
       "keywords": [
         "C11",
         "systemd",
@@ -368,7 +368,7 @@
     {
       "name": "Skills Inventory",
       "description": "Evidence-backed skill levels with schema validation, tests and automated rebuilds.",
-      "url": "https://greiye.github.io/skills/",
+      "url": "https://greiye.github.io/skills-cv/",
       "keywords": [
         "JSON Schema",
         "pytest",
@@ -379,17 +379,17 @@
     {
       "name": "Parkour Movement",
       "description": "Reusable Godot 4.3 C# parkour module driven by one agility rating.",
-      "url": "https://greiye.github.io/Parkour-Movement/",
+      "url": "https://github.com/Greiye/Artheria-Delver",
       "keywords": [
         "Godot",
         "C#"
       ],
-      "repository": "https://github.com/Greiye/Parkour-Movement"
+      "repository": "https://github.com/Greiye/Artheria-Delver"
     },
     {
       "name": "Table Stakes Roulette",
       "description": "Drop-in React roulette module with a tested, seedable engine.",
-      "url": "https://greiye.github.io/Gamble/",
+      "url": "https://github.com/Greiye/Gamble",
       "keywords": [
         "React",
         "node:test"
