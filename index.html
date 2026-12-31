@@ -603,10 +603,16 @@
     #drive { position: fixed; inset: 0; width: 100%; height: 100%; border: 0; z-index: 0; pointer-events: none; opacity: .55; transition: opacity .35s; }
     #takeKeys { position: fixed; left: 10px; bottom: 10px; z-index: 6; border: 1px solid var(--line); background: #17191acc; padding: 6px 9px; cursor: pointer; opacity: .65; }
     #takeKeys:hover, #takeKeys:focus-visible { opacity: 1; border-color: var(--gold); }
-    #driveToggle { position: fixed; left: 56px; bottom: 10px; z-index: 6; border: 1px solid var(--line); background: #17191acc; color: var(--ink); padding: 6px 9px; cursor: pointer; opacity: .65; }
-    #driveToggle:hover, #driveToggle:focus-visible { opacity: 1; border-color: var(--gold); }
+    #driveToggle { position: fixed; left: 8px; bottom: 6px; z-index: 6; width: 68px; border: 1px solid var(--line); border-radius: 10px; background: #17191ae6; padding: 1px; cursor: pointer; }
+    #driveToggle svg { display: block; width: 100%; }
+    #driveToggle text { fill: var(--muted); font: 8px 'Oswald', sans-serif; letter-spacing: .08em; text-anchor: middle; }
+    #driveToggle:hover, #driveToggle:focus-visible { border-color: var(--gold); }
+    #driveToggle .cylinder { transform: rotate(45deg); transform-origin: 32px 32px; transition: transform .3s cubic-bezier(.3,1.6,.5,1); }
+    #driveToggle .lamp { fill: #7dff8a; filter: drop-shadow(0 0 3px #7dff8a); }
+    #driveToggle[aria-checked="false"] .cylinder { transform: rotate(-45deg); }
+    #driveToggle[aria-checked="false"] .lamp { fill: #4a2020; filter: none; }
+    #takeKeys { left: 84px; line-height: 0; background: #17191a; opacity: .9; }
     body.no-drive #drive, body.no-drive #takeKeys { display: none; }
-    body.no-drive #driveToggle { left: 10px; }
     body.driving #driveToggle { visibility: hidden; }
     body.driving { overflow: hidden; }
     body.driving #drive { z-index: 5; opacity: 1; pointer-events: auto; }
@@ -836,8 +842,15 @@
 </head>
 <body>
   <iframe id="drive" src="house-blend.html?bg" title="Background: a gray Mustang driving" tabindex="-1" aria-hidden="true"></iframe>
-  <button id="takeKeys" type="button" title="Take the keys (drive the Mustang)" aria-label="Take the keys">🔑</button>
-  <button id="driveToggle" type="button" aria-pressed="true" title="Turn the background drive on or off">🚗 On</button>
+  <button id="takeKeys" type="button" title="Grab the wheel (drive the Mustang)" aria-label="Drive the Mustang"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="#d8d4ca" stroke-width="2.5"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 12v9"/></svg></button>
+  <button id="driveToggle" type="button" role="switch" aria-checked="true" aria-label="Ignition: background drive" title="Turn the key: background drive on or off">
+    <svg viewBox="0 0 64 56" aria-hidden="true">
+      <text x="9" y="11">OFF</text><text x="55" y="11">ON</text>
+      <circle cx="32" cy="32" r="20" fill="#8b9097"/><circle cx="32" cy="32" r="17" fill="#c9ced6"/><circle cx="32" cy="32" r="12" fill="#6d727a"/>
+      <g class="cylinder"><rect x="29.5" y="22" width="5" height="20" rx="1.5" fill="#0b0b0c"/><rect x="34" y="27" width="2" height="3" fill="#0b0b0c"/><rect x="34" y="34" width="2" height="2" fill="#0b0b0c"/></g>
+      <circle class="lamp" cx="32" cy="7" r="3"/>
+    </svg>
+  </button>
   <main class="shell">
     <header class="profile">
       <div class="profile-archive">
@@ -1279,8 +1292,7 @@
     const driveToggle = document.getElementById('driveToggle');
     function showDrive(on) {
       document.body.classList.toggle('no-drive', !on);
-      driveToggle.setAttribute('aria-pressed', on);
-      driveToggle.textContent = on ? '🚗 On' : '🚗 Off';
+      driveToggle.setAttribute('aria-checked', on);
       // unload the frame when off so it costs nothing
       if (on && !driveFrame.getAttribute('src')) driveFrame.src = 'house-blend.html?bg';
       if (!on) driveFrame.removeAttribute('src'), driveFrame.contentWindow.location.replace('about:blank');
