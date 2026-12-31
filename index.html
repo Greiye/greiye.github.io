@@ -601,22 +601,19 @@
     }
 
     #drive { position: fixed; inset: 0; width: 100%; height: 100%; border: 0; z-index: 0; pointer-events: none; opacity: .55; transition: opacity .35s; }
-    #takeKeys { position: fixed; left: 10px; bottom: 10px; z-index: 6; border: 1px solid var(--line); background: #17191acc; padding: 6px 9px; cursor: pointer; opacity: .65; }
-    #takeKeys:hover, #takeKeys:focus-visible { opacity: 1; border-color: var(--gold); }
     #driveToggle { position: fixed; left: 8px; bottom: 6px; z-index: 6; width: 68px; border: 1px solid var(--line); border-radius: 10px; background: #17191ae6; padding: 1px; cursor: pointer; }
     #driveToggle svg { display: block; width: 100%; }
     #driveToggle text { fill: var(--muted); font: 8px 'Oswald', sans-serif; letter-spacing: .08em; text-anchor: middle; }
     #driveToggle:hover, #driveToggle:focus-visible { border-color: var(--gold); }
-    #driveToggle .cylinder { transform: rotate(45deg); transform-origin: 32px 32px; transition: transform .3s cubic-bezier(.3,1.6,.5,1); }
+    #driveToggle .cylinder { transform-origin: 32px 32px; transition: transform .3s cubic-bezier(.3,1.6,.5,1); }
     #driveToggle .lamp { fill: #7dff8a; filter: drop-shadow(0 0 3px #7dff8a); }
-    #driveToggle[aria-checked="false"] .cylinder { transform: rotate(-45deg); }
-    #driveToggle[aria-checked="false"] .lamp { fill: #4a2020; filter: none; }
-    #takeKeys { left: 84px; line-height: 0; background: #17191a; opacity: .9; }
-    body.no-drive #drive, body.no-drive #takeKeys { display: none; }
-    body.driving #driveToggle { visibility: hidden; }
+    #driveToggle[data-pos="off"] .cylinder { transform: rotate(-50deg); }
+    #driveToggle[data-pos="off"] .lamp { fill: #4a2020; filter: none; }
+    #driveToggle[data-pos="drive"] .cylinder { transform: rotate(50deg); }
+    #driveToggle[data-pos="drive"] .lamp { fill: #ffd58a; filter: drop-shadow(0 0 3px #ffd58a); }
+    body.no-drive #drive { display: none; }
     body.driving { overflow: hidden; }
     body.driving #drive { z-index: 5; opacity: 1; pointer-events: auto; }
-    body.driving #takeKeys { visibility: hidden; }
     .profile, .main-frame { background: rgba(22,24,26,.78) !important; }
     .shell { position: relative; z-index: 1; }
 
@@ -842,10 +839,9 @@
 </head>
 <body>
   <iframe id="drive" src="house-blend.html?bg" title="Background: a gray Mustang driving" tabindex="-1" aria-hidden="true"></iframe>
-  <button id="takeKeys" type="button" title="Grab the wheel (drive the Mustang)" aria-label="Drive the Mustang"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="#d8d4ca" stroke-width="2.5"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 12v9"/></svg></button>
-  <button id="driveToggle" type="button" role="switch" aria-checked="true" aria-label="Ignition: background drive" title="Turn the key: background drive on or off">
+  <button id="driveToggle" type="button" data-pos="on">
     <svg viewBox="0 0 64 56" aria-hidden="true">
-      <text x="9" y="11">OFF</text><text x="55" y="11">ON</text>
+      <text x="9" y="11">OFF</text><text x="55" y="11">GO</text>
       <circle cx="32" cy="32" r="20" fill="#8b9097"/><circle cx="32" cy="32" r="17" fill="#c9ced6"/><circle cx="32" cy="32" r="12" fill="#6d727a"/>
       <g class="cylinder"><rect x="29.5" y="22" width="5" height="20" rx="1.5" fill="#0b0b0c"/><rect x="34" y="27" width="2" height="3" fill="#0b0b0c"/><rect x="34" y="34" width="2" height="2" fill="#0b0b0c"/></g>
       <circle class="lamp" cx="32" cy="7" r="3"/>
@@ -1238,7 +1234,7 @@
     });
 
     document.addEventListener('keydown', event => {
-      if (document.body.classList.contains('driving')) return event.key === 'Escape' && setDriving(false);
+      if (document.body.classList.contains('driving')) return event.key === 'Escape' && setIgnition('on');
       if (event.target.matches('input')) { if (event.key === 'Escape') event.target.blur(); return; }
       if (event.ctrlKey || event.metaKey || event.altKey) return;
       if (event.key === 'g' || event.key === 'G') return graph.toggle();
@@ -1277,32 +1273,33 @@
 
     // ---------- Mustang background: idles on its own, take the keys to drive ----------
     const driveFrame = document.getElementById('drive');
-    const takeKeys = document.getElementById('takeKeys');
-    function setDriving(on) {
-      if (!driveFrame.contentWindow.setKeys) return;
-      document.body.classList.toggle('driving', on);
-      driveFrame.tabIndex = on ? 0 : -1;
-      driveFrame.setAttribute('aria-hidden', !on);
-      if (on) driveFrame.contentWindow.focus();
-      driveFrame.contentWindow.setKeys(on);
-      if (!on) takeKeys.focus();
-    }
-    window.exitDrive = () => setDriving(false);
-    takeKeys.addEventListener('click', () => setDriving(true));
-    const driveToggle = document.getElementById('driveToggle');
-    function showDrive(on) {
-      document.body.classList.toggle('no-drive', !on);
-      driveToggle.setAttribute('aria-checked', on);
+    const ignition = document.getElementById('driveToggle');
+    const titles = {off: 'Start the Mustang', on: 'Take the wheel', drive: 'Switch the Mustang off'};
+    // one key, three positions: off → on (background) → drive → off
+    function setIgnition(pos) {
+      if (pos === 'drive' && !driveFrame.contentWindow.setKeys) return;
+      const was = ignition.dataset.pos;
+      ignition.dataset.pos = pos;
+      ignition.title = titles[pos];
+      ignition.setAttribute('aria-label', 'Ignition: ' + titles[pos]);
+      document.body.classList.toggle('driving', pos === 'drive');
+      document.body.classList.toggle('no-drive', pos === 'off');
+      driveFrame.tabIndex = pos === 'drive' ? 0 : -1;
+      driveFrame.setAttribute('aria-hidden', pos !== 'drive');
+      if (pos === 'drive') driveFrame.contentWindow.setKeys(true);
+      else if (was === 'drive' && pos === 'on') driveFrame.contentWindow.setKeys(false);
       // unload the frame when off so it costs nothing
-      if (on && !driveFrame.getAttribute('src')) driveFrame.src = 'house-blend.html?bg';
-      if (!on) driveFrame.removeAttribute('src'), driveFrame.contentWindow.location.replace('about:blank');
+      if (pos === 'off') driveFrame.contentWindow.location.replace('about:blank');
+      else if (was === 'off') driveFrame.contentWindow.location.replace('house-blend.html?bg');
+      try { localStorage.setItem('drive', pos === 'off' ? 'off' : 'on'); } catch (e) {}
     }
-    driveToggle.addEventListener('click', () => {
-      const on = document.body.classList.contains('no-drive');
-      showDrive(on);
-      try { localStorage.setItem('drive', on ? 'on' : 'off'); } catch (e) {}
-    });
-    try { if (localStorage.getItem('drive') === 'off') showDrive(false); } catch (e) {}
+    window.exitDrive = () => setIgnition('on');
+    ignition.addEventListener('click', () => setIgnition({off: 'on', on: 'drive', drive: 'off'}[ignition.dataset.pos]));
+    let saved = null;
+    try { saved = localStorage.getItem('drive'); } catch (e) {}
+    ignition.title = titles.on;
+    ignition.setAttribute('aria-label', 'Ignition: ' + titles.on);
+    if (saved === 'off') setIgnition('off');
 
     // ---------- Relation map (force-directed graph in a toggleable window) ----------
     const graph = (() => {
