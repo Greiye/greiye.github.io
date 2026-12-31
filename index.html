@@ -832,6 +832,33 @@
       .sigil { font-size: 2.6rem; }
     }
 
+    /* coffee */
+    .namerow { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .coffee { position: relative; border: 0; background: none; padding: 0; width: 44px; height: 44px; cursor: pointer; }
+    .coffee svg { width: 100%; height: 100%; }
+    .coffee .steam { animation: steam 2.2s ease-in-out infinite; }
+    .coffee .s2 { animation-delay: -1.1s; }
+    @keyframes steam { 0% { opacity: 0; transform: translateY(2px); } 50% { opacity: .8; } 100% { opacity: 0; transform: translateY(-2px); } }
+    .coffee .order { position: absolute; left: 50%; top: 100%; translate: -50% 0; z-index: 7; width: max-content; max-width: 180px; border: 1px solid var(--gold); background: #17191a; color: #fff; padding: 4px 8px; font-size: .72rem; opacity: 0; visibility: hidden; transition: opacity .2s, visibility .2s; }
+    .coffee:hover .order, .coffee:focus-visible .order, .coffee[aria-expanded="true"] .order { opacity: 1; visibility: visible; }
+    /* black card */
+    .facecard { display: grid; width: min(300px, 90vw); aspect-ratio: 1.6; border: 0; padding: 0; background: none; cursor: pointer; transform-style: preserve-3d; transition: transform .7s; }
+    .facecard[aria-pressed="true"] { transform: rotateY(180deg); }
+    .facecard .face { grid-area: 1 / 1; display: flex; flex-direction: column; justify-content: space-between; align-items: flex-start; text-align: left; border: 1px solid #777; border-radius: 14px; padding: 14px; color: #e8e8e8; font-size: .74rem; letter-spacing: .08em; backface-visibility: hidden; -webkit-backface-visibility: hidden; background: linear-gradient(120deg, #0d0d0d 40%, #3b3b3b 50%, #0d0d0d 60%) 0 / 250% 100%; animation: shine 5s linear infinite; }
+    .facecard i { font-style: normal; font-size: 2rem; color: var(--gold); }
+    .facecard .back { transform: rotateY(180deg); justify-content: center; line-height: 1.9; }
+    @keyframes shine { to { background-position: -250% 0; } }
+    /* d20 */
+    .d20 { position: fixed; inset: 0; z-index: 30; display: grid; place-items: center; pointer-events: none; }
+    .d20[hidden] { display: none; }
+    .d20 svg { width: 140px; filter: drop-shadow(0 12px 24px #000c); animation: tumble .9s cubic-bezier(.2,.7,.3,1) both; }
+    .d20 text { fill: #fff; font: 600 22px 'Cinzel', serif; text-anchor: middle; }
+    .d20.crit svg { filter: drop-shadow(0 0 26px #ffd58a); }
+    @keyframes tumble { from { transform: translate(-40vw, -20vh) rotate(-900deg) scale(.5); } 70% { transform: translate(0, 0) rotate(20deg) scale(1.1); } to { transform: none; } }
+    /* blueprint relation map */
+    .graph-window { background-color: #0f3a63 !important; background-image: linear-gradient(rgba(190,225,255,.10) 1px, transparent 1px), linear-gradient(90deg, rgba(190,225,255,.10) 1px, transparent 1px); background-size: 22px 22px; border-color: #bfe1ff !important; }
+    .graph-window .graph-head, .graph-window .graph-legend { border-color: rgba(190,225,255,.35); color: #d9edff; }
+
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; animation-delay: 0s !important; transition-duration: .01ms !important; }
     }
@@ -853,7 +880,14 @@
         <img class="portfolio-qr qr-popout" src="qr/home-anim.webp" data-full="qr/home-anim.webp" alt="Animated QR code portrait of Michael Go" />
         <div class="profile-archive-copy">
           <p class="eyebrow">Portfolio Archive</p>
-          <h1>Michael Go</h1>
+          <div class="namerow"><h1>Michael Go</h1>
+          <button class="coffee" id="coffee" type="button" aria-expanded="false" aria-label="Coffee order">
+            <svg viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true">
+              <g class="steam" fill="#d8d4ca"><rect x="4" y="3" width="1" height="2"/><rect x="5" y="1" width="1" height="2"/></g>
+              <g class="steam s2" fill="#d8d4ca"><rect x="7" y="3" width="1" height="2"/><rect x="8" y="1" width="1" height="2"/></g>
+              <rect x="2" y="7" width="10" height="7" fill="#f4f0e8"/><rect x="3" y="14" width="8" height="1" fill="#f4f0e8"/><rect x="12" y="8" width="2" height="1" fill="#f4f0e8"/><rect x="13" y="9" width="1" height="2" fill="#f4f0e8"/><rect x="12" y="11" width="2" height="1" fill="#f4f0e8"/><rect x="3" y="8" width="8" height="2" fill="#5a3218"/>
+            </svg><span class="order">Triple shot, no foam, super hot.</span>
+          </button></div>
           <p class="tagline">Software Engineering student at WGU · Experienced in directing AI coding agents · Las Vegas, NV · Open to internships and junior software engineering roles</p>
           <p class="role-fit">Target: internship / junior software engineering · Las Vegas or remote preference</p>
           <p class="offduty"><b>Off the clock</b><span id="offduty">worldbuilding Artheria</span></p>
@@ -886,7 +920,7 @@
           <input class="search" id="search" type="search" placeholder="Search projects" aria-label="Search projects" />
           <button class="random ghost" id="sort" type="button" aria-pressed="false" title="Sort by last edited date">Recent first</button>
           <button class="random" id="graphToggle" type="button" aria-pressed="false" aria-controls="graphWindow" title="Toggle the relation map (G)">Relation map</button>
-          <button class="random ghost" id="random" type="button">Surprise me</button>
+          <button class="random ghost" id="random" type="button">🎲 Surprise me</button>
         </div>
       </div>
       <div class="content">
@@ -896,6 +930,10 @@
     </section>
 
     <footer>
+      <button class="facecard" id="facecard" type="button" aria-pressed="false" aria-label="Flip the face card">
+        <span class="face front"><b>NO LIMIT · FACE CARD</b><i>▦</i><b>MICHAEL GO</b></span>
+        <span class="face back">Never declines.<br>No annual fee · 3× points on steak dinners<br>0% interest in drama, 100% interest in you<br>Tap to pay: a step down from heaven</span>
+      </button>
       <div class="versions" aria-label="Site versions">
         <span class="here">v4 · Dec 2026 · this page</span>
         <a href="house-blend.html">☕ the full road trip</a>
@@ -920,6 +958,10 @@
     <canvas id="graphCanvas"></canvas>
     <div class="graph-legend" id="graphLegend"></div>
   </section>
+
+  <div class="d20" id="d20" aria-hidden="true" hidden>
+    <svg viewBox="0 0 100 100"><polygon points="50,3 91,26 91,74 50,97 9,74 9,26" fill="#8a2f2a" stroke="#d7ca9b" stroke-width="2"/><polygon points="50,20 78,68 22,68" fill="#a83b34" stroke="#d7ca9b" stroke-width="1.5"/><path d="M50 3V20M91 26L50 20 9 26M91 74L78 68 91 26M9 74L22 68 9 26M50 97L22 68M50 97L78 68" stroke="#d7ca9b" stroke-width="1" fill="none"/><text x="50" y="59">20</text></svg>
+  </div>
 
   <dialog class="qr-modal" id="qrModal">
     <div class="qr-modal-head">
@@ -1230,7 +1272,16 @@
       if (!matches.length) return;
       const choices = matches.filter(project => project !== activeProject);
       const pool = choices.length ? choices : matches;
-      selectProject(pool[Math.floor(Math.random() * pool.length)]);
+      const pick = pool[Math.floor(Math.random() * pool.length)];
+      if (reducedMotion.matches) return selectProject(pick);
+      const die = document.getElementById('d20');
+      if (!die.hidden) return;
+      const roll = 1 + Math.floor(Math.random() * 20);
+      die.querySelector('text').textContent = roll;
+      die.classList.toggle('crit', roll === 20);
+      die.hidden = false;
+      setTimeout(() => selectProject(pick), 900);
+      setTimeout(() => { die.hidden = true; }, roll === 20 ? 2000 : 1400);
     });
 
     document.addEventListener('keydown', event => {
@@ -1249,6 +1300,11 @@
         ? (index + 1) % matches.length
         : (index <= 0 ? matches.length - 1 : index - 1);
       selectProject(matches[next]);
+    });
+
+    ['coffee', 'facecard'].forEach(id => {
+      const el = document.getElementById(id), attr = id === 'coffee' ? 'aria-expanded' : 'aria-pressed';
+      el.addEventListener('click', () => el.setAttribute(attr, el.getAttribute(attr) !== 'true'));
     });
 
     // ---------- Header motion ----------
@@ -1310,7 +1366,7 @@
       const pursuitsBox = document.getElementById('graphPursuits');
       const ctx = canvas.getContext('2d');
       let nodes = [], links = [], W = 0, H = 0, k = 1, tx = 0, ty = 0;
-      let open = false, alpha = 1, hover = null, dragNode = null, pan = null, moved = false, autoFit = true, raf = 0;
+      let drawFrom = 0, open = false, alpha = 1, hover = null, dragNode = null, pan = null, moved = false, autoFit = true, raf = 0;
 
       document.getElementById('graphLegend').innerHTML = Object.entries(catHex).map(([cat, color]) => `<span><i style="--dot:${color}"></i>${cat}</span>`).join('') + '<span class="hint">Hover or zoom for names · drag · click a node</span>';
 
@@ -1383,10 +1439,11 @@
         links.forEach((l, i) => {
           const lit = focus && (l.a === focus || l.b === focus);
           const ax = sx(l.a), ay = sy(l.a), bx = sx(l.b), by = sy(l.b);
-          const color = l.label === 'pursuit' ? '192,139,216' : '215,202,155';
-          ctx.strokeStyle = lit ? `rgba(${color},.75)` : `rgba(226,222,210,${hover ? .06 : .15})`;
+          const color = l.label === 'pursuit' ? '231,190,255' : '255,255,255';
+          const grow = reducedMotion.matches ? 1 : Math.max(0, Math.min(1, (time - drawFrom - i * 18) / 500));
+          ctx.strokeStyle = lit ? `rgba(${color},.75)` : `rgba(190,225,255,${hover ? .12 : .38})`;
           ctx.lineWidth = lit ? 1.3 : 1;
-          ctx.beginPath(); ctx.moveTo(ax, ay); ctx.lineTo(bx, by); ctx.stroke();
+          ctx.beginPath(); ctx.moveTo(ax, ay); ctx.lineTo(ax + (bx - ax) * grow, ay + (by - ay) * grow); ctx.stroke();
           if (!lit) return;
           if (!reducedMotion.matches) {
             const t = (time / 1800 + i * .137) % 1;
@@ -1397,7 +1454,7 @@
           if (l.label !== 'pursuit') {
             ctx.font = '11px Oswald, sans-serif';
             const mx = (ax + bx) / 2, my = (ay + by) / 2, tw = ctx.measureText(l.label).width;
-            ctx.fillStyle = 'rgba(17,19,21,.85)';
+            ctx.fillStyle = 'rgba(15,58,99,.92)';
             ctx.fillRect(mx - tw / 2 - 4, my - 8, tw + 8, 16);
             ctx.fillStyle = `rgba(${color},1)`;
             ctx.fillText(l.label, mx, my + 1);
@@ -1409,7 +1466,7 @@
         nodes.forEach(n => {
           const x = sx(n), y = sy(n), color = catHex[n.p.cat], dim = hover && !near.has(n), r = n.r * shrink;
           ctx.globalAlpha = dim ? .2 : 1;
-          ctx.fillStyle = '#8a8780';
+          ctx.fillStyle = '#0f3a63';
           ctx.beginPath(); ctx.arc(x, y, r, 0, 6.28); ctx.fill();
           ctx.strokeStyle = color; ctx.lineWidth = 2;
           const spin = reducedMotion.matches ? 0 : time / 2600 + n.p.order;
@@ -1426,7 +1483,7 @@
           const strong = n === active || n === hover;
           ctx.globalAlpha = dim ? .2 : 1;
           ctx.font = (strong ? '500 13px' : '12px') + ' Oswald, sans-serif';
-          ctx.lineWidth = 3; ctx.strokeStyle = 'rgba(17,19,21,.9)';
+          ctx.lineWidth = 3; ctx.strokeStyle = 'rgba(15,58,99,.95)';
           ctx.strokeText(n.p.name, x, y);
           ctx.fillStyle = strong ? '#fff' : '#d8d4ca';
           ctx.fillText(n.p.name, x, y);
@@ -1515,7 +1572,7 @@
         win.setAttribute('aria-hidden', !open);
         toggleBtn.setAttribute('aria-pressed', open);
         toggleBtn.textContent = open ? 'Hide map' : 'Relation map';
-        if (open) { if (!nodes.length) build(); resize(); schedule(); }
+        if (open) { if (!nodes.length) build(); drawFrom = performance.now(); resize(); schedule(); }
       }
       toggleBtn.addEventListener('click', () => toggle());
       document.getElementById('graphClose').addEventListener('click', () => toggle(false));
