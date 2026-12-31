@@ -31,6 +31,10 @@
   .links{display:flex;flex-wrap:wrap;gap:4px 12px;justify-content:center;font-size:.85rem}
   [hidden]{display:none!important}
   footer{margin-top:8px;font-size:.8rem;text-align:center}
+  body.bg{padding:0;height:100dvh;overflow:hidden}
+  body.bg>h1,body.bg>p,body.bg>footer{display:none}
+  body.bg .stage{width:100%;height:100%;min-width:0;aspect-ratio:auto;border:0}
+  body.bg:has(#wheel.off) #key{display:none}
   @media (prefers-reduced-motion:reduce){.blackcard{animation:none}#wheel{transition:none}}
   @media (max-width:520px){.stage{aspect-ratio:3/4;width:100%}#card{width:calc(100% - 16px)}}
 </style>
@@ -71,18 +75,11 @@ const hits=[
   ['die','Tales of Artheria','A storybook town and a missing party.',P+'Artheria-Game/'],
   ['cone','Prediction Journal','Did not predict this cone.',P+'prediction-journal/']
 ];
-// pixel sprites: [x,y,w,h,color] on a 16x16 grid
-const art={
-  die:[[2,3,12,12,'#eee'],[2,13,12,2,'#bbb'],[4,5,2,2,'#c22'],[10,5,2,2,'#c22'],[7,8,2,2,'#c22'],[4,11,2,2,'#c22'],[10,11,2,2,'#c22']],
-  cone:[[7,2,2,3,'#f70'],[6,5,4,3,'#fff'],[5,8,6,3,'#f70'],[4,11,8,2,'#fff'],[2,13,12,3,'#c50']],
-  books:[[2,11,12,4,'#a33'],[3,7,11,4,'#2a6'],[1,3,12,4,'#36a'],[3,12,8,1,'#fd8'],[4,8,8,1,'#fd8'],[2,4,8,1,'#fd8']],
-  drone:[[6,7,4,4,'#999'],[2,6,12,1,'#666'],[0,4,5,2,'#ddd'],[11,4,5,2,'#ddd'],[7,8,2,2,'#f33']],
-  bag:[[7,0,2,3,'#888'],[5,3,6,13,'#a22'],[5,6,6,1,'#511'],[5,12,6,1,'#511']],
-  house:[[3,8,10,8,'#c9a'],[1,6,14,2,'#833'],[3,4,10,2,'#833'],[5,2,6,2,'#833'],[7,11,3,5,'#532']],
-  tree:[[7,11,3,5,'#642'],[3,6,11,5,'#286'],[5,2,7,4,'#3a7']],
-  mail:[[7,9,2,7,'#753'],[3,3,10,7,'#46c'],[4,2,8,1,'#46c'],[12,1,2,5,'#e33'],[5,5,5,1,'#123']]
-};
+// particle colours per crash object
+const tint={die:['#eeeeee','#cc2222'],cone:['#ff7700','#ffffff'],books:['#aa3333','#22aa66','#3366aa'],drone:['#999999','#dddddd','#ff3333'],bag:['#aa2222','#551111'],house:['#cc99aa','#883333'],tree:['#228866','#664422'],mail:['#4466cc','#ee3333']};
 const c=document.getElementById('c'),g=c.getContext('2d'),$=id=>document.getElementById(id);
+const bg=new URLSearchParams(location.search).has('bg');
+let keys=!bg;
 const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
 let W=320,H=213,t=0,dist=0,x=0,steer=0,manual=0,paused=reduced,next=0,obj=null,bits=[],shake=0,done=false,cardT=0,last=0;
 const R=(a,b,w,h,col)=>{g.fillStyle=col;g.fillRect(Math.round(a),Math.round(b),Math.round(w),Math.round(h))};
@@ -122,7 +119,16 @@ function car(){
   rear(-3.5,2.5,7,10.5,'#eeeeee');
   rear(-9,-6.5,13,19,'#ffd21f');rear(-6.5,-4,13,19,'#2a9d48');             // new driver sticker
 }
-function sprite(k,cx,base,sc){for(const[a,b,w,h,col]of art[k])R(cx+(a-8)*sc,base+(b-16)*sc,w*sc+.5,h*sc+.5,col)}
+const models={
+  die:m=>{solid(m,[-7,7,-7,7],0,14,'#e6e6e6');for(const[s,z]of[[-4,10],[0,7],[4,4]])poly([m(-7.2,s-1.5,z),m(-7.2,s+1.5,z),m(-7.2,s+1.5,z+2.5),m(-7.2,s-1.5,z+2.5)],'#c22');for(const[f,z]of[[-3,4],[3,10]])poly([m(f-1.5,7.2,z),m(f+1.5,7.2,z),m(f+1.5,7.2,z+2.5),m(f-1.5,7.2,z+2.5)],'#c22')},
+  cone:m=>{solid(m,[-8,8,-8,8],0,2,'#c55500');solid(m,[-6,6,-6,6],2,9,'#ff7700',[-4,4,-4,4]);solid(m,[-4,4,-4,4],9,13,'#f2f2f2',[-3,3,-3,3]);solid(m,[-3,3,-3,3],13,20,'#ff7700',[-1,1,-1,1])},
+  books:m=>{solid(m,[-9,9,-7,7],0,5,'#aa3333');solid(m,[-7,8,-6,6],5,10,'#22aa66');solid(m,[-9,6,-5,7],10,15,'#3366aa')},
+  drone:m=>{solid(m,[-10,10,-1,1],12,14,'#666666');solid(m,[-1,1,-10,10],12,14,'#666666');for(const[f,s]of[[-10,0],[10,0],[0,-10],[0,10]])solid(m,[f-4,f+4,s-4,s+4],14,15,'#d9d9d9');solid(m,[-4,4,-4,4],9,15,'#999999')},
+  bag:m=>{solid(m,[-4,4,-4,4],0,3,'#551111',[-6,6,-6,6]);solid(m,[-6,6,-6,6],3,22,'#aa2222');solid(m,[-6,6,-6,6],22,25,'#551111',[-2,2,-2,2]);solid(m,[-1,1,-1,1],25,31,'#888888')},
+  house:m=>{solid(m,[-9,9,-8,8],0,11,'#cc99aa');solid(m,[-11,11,-10,10],11,20,'#883333',[-11,11,-1,1])},
+  tree:m=>{solid(m,[-2,2,-2,2],0,7,'#664422');solid(m,[-9,9,-9,9],7,18,'#228866',[-4,4,-4,4]);solid(m,[-6,6,-6,6],15,27,'#2fa374',[-1,1,-1,1])},
+  mail:m=>{solid(m,[-2,2,-2,2],0,11,'#775533');solid(m,[-7,7,-5,5],11,18,'#4466cc');solid(m,[-7,7,-5,5],18,21,'#5577dd',[-7,7,-2,2]);solid(m,[1,4,5,6],16,24,'#ee3333')}
+};
 function shop(f){
   const m=(a,b,z)=>P2(f+a,-62+b,z);
   solid(m,[-22,22,-18,18],0,26,'#8a5433');solid(m,[-25,25,-21,21],26,31,'#d9c29a');
@@ -146,17 +152,17 @@ function draw(){
   for(let n=Math.floor((scroll-L)/28);n*28-scroll<L;n++){const f=n*28-scroll;strip(f,f+14,-1.5,1.5,'#f3e6a0');strip(f,f+14,42,46,'#b33a2a');strip(f,f+14,-46,-42,'#b33a2a')}
   const items=[];
   for(let n=Math.floor((scroll-L)/44);n*44-scroll<L;n++){const f=n*44-scroll,k=((n%97)+97)%97;items.push([-70-f,()=>prop(k,f,-70-k*5%26)]);if(k%2)items.push([72-f,()=>prop(k+1,f,72)])}
-  const sf=(next_arrive()-dist)*70+20;if(sf<L)items.push([-62-sf,()=>shop(sf)]);
-  if(obj){const o=obj,side=o.lane*30;items.push([side-o.f,()=>{const p=P2(o.f,side);poly([P2(o.f-8,side),P2(o.f,side+8),P2(o.f+8,side),P2(o.f,side-8)],'#0005');sprite(hits[o.i][0],p[0],p[1]+2,1.5)}])}
+  const sf=(next_arrive()-dist)*70+20;if(!bg&&sf<L)items.push([-62-sf,()=>shop(sf)]);
+  if(obj){const o=obj,side=o.lane*30;items.push([side-o.f,()=>{poly([P2(o.f-8,side),P2(o.f,side+8),P2(o.f+8,side),P2(o.f,side-8)],'#0005');models[hits[o.i][0]]((a,b,z)=>P2(o.f+a,side+b,z))}])}
   items.push([carS(),car]);
   items.sort((p,q)=>p[0]-q[0]).forEach(p=>p[1]());
   for(const b of bits)R(b.x,b.y,b.s,b.s,b.c);
   g.restore();
-  R(W/2-42,4,84,6,'#2b1c13');R(W/2-40,6,80*Math.min(1,dist/next_arrive()),2,'#ffd58a');
+  if(!bg){R(W/2-42,4,84,6,'#2b1c13');R(W/2-40,6,80*Math.min(1,dist/next_arrive()),2,'#ffd58a')}
 }
 function next_arrive(){return hits.length*5+8}
 function crash(){
-  const [kind,name,text,url]=hits[obj.i],cols=art[kind].map(a=>a[4]);
+  const [kind,name,text,url]=hits[obj.i],cols=tint[kind];
   for(let i=0;i<28;i++)bits.push({x:ox+carS()+18+(Math.random()-.5)*36,y:oy+carS()*.5-18,vx:(Math.random()-.5)*130,vy:-40-Math.random()*90,s:2+(i%3),c:cols[i%cols.length],life:1});
   shake=.3;
   $('card').innerHTML=`<b>💥 ${name}</b><p>${text}</p><a href="${url}" target="_blank" rel="noopener">Open project →</a>`;
@@ -179,14 +185,14 @@ function step(dt){
     setSteer(steer+(Math.max(-1,Math.min(1,(aim-x)*2+Math.sin(t*5)*.25))-steer)*Math.min(1,dt*5));
   }
   x=Math.max(-1.4,Math.min(1.4,x+steer*1.3*dt));
-  if(!obj&&dist>next*5+1&&next<hits.length){obj={i:next,f:260,lane:[-.8,.7,0,-.5,.9][next%5]};next++}
+  if(!obj&&keys&&dist>next*5+1&&(bg||next<hits.length)){obj={i:next%hits.length,f:260,lane:[-.8,.7,0,-.5,.9][next%5]};next++}
   if(obj){
     obj.f-=70*dt;
     if(obj.f<30&&obj.f>-10&&Math.abs(obj.lane*30-carS())<19)crash(); else if(obj.f<-60)obj=null;
   }
   for(const b of bits){b.x+=b.vx*dt;b.y+=b.vy*dt;b.vy+=220*dt;b.life-=dt}
   bits=bits.filter(b=>b.life>0);
-  if(dist>=next_arrive())arrive();
+  if(!bg&&dist>=next_arrive())arrive();
 }
 function frame(now){
   const dt=Math.min(.05,(now-last)/1000||0);last=now;
@@ -202,11 +208,17 @@ wheel.addEventListener('pointerdown',e=>{drag=angle(e);wheel.setPointerCapture(e
 wheel.addEventListener('pointermove',e=>{if(drag===null)return;const a=angle(e);let d=a-drag;if(d>180)d-=360;if(d<-180)d+=360;drag=a;setSteer((spin+d)/135);manual=3});
 const release=()=>{if(drag===null)return;drag=null;setSteer(0);manual=3};
 wheel.addEventListener('pointerup',release);wheel.addEventListener('pointercancel',release);
-$('key').onclick=()=>{const off=wheel.classList.toggle('off');$('key').setAttribute('aria-pressed',!off);if(!off)wheel.focus({preventScroll:true});else{drag=null;manual=0}};
+$('key').onclick=()=>{if(bg)return parent.exitDrive&&parent.exitDrive();const off=wheel.classList.toggle('off');$('key').setAttribute('aria-pressed',!off);if(!off)wheel.focus({preventScroll:true});else{drag=null;manual=0}};
 addEventListener('keydown',e=>{const d={ArrowLeft:-1,ArrowRight:1}[e.key];if(!d)return;e.preventDefault();setSteer(steer+d*.34);manual=3});
 addEventListener('keyup',e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight')setSteer(0)});
 $('pause').onclick=()=>{paused=!paused;$('pause').textContent=paused?'Drive':'Pause'};
 if(paused)$('pause').textContent='Drive';
+if(bg){
+  document.body.classList.add('bg');
+  window.setKeys=on=>{keys=on;if(on){next=Math.ceil((dist-.5)/5);wheel.classList.remove('off');$('key').setAttribute('aria-pressed',true)}
+    else{obj=null;bits=[];drag=null;manual=0;shake=0;$('card').hidden=true;wheel.classList.add('off')}};
+  addEventListener('keydown',e=>{if(e.key==='Escape'&&parent.exitDrive)parent.exitDrive()});
+}
 window.__game=()=>({dist,x,steer,done,next,paused,skip:v=>dist=v});
 size();requestAnimationFrame(frame);
 </script>

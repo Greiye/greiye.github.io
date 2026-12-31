@@ -600,7 +600,18 @@
       --c-pursuit: #c08bd8;
     }
 
-    #sky { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
+    #drive { position: fixed; inset: 0; width: 100%; height: 100%; border: 0; z-index: 0; pointer-events: none; opacity: .55; transition: opacity .35s; }
+    #takeKeys { position: fixed; left: 10px; bottom: 10px; z-index: 6; border: 1px solid var(--line); background: #17191acc; padding: 6px 9px; cursor: pointer; opacity: .65; }
+    #takeKeys:hover, #takeKeys:focus-visible { opacity: 1; border-color: var(--gold); }
+    #driveToggle { position: fixed; left: 56px; bottom: 10px; z-index: 6; border: 1px solid var(--line); background: #17191acc; color: var(--ink); padding: 6px 9px; cursor: pointer; opacity: .65; }
+    #driveToggle:hover, #driveToggle:focus-visible { opacity: 1; border-color: var(--gold); }
+    body.no-drive #drive, body.no-drive #takeKeys { display: none; }
+    body.no-drive #driveToggle { left: 10px; }
+    body.driving #driveToggle { visibility: hidden; }
+    body.driving { overflow: hidden; }
+    body.driving #drive { z-index: 5; opacity: 1; pointer-events: auto; }
+    body.driving #takeKeys { visibility: hidden; }
+    .profile, .main-frame { background: rgba(22,24,26,.78) !important; }
     .shell { position: relative; z-index: 1; }
 
     body::before {
@@ -824,7 +835,9 @@
   </style>
 </head>
 <body>
-  <canvas id="sky" aria-hidden="true"></canvas>
+  <iframe id="drive" src="house-blend.html?bg" title="Background: a gray Mustang driving" tabindex="-1" aria-hidden="true"></iframe>
+  <button id="takeKeys" type="button" title="Take the keys (drive the Mustang)" aria-label="Take the keys">🔑</button>
+  <button id="driveToggle" type="button" aria-pressed="true" title="Turn the background drive on or off">🚗 On</button>
   <main class="shell">
     <header class="profile">
       <div class="profile-archive">
@@ -876,7 +889,7 @@
     <footer>
       <div class="versions" aria-label="Site versions">
         <span class="here">v4 · Dec 2026 · this page</span>
-        <a href="house-blend.html">☕ the silly side</a>
+        <a href="house-blend.html">☕ the full road trip</a>
         <a href="v3-cards.html">v3 · Dec 2026 · project cards</a>
         <a href="v2-links.html">v2 · Nov 2026 · link page</a>
         <a href="portfolio.html">v1 · 2024 · student portfolio</a>
@@ -1212,6 +1225,7 @@
     });
 
     document.addEventListener('keydown', event => {
+      if (document.body.classList.contains('driving')) return event.key === 'Escape' && setDriving(false);
       if (event.target.matches('input')) { if (event.key === 'Escape') event.target.blur(); return; }
       if (event.ctrlKey || event.metaKey || event.altKey) return;
       if (event.key === 'g' || event.key === 'G') return graph.toggle();
@@ -1248,35 +1262,35 @@
       setTimeout(() => { offEl.textContent = offDuty[++offIndex % offDuty.length]; offEl.classList.remove('out'); }, 450);
     }, 3200);
 
-    // ---------- Drifting embers background ----------
-    (function sky() {
-      const canvas = document.getElementById('sky');
-      const ctx = canvas.getContext('2d');
-      let w, h, motes = [];
-      function resize() {
-        const dpr = Math.min(devicePixelRatio || 1, 2);
-        w = innerWidth; h = innerHeight;
-        canvas.width = w * dpr; canvas.height = h * dpr;
-        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-        const count = Math.round(Math.min(90, w * h / 16000));
-        motes = Array.from({length: count}, () => ({x: Math.random() * w, y: Math.random() * h, r: .5 + Math.random() * 1.6, vy: .05 + Math.random() * .22, vx: (Math.random() - .5) * .12, p: Math.random() * 6.28, gold: Math.random() < .55}));
-      }
-      function draw(time) {
-        ctx.clearRect(0, 0, w, h);
-        for (const m of motes) {
-          m.y -= m.vy; m.x += m.vx + Math.sin(time / 2400 + m.p) * .08;
-          if (m.y < -4) { m.y = h + 4; m.x = Math.random() * w; }
-          const a = .18 + .32 * (.5 + .5 * Math.sin(time / 900 + m.p));
-          ctx.fillStyle = m.gold ? `rgba(215,202,155,${a})` : `rgba(216,212,202,${a * .7})`;
-          ctx.beginPath(); ctx.arc(m.x, m.y, m.r, 0, 6.28); ctx.fill();
-        }
-        if (!reducedMotion.matches && !document.hidden) requestAnimationFrame(draw);
-      }
-      addEventListener('resize', resize);
-      document.addEventListener('visibilitychange', () => { if (!document.hidden) requestAnimationFrame(draw); });
-      resize();
-      requestAnimationFrame(draw);
-    })();
+    // ---------- Mustang background: idles on its own, take the keys to drive ----------
+    const driveFrame = document.getElementById('drive');
+    const takeKeys = document.getElementById('takeKeys');
+    function setDriving(on) {
+      if (!driveFrame.contentWindow.setKeys) return;
+      document.body.classList.toggle('driving', on);
+      driveFrame.tabIndex = on ? 0 : -1;
+      driveFrame.setAttribute('aria-hidden', !on);
+      if (on) driveFrame.contentWindow.focus();
+      driveFrame.contentWindow.setKeys(on);
+      if (!on) takeKeys.focus();
+    }
+    window.exitDrive = () => setDriving(false);
+    takeKeys.addEventListener('click', () => setDriving(true));
+    const driveToggle = document.getElementById('driveToggle');
+    function showDrive(on) {
+      document.body.classList.toggle('no-drive', !on);
+      driveToggle.setAttribute('aria-pressed', on);
+      driveToggle.textContent = on ? '🚗 On' : '🚗 Off';
+      // unload the frame when off so it costs nothing
+      if (on && !driveFrame.getAttribute('src')) driveFrame.src = 'house-blend.html?bg';
+      if (!on) driveFrame.removeAttribute('src'), driveFrame.contentWindow.location.replace('about:blank');
+    }
+    driveToggle.addEventListener('click', () => {
+      const on = document.body.classList.contains('no-drive');
+      showDrive(on);
+      try { localStorage.setItem('drive', on ? 'on' : 'off'); } catch (e) {}
+    });
+    try { if (localStorage.getItem('drive') === 'off') showDrive(false); } catch (e) {}
 
     // ---------- Relation map (force-directed graph in a toggleable window) ----------
     const graph = (() => {
