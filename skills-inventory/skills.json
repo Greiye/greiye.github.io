@@ -24,6 +24,14 @@
      "provenance": "ai-directed",
      "note": "Artheria assumptions, rebuild plan, vision docs",
      "link": "https://github.com/Greiye/Artheria.ES.3D.Lore.Game/blob/main/docs/rebuild-plan.md"
+    },
+    {
+     "date": "2026-12-30",
+     "type": "commit",
+     "provenance": "ai-directed",
+     "note": "18 commits (15 with Claude) in Greiye/Artheria.ES.3D.Lore.Game, 2026-12",
+     "link": "https://github.com/Greiye/Artheria.ES.3D.Lore.Game/commits?author=Greiye",
+     "source_key": "github:Greiye/Artheria.ES.3D.Lore.Game:2026-12"
     }
    ],
    "history": [
@@ -49,6 +57,14 @@
      "provenance": "ai-directed",
      "note": "Garage Health: OBD read, diagnostics, dashboard, CSV export, sync",
      "link": "https://github.com/Greiye/garage-health"
+    },
+    {
+     "date": "2026-12-30",
+     "type": "commit",
+     "provenance": "ai-directed",
+     "note": "20 commits (15 with Claude) in Greiye/garage-health, 2026-12",
+     "link": "https://github.com/Greiye/garage-health/commits?author=Greiye",
+     "source_key": "github:Greiye/garage-health:2026-12"
     }
    ],
    "history": [
@@ -74,6 +90,14 @@
      "provenance": "ai-directed",
      "note": "64-part changelog, e2e tests, before/after screenshots",
      "link": "https://github.com/Greiye/Artheria.ES.3D.Lore.Game/blob/main/CHANGELOG.md"
+    },
+    {
+     "date": "2026-12-30",
+     "type": "commit",
+     "provenance": "ai-directed",
+     "note": "18 commits (15 with Claude) in Greiye/Artheria.ES.3D.Lore.Game, 2026-12",
+     "link": "https://github.com/Greiye/Artheria.ES.3D.Lore.Game/commits?author=Greiye",
+     "source_key": "github:Greiye/Artheria.ES.3D.Lore.Game:2026-12"
     }
    ],
    "history": [
@@ -99,6 +123,14 @@
      "provenance": "ai-directed",
      "note": "Private data repo + fine-grained token; confirmed sync PC to phone",
      "link": "https://github.com/Greiye/garage-health"
+    },
+    {
+     "date": "2026-12-30",
+     "type": "commit",
+     "provenance": "ai-directed",
+     "note": "20 commits (15 with Claude) in Greiye/garage-health, 2026-12",
+     "link": "https://github.com/Greiye/garage-health/commits?author=Greiye",
+     "source_key": "github:Greiye/garage-health:2026-12"
     }
    ],
    "history": [
@@ -140,6 +172,14 @@
      "type": "log",
      "provenance": "self-reported",
      "note": "Reused AI repo code in the Drone repo"
+    },
+    {
+     "date": "2026-12-30",
+     "type": "commit",
+     "provenance": "ai-directed",
+     "note": "430 commits (346 with Claude) in Greiye/DroneGame, 2026-12",
+     "link": "https://github.com/Greiye/DroneGame/commits?author=Greiye",
+     "source_key": "github:Greiye/DroneGame:2026-12"
     }
    ],
    "history": [
@@ -165,6 +205,14 @@
      "provenance": "self-reported",
      "note": "Shipped profile redesign",
      "link": "https://github.com/Greiye"
+    },
+    {
+     "date": "2026-12-30",
+     "type": "commit",
+     "provenance": "ai-directed",
+     "note": "3 commits (2 with Claude) in Greiye/Greiye, 2026-12",
+     "link": "https://github.com/Greiye/Greiye/commits?author=Greiye",
+     "source_key": "github:Greiye/Greiye:2026-12"
     }
    ],
    "history": [
@@ -213,6 +261,22 @@
      "type": "log",
      "provenance": "hand-built",
      "note": "Edited HTML by hand to save tokens"
+    },
+    {
+     "date": "2026-12-30",
+     "type": "commit",
+     "provenance": "ai-directed",
+     "note": "48 commits (43 with Claude) in Greiye/greiye.github.io, 2026-12",
+     "link": "https://github.com/Greiye/greiye.github.io/commits?author=Greiye",
+     "source_key": "github:Greiye/greiye.github.io:2026-12"
+    },
+    {
+     "date": "2026-11-30",
+     "type": "commit",
+     "provenance": "ai-directed",
+     "note": "5 commits (4 with Claude) in Greiye/greiye.github.io, 2026-11",
+     "link": "https://github.com/Greiye/greiye.github.io/commits?author=Greiye",
+     "source_key": "github:Greiye/greiye.github.io:2026-11"
     }
    ],
    "history": [
